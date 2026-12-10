@@ -114,6 +114,35 @@ button { font: inherit; color: inherit; }
 .folio + .folio .sheet { border-top: 1px solid rgba(255, 79, 168, .28); }
 /* While a page is folding, the half turned away falls into shadow. */
 .sheet::after { content: ''; position: absolute; inset: 0; z-index: 20; background: linear-gradient(var(--shade-from, 180deg), rgba(4, 3, 16, .05), rgba(4, 3, 16, .72)); opacity: var(--shade, 0); pointer-events: none; }
+/*
+ * The fold, run by the scroll itself where the browser can, so the sheet turns
+ * in the same frame as the page moves. Each page's own position in view drives
+ * it: one screen below, it hangs open from its top edge; at rest it is flat;
+ * one screen above, it is closed on its bottom edge. The translations put the
+ * hinge on that edge while the transform keeps its origin in the middle, so the
+ * two halves need no change of origin. src/hooks/use-folios.ts folds the pages
+ * itself in browsers without scroll-driven animations.
+ */
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (min-height: 621px) and (prefers-reduced-motion: no-preference) {
+    .folio { view-timeline: --folio block; }
+    .sheet { animation: fold linear both; animation-timeline: --folio; animation-range: cover 0% cover 200vh; }
+    .sheet::after { animation: fold-shade linear both; animation-timeline: --folio; animation-range: cover 0% cover 200vh; }
+  }
+}
+@keyframes fold {
+  0% { transform: translateY(-50%) perspective(1900px) rotateX(-72deg) translateY(50%); }
+  50% { transform: translateY(-50%) perspective(1900px) rotateX(0deg) translateY(50%); }
+  50.001% { transform: translateY(50%) perspective(1900px) rotateX(0deg) translateY(-50%); }
+  100% { transform: translateY(50%) perspective(1900px) rotateX(72deg) translateY(-50%); }
+}
+/* The shade falls on the half turned away: the bottom while arriving, the top while leaving. */
+@keyframes fold-shade {
+  0% { opacity: 1; transform: none; }
+  50% { opacity: 0; transform: none; }
+  50.001% { opacity: 0; transform: scaleY(-1); }
+  100% { opacity: 1; transform: scaleY(-1); }
+}
 .folio-number { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); color: rgba(241, 236, 255, .45); font: 400 13px var(--led); letter-spacing: .2em; }
 
 /* The lit sign at the head of each page. */

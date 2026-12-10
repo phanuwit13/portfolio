@@ -41,12 +41,22 @@ The skyline behind every panel and the dusk skyline on Contact are drawn on a ca
 
 ## Motion
 
-- **Snap and fold.** Each panel snaps into place. Between two panels the outgoing one tips back on its top edge and the incoming one rises flat, darkening as it folds (`src/hooks/use-folios.ts`). One wheel step, PageDown, Space or arrow key moves one panel.
+- **Snap and fold.** Each panel snaps into place. Between two panels the outgoing one tips back on its top edge and the incoming one rises flat, darkening as it folds. The fold is a scroll-driven CSS animation (`.sheet` in `src/tokyo.css`), so the browser turns the page in the same frame as it scrolls; browsers without scroll-driven animations get the same fold from `src/hooks/use-folios.ts`, which otherwise only tracks the page in view. The page numbers and contents follow that page without redrawing the rest of the site. One wheel step, PageDown, Space or arrow key moves one panel.
 - **Opening.** On desktop a shop shutter marked 営業中 rolls up. Any scroll, key or tap skips it.
 - **Reveals.** Neon signs flicker on, stations slide in, the ticket stamp presses down, wires draw themselves and the departure board types its rows (`src/hooks/use-reveal.ts`, `src/tokyo.css`).
 - **Ambient.** Windows twinkle, the tower beacon blinks, the lantern sways and the ON AIR tag pulses.
 - **Navigation.** The numbers in the right margin and the 目次 Contents route map jump to any panel. Each panel has its own address, such as `#experience`.
 - **Small screens and reduced motion.** Narrow or short viewports lay the panels flat in one column with gentle snapping. With reduced motion there is no opening, no fold and no reveal: everything is shown at once.
+
+## Morning and night
+
+The 朝 / 夜 button in the top bar switches between the neon city at night and a shrine in the morning: a torii with nobori banners and a stone lantern, Mount Fuji and a pagoda in the morning haze, and vermilion, indigo and ink in place of neon. On desktop a morning visit opens with sliding shoji doors (開門) instead of the shop shutter.
+
+- The theme is `<html data-theme>`. A script in `index.html` sets it before the first paint, from the visitor's saved choice or else their system's light or dark setting, so the page never flashes the wrong one. `src/hooks/use-theme.ts` switches it and saves the choice.
+- Both versions of each scene are in the page and the stylesheet shows one (`.night-only`, `.morning-only`), so switching moves nothing: the layout and the scroll position stay put. Morning light spreads out from the button (a View Transition); browsers without View Transitions, and visitors who prefer reduced motion, switch at once.
+- Every page has a morning version. The train ticket becomes a wooden ema plaque with the GPA as a red hanko seal; the train line becomes a stepping-stone path with the sun climbing it; the shop signs become noren curtains; the neon rings become ensō brush circles and the vending machine an omikuji stand with a 大吉 fortune drawn; the departure board becomes a wooden notice board; and the contact page looks over the city in the late-morning light. The Contents route map and the Ask guide have a paper look too.
+- Morning styles live in `src/morning.css`. The neon colour variables keep their names and take vermilion, indigo, ochre and plum values by day.
+- Each morning piece takes exactly the room of the night piece it replaces (same box sizes and line heights, a greeting and subtitle as long as the night's, roofs and gables drawn outside the box), so no text moves when the theme changes, on desktop or on a phone. Keep it that way when changing either side.
 
 ## Other features
 
