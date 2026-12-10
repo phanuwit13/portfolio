@@ -1,0 +1,97 @@
+# Phanuwit Kittirong — portfolio
+
+A React + TypeScript + Vite portfolio set in a Japanese city at night: neon signs, power lines, a train line and a skyline at dusk. The content is Phanuwit's résumé.
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+The development server runs at `http://127.0.0.1:5173` by default.
+
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
+
+The production build is a static site in `dist/`, with the page already rendered into `index.html` (see [Search and sharing](#search-and-sharing)). Node.js 22.12+ is supported by the installed Vite version.
+
+## Content
+
+Edit `src/data/profile.ts` for the contact information, employment history, skills, selected professional work, and education. Introductory and supporting copy is in `src/App.tsx`. The downloadable résumé is `public/Phanuwit-Kittirong-Resume.pdf`.
+
+Selected work describes actual product areas in the résumé. The site does not invent personal project names, demo links, or a GitHub profile.
+
+## The city
+
+The page scrolls vertically through seven lit panels, numbered 01–07:
+
+1. **はじめに Introduction**: name in neon, power lines and a pole, and a cluster of signs hanging from a building: a pink neon tube, two lightboxes and a red lantern.
+2. **自己紹介 About**: a short statement, current and past work, and the degree as a train ticket stamped with the GPA.
+3. **経歴 Experience**: each role is a station on one train line, newest first, with a train running up the track.
+4. **作品 Selected work**: four shopfronts on one street, each lit by its own sign, divided by utility poles.
+5. **受賞 Honours**: awards in neon rings, beside teaching and mentorship and a glowing vending machine.
+6. **技術 Skills**: an LED departure board, one track per skill area, with a scrolling ticker.
+7. **連絡先 Contact**: a skyline at dusk with a lattice tower and an 営業中 OPEN sign.
+
+The skyline behind every panel and the dusk skyline on Contact are drawn on a canvas in `src/components/City.tsx`. Signs, poles, wires and the vending machine are HTML and CSS. No image files are used for the city.
+
+## Motion
+
+- **Snap and fold.** Each panel snaps into place. Between two panels the outgoing one tips back on its top edge and the incoming one rises flat, darkening as it folds (`src/hooks/use-folios.ts`). One wheel step, PageDown, Space or arrow key moves one panel.
+- **Opening.** On desktop a shop shutter marked 営業中 rolls up. Any scroll, key or tap skips it.
+- **Reveals.** Neon signs flicker on, stations slide in, the ticket stamp presses down, wires draw themselves and the departure board types its rows (`src/hooks/use-reveal.ts`, `src/tokyo.css`).
+- **Ambient.** Windows twinkle, the tower beacon blinks, the lantern sways and the ON AIR tag pulses.
+- **Navigation.** The numbers in the right margin and the 目次 Contents route map jump to any panel. Each panel has its own address, such as `#experience`.
+- **Small screens and reduced motion.** Narrow or short viewports lay the panels flat in one column with gentle snapping. With reduced motion there is no opening, no fold and no reveal: everything is shown at once.
+
+## Other features
+
+- Ambient audio is a soft city-pop chord progression synthesized in the browser. It starts only when switched on and can be muted.
+- The 質問 Ask guide answers questions from the résumé with fixed answers. It does not call an AI service, send messages, or need an API key.
+- Email, telephone, LinkedIn, résumé download and copying the email address all work.
+
+## Search and sharing
+
+`npm run build` renders the whole page into `dist/index.html`, so search engines, AI crawlers and link previews read the words without running any script; the browser then picks the page up (`hydrateRoot`) instead of drawing it again. `scripts/seo.ts` is the Vite plugin that does this. It also:
+
+- adds the canonical link, Open Graph tags and the 1200×630 preview image `public/og-image.jpg`;
+- adds JSON-LD structured data (`ProfilePage`, `Person`, `WebSite`) built from `src/data/profile.ts`, so it never drifts from the page;
+- writes `robots.txt`, `sitemap.xml`, `llms.txt` (a plain-text summary for AI assistants), a static `404.html` and Cloudflare's `_headers` (long caching for hashed bundles, `noindex` on the résumé PDF and, once the site has its own domain, on the `workers.dev` address);
+- inlines the small font-face stylesheet, one request fewer before the first paint.
+
+The first panel lights up by CSS alone (`data-lit`), so its text is on screen from the first paint, before the script runs.
+
+Absolute addresses need the site's address. Copy `.env.example` to `.env.production` and set `SITE_URL`, or set it in the build environment. Without it the build warns and leaves out the canonical link, preview image and sitemap instead of guessing.
+
+If you change the name, title or look of the first panel, retake `public/og-image.jpg`: a 1200×630 screenshot of the first panel with the top bar and Ask button hidden.
+
+### Deploying to Cloudflare
+
+The site deploys as a Cloudflare Worker that serves only static assets; `cloudflare.config.ts` sets it up for the `cf` CLI (Node.js 22.23 or later).
+
+```sh
+npm i -D cf
+npx cf auth login
+cp .env.example .env.production   # then set SITE_URL
+npx cf deploy                     # runs vite build, then uploads
+```
+
+`notFoundHandling: '404-page'` makes unknown addresses return `404.html` with a real 404 status rather than the home page, so search engines do not index copies of it.
+
+After the first deploy:
+
+1. Add the custom domain (uncomment `domains` in `cloudflare.config.ts`, or add it in the dashboard), and redirect `www` to it with a Redirect Rule.
+2. Verify the domain in Google Search Console with a DNS record and submit `/sitemap.xml`; import the site into Bing Webmaster Tools.
+3. Turn on Crawler Hints, which tells Bing and other IndexNow engines when the site changes.
+4. Check Security → Bots: if AI crawlers are blocked, assistants such as ChatGPT and Perplexity cannot read the site.
+5. Put the site's address on LinkedIn and anywhere else you have a profile. Links from your own profiles matter most for ranking on your name.
+
+## Fonts
+
+Dela Gothic One, M PLUS Rounded 1c, DotGothic16 and Inter Tight are self-hosted under the SIL Open Font License. The Japanese files are subsets that contain only the characters the page uses; if you add Japanese text, regenerate those subsets or the new characters fall back to a system font. Provenance and license notices are in `public/fonts/`.
+
+No backend is required.
