@@ -57,7 +57,7 @@ const ticker = '次は、連絡先です。 The next stop is Contact. ・ '
 
 function App() {
   const { book, active, go } = useFolios()
-  const { enabled, toggle, error } = useAmbientAudio()
+  const { enabled, loading, toggle, prepare, error } = useAmbientAudio()
   // On desktop the page opens like a shop at night: the shutter rolls up. The
   // build renders the shutter into the page, and the stylesheet hides it on
   // small or still screens, where it is dropped as soon as the script starts.
@@ -133,7 +133,7 @@ function App() {
       <nav className="tools" aria-label="Quick links">
         <a className="tool tool--neon" href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a>
         <a className="tool tool--wide" href="#contact" onClick={event => jump(6, event)}>Contact</a>
-        <button type="button" className="tool tool--wide" onClick={toggle} aria-pressed={enabled} aria-label={enabled ? 'Turn ambient sound off' : 'Turn ambient sound on'}><span className="sound-bars" data-playing={enabled} aria-hidden="true"><i/><i/><i/></span>Sound</button>
+        <button type="button" className="tool tool--wide" onClick={toggle} onPointerEnter={prepare} onFocus={prepare} aria-pressed={enabled} aria-busy={loading} aria-label={enabled ? 'Turn music off' : 'Turn music on'}><span className="sound-bars" data-playing={enabled} data-loading={loading} aria-hidden="true"><i/><i/><i/></span>Sound</button>
         <button type="button" ref={menuTrigger} className="tool" onClick={openMenu} aria-haspopup="dialog" aria-expanded={menuOpen}><span className="tool-jp" lang="ja" aria-hidden="true">目次</span>Contents</button>
       </nav>
     </header>
@@ -284,7 +284,7 @@ function App() {
         <div className="contents-head"><h2 id="contents-heading"><span lang="ja" aria-hidden="true">目次</span> Contents</h2><button type="button" className="contents-close" onClick={closeMenu} aria-label="Close contents">Close <span aria-hidden="true">×</span></button></div>
         <p className="contents-sub"><span lang="ja" aria-hidden="true">路線図</span> Route map</p>
         <nav aria-label="Portfolio pages"><ol className="route">{folios.map((folio, i) => <li key={folio.id}><button type="button" onClick={() => jump(i)} aria-current={active === i ? 'page' : undefined}><span className="contents-number" aria-hidden="true">{folio.number}</span><span className="contents-jp" lang="ja" aria-hidden="true">{folio.jp}</span><span className="contents-name">{folio.title}</span></button></li>)}</ol></nav>
-        <div className="contents-extras"><a href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a><button type="button" onClick={toggle} aria-pressed={enabled}>{enabled ? 'Sound on' : 'Sound off'}</button></div>
+        <div className="contents-extras"><a href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a><button type="button" onClick={toggle} onPointerEnter={prepare} onFocus={prepare} aria-pressed={enabled} aria-busy={loading}>{loading ? 'Loading music…' : enabled ? 'Sound on' : 'Sound off'}</button></div>
       </div>
     </dialog>
   </>

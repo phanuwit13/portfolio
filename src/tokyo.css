@@ -87,6 +87,10 @@ button { font: inherit; color: inherit; }
 .sound-bars[data-playing='true'] i { animation: equalizer 1s ease-in-out infinite alternate; }
 .sound-bars[data-playing='true'] i:nth-child(2) { animation-delay: -.4s; }
 .sound-bars[data-playing='true'] i:nth-child(3) { animation-delay: -.7s; }
+.sound-bars[data-loading='true'] i { animation: sound-loading .9s ease-in-out infinite; }
+.sound-bars[data-loading='true'] i:nth-child(2) { animation-delay: .15s; }
+.sound-bars[data-loading='true'] i:nth-child(3) { animation-delay: .3s; }
+@keyframes sound-loading { 50% { opacity: .25; } }
 @keyframes equalizer { to { height: 12px; } }
 
 /* ---------- Page numbers in the margin, like station numbers ---------- */

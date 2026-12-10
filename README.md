@@ -50,7 +50,7 @@ The skyline behind every panel and the dusk skyline on Contact are drawn on a ca
 
 ## Other features
 
-- Ambient audio is a soft city-pop chord progression synthesized in the browser. It starts only when switched on and can be muted.
+- Sound is a lo-fi track, "Lofi Beat to Study" by vividillustrate from Pixabay (Pixabay Content License, no credit required). It is downloaded only when a visitor hovers over or switches on Sound, fades in, loops without a gap and pauses while the tab is hidden. `src/assets/audio/lofi-night.mp3` is 32 bars of it (96 s at 80 BPM) with the last bar's reverb folded over the start, made with ffmpeg; `src/hooks/use-ambient-audio.ts` explains the loop points.
 - The 質問 Ask guide answers questions from the résumé with fixed answers. It does not call an AI service, send messages, or need an API key.
 - Email, telephone, LinkedIn, résumé download and copying the email address all work.
 

@@ -1,27 +1,68 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import trackUrl from '../assets/audio/lofi-night.mp3';
+
+/*
+ * lofi-night.mp3 holds 32 bars (96 s at 80 BPM) with the reverb tail of the
+ * last bar folded back over the first, followed by the first half second
+ * again. Every moment in that last half second matches the moment 96 s
+ * earlier, so a loop from LOOP_START to LOOP_START + LOOP_LENGTH is seamless
+ * whether or not the browser trims the MP3 encoder's padding from the start.
+ */
+const LOOP_START = 0.25;
+const LOOP_LENGTH = 96;
+const VOLUME = 0.3;
+const FADE_IN = 2.5;
+const FADE_OUT = 0.8;
 
 interface AudioSession {
   context: AudioContext;
-  nodes: Set<AudioNode>;
-  sources: Set<AudioScheduledSourceNode>;
-  timer: ReturnType<typeof setInterval> | null;
+  gain: GainNode;
+  source: AudioBufferSourceNode | null;
 }
 
-async function dispose(session: AudioSession) {
-  if (session.timer !== null) clearInterval(session.timer);
-  session.sources.forEach((source) => {
-    source.onended = null;
-    try { source.stop(); } catch { /* A finished note is already stopped. */ }
-  });
-  session.nodes.forEach((node) => node.disconnect());
-  session.sources.clear();
-  session.nodes.clear();
-  if (session.context.state !== 'closed') await session.context.close().catch(() => undefined);
+let download: Promise<ArrayBuffer> | null = null;
+let decoded: AudioBuffer | null = null;
+
+/** Starts downloading the track, once. A failed download can be tried again. */
+function fetchTrack() {
+  download ??= fetch(trackUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error('The music could not be loaded. Please try again.');
+      return response.arrayBuffer();
+    })
+    .catch((cause) => {
+      download = null;
+      throw cause;
+    });
+  return download;
 }
 
-/** A quiet synthesized soundscape, created only by a visitor's button press. */
+async function loadTrack(context: AudioContext) {
+  if (decoded) return decoded;
+  // decodeAudioData takes over the buffer it is given, so decode a copy.
+  decoded = await context.decodeAudioData((await fetchTrack()).slice(0));
+  return decoded;
+}
+
+async function dispose(session: AudioSession, fade: boolean) {
+  const { context, gain, source } = session;
+  if (fade && context.state === 'running') {
+    const now = context.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
+    gain.gain.linearRampToValueAtTime(0, now + FADE_OUT);
+    await new Promise((resolve) => setTimeout(resolve, FADE_OUT * 1000));
+  }
+  try { source?.stop(); } catch { /* Already stopped. */ }
+  source?.disconnect();
+  gain.disconnect();
+  if (context.state !== 'closed') await context.close().catch(() => undefined);
+}
+
+/** A looping lo-fi track, downloaded and played only after a visitor's button press. */
 export function useAmbientAudio() {
   const [enabled, setEnabled] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const sessionRef = useRef<AudioSession | null>(null);
   const changingRef = useRef(false);
@@ -29,13 +70,26 @@ export function useAmbientAudio() {
 
   useEffect(() => {
     mountedRef.current = true;
+    // Keep quiet while the tab is hidden, and carry on when it comes back.
+    const onVisibility = () => {
+      const context = sessionRef.current?.context;
+      if (!context || context.state === 'closed') return;
+      void (document.hidden ? context.suspend() : context.resume()).catch(() => undefined);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
       mountedRef.current = false;
+      document.removeEventListener('visibilitychange', onVisibility);
       if (sessionRef.current) {
-        void dispose(sessionRef.current);
+        void dispose(sessionRef.current, false);
         sessionRef.current = null;
       }
     };
+  }, []);
+
+  /** Called when the pointer or focus reaches the button, so a click starts sooner. */
+  const prepare = useCallback(() => {
+    void fetchTrack().catch(() => undefined);
   }, []);
 
   const toggle = useCallback(async () => {
@@ -48,106 +102,56 @@ export function useAmbientAudio() {
         const previous = sessionRef.current;
         sessionRef.current = null;
         setEnabled(false);
-        await dispose(previous);
+        await dispose(previous, true);
         return;
       }
 
       const AudioContextConstructor = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AudioContextConstructor) throw new Error('Ambient sound is not supported in this browser.');
+      if (!AudioContextConstructor) throw new Error('Sound is not supported in this browser.');
 
       const context = new AudioContextConstructor();
-      const session: AudioSession = { context, nodes: new Set(), sources: new Set(), timer: null };
+      const gain = context.createGain();
+      gain.gain.value = 0;
+      gain.connect(context.destination);
+      const session: AudioSession = { context, gain, source: null };
       sessionRef.current = session;
-      await context.resume();
+      // Resume within the click itself: Safari only allows sound that starts from a gesture.
+      const resumed = context.resume();
+      setLoading(true);
+      const buffer = await loadTrack(context);
+      await resumed;
       if (!mountedRef.current || sessionRef.current !== session) {
-        if (context.state !== 'closed') await dispose(session);
+        await dispose(session, false);
         return;
       }
 
-      const master = context.createGain();
-      master.gain.setValueAtTime(0, context.currentTime);
-      master.gain.linearRampToValueAtTime(0.16, context.currentTime + 2);
-      master.connect(context.destination);
-      session.nodes.add(master);
-
-      const wind = context.createBufferSource();
-      const buffer = context.createBuffer(1, context.sampleRate * 6, context.sampleRate);
-      const samples = buffer.getChannelData(0);
-      let previousSample = 0;
-      for (let index = 0; index < samples.length; index++) {
-        previousSample = (previousSample + (Math.random() * 2 - 1) * 0.025) / 1.025;
-        samples[index] = previousSample * 2.5;
-      }
-      wind.buffer = buffer;
-      wind.loop = true;
-      const windFilter = context.createBiquadFilter();
-      windFilter.type = 'lowpass';
-      windFilter.frequency.value = 450;
-      windFilter.Q.value = 0.3;
-      const windGain = context.createGain();
-      windGain.gain.value = 0.32;
-      wind.connect(windFilter).connect(windGain).connect(master);
-      [wind, windFilter, windGain].forEach((node) => session.nodes.add(node));
-      session.sources.add(wind);
-      wind.start();
-
-      // A slow city-pop progression on a soft electric piano: Fmaj7, Em7, Dm7, Cmaj7.
-      const chords = [
-        [174.61, 220, 261.63, 329.63],
-        [164.81, 196, 246.94, 293.66],
-        [146.83, 174.61, 220, 261.63],
-        [130.81, 164.81, 196, 246.94],
-      ];
-      const sparkle = [523.25, 587.33, 659.25, 783.99, 880];
-      let chordIndex = 0;
-      const strike = (frequency: number, at: number, level: number, length: number, type: OscillatorType) => {
-        const oscillator = context.createOscillator();
-        const envelope = context.createGain();
-        oscillator.type = type;
-        oscillator.frequency.value = frequency;
-        envelope.gain.setValueAtTime(0, at);
-        envelope.gain.linearRampToValueAtTime(level, at + 0.06);
-        envelope.gain.exponentialRampToValueAtTime(0.0001, at + length);
-        oscillator.connect(envelope).connect(master);
-        session.nodes.add(oscillator);
-        session.nodes.add(envelope);
-        session.sources.add(oscillator);
-        oscillator.onended = () => {
-          oscillator.disconnect();
-          envelope.disconnect();
-          session.sources.delete(oscillator);
-          session.nodes.delete(oscillator);
-          session.nodes.delete(envelope);
-        };
-        oscillator.start(at);
-        oscillator.stop(at + length + 0.1);
-      };
-      const playNote = () => {
-        if (context.state !== 'running') return;
-        const now = context.currentTime;
-        const chord = chords[chordIndex % chords.length];
-        // Rolled a little, as a player would.
-        chord.forEach((frequency, index) => strike(frequency, now + index * 0.045, 0.028, 4.2, 'sine'));
-        if (chordIndex % 2 === 1) strike(sparkle[(chordIndex * 3) % sparkle.length], now + 1.6, 0.018, 2.4, 'triangle');
-        chordIndex++;
-      };
-      playNote();
-      session.timer = setInterval(playNote, 3400);
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.loopStart = LOOP_START;
+      source.loopEnd = LOOP_START + LOOP_LENGTH;
+      source.connect(gain);
+      source.start();
+      session.source = source;
+      const now = context.currentTime;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(VOLUME, now + FADE_IN);
       setEnabled(true);
     } catch (cause) {
       if (sessionRef.current) {
         const failed = sessionRef.current;
         sessionRef.current = null;
-        await dispose(failed);
+        await dispose(failed, false);
       }
       if (mountedRef.current) {
         setEnabled(false);
-        setError(cause instanceof Error ? cause.message : 'Ambient sound could not start. Please try again.');
+        setError(cause instanceof Error ? cause.message : 'Sound could not start. Please try again.');
       }
     } finally {
       changingRef.current = false;
+      if (mountedRef.current) setLoading(false);
     }
   }, []);
 
-  return { enabled, toggle, error };
+  return { enabled, loading, toggle, prepare, error };
 }
