@@ -60,35 +60,33 @@ The skyline behind every panel and the dusk skyline on Contact are drawn on a ca
 
 - adds the canonical link, Open Graph tags and the 1200×630 preview image `public/og-image.jpg`;
 - adds JSON-LD structured data (`ProfilePage`, `Person`, `WebSite`) built from `src/data/profile.ts`, so it never drifts from the page;
-- writes `robots.txt`, `sitemap.xml`, `llms.txt` (a plain-text summary for AI assistants), a static `404.html` and Cloudflare's `_headers` (long caching for hashed bundles, `noindex` on the résumé PDF and, once the site has its own domain, on the `workers.dev` address);
+- writes `robots.txt`, `sitemap.xml`, `llms.txt` (a plain-text summary for AI assistants), a static `404.html` and Cloudflare's `_headers` (long caching for hashed bundles, `noindex` on the résumé PDF and, once the site has its own domain, on the `pages.dev` address);
 - inlines the small font-face stylesheet, one request fewer before the first paint.
 
 The first panel lights up by CSS alone (`data-lit`), so its text is on screen from the first paint, before the script runs.
 
-Absolute addresses need the site's address. Copy `.env.example` to `.env.production` and set `SITE_URL`, or set it in the build environment. Without it the build warns and leaves out the canonical link, preview image and sitemap instead of guessing.
+Absolute addresses need the site's address, `SITE_URL` in `.env.production` (or in the build environment). Without it the build warns and leaves out the canonical link, preview image and sitemap instead of guessing.
 
 If you change the name, title or look of the first panel, retake `public/og-image.jpg`: a 1200×630 screenshot of the first panel with the top bar and Ask button hidden.
 
-### Deploying to Cloudflare
+### Deploying to Cloudflare Pages
 
-The site deploys as a Cloudflare Worker that serves only static assets; `cloudflare.config.ts` sets it up for the `cf` CLI (Node.js 22.23 or later).
+The site is the Cloudflare Pages project `phanuwit-k`, at https://phanuwit-k.pages.dev. Pages is connected to this GitHub repository: every push to `main` builds and deploys the site, and other branches get preview addresses (Pages marks previews `noindex`).
 
-```sh
-npm i -D cf
-npx cf auth login
-cp .env.example .env.production   # then set SITE_URL
-npx cf deploy                     # runs vite build, then uploads
-```
+| Pages build setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Production branch | `main` |
 
-`notFoundHandling: '404-page'` makes unknown addresses return `404.html` with a real 404 status rather than the home page, so search engines do not index copies of it.
+`SITE_URL` comes from `.env.production`, which is committed because it is not a secret. If the site moves to its own domain, change it there; the build then also marks the `pages.dev` address `noindex` in `_headers`, so search engines index only the domain. Unknown addresses get `404.html` with a real 404 status, because Pages serves that file when it exists.
 
 After the first deploy:
 
-1. Add the custom domain (uncomment `domains` in `cloudflare.config.ts`, or add it in the dashboard), and redirect `www` to it with a Redirect Rule.
-2. Verify the domain in Google Search Console with a DNS record and submit `/sitemap.xml`; import the site into Bing Webmaster Tools.
-3. Turn on Crawler Hints, which tells Bing and other IndexNow engines when the site changes.
-4. Check Security → Bots: if AI crawlers are blocked, assistants such as ChatGPT and Perplexity cannot read the site.
-5. Put the site's address on LinkedIn and anywhere else you have a profile. Links from your own profiles matter most for ranking on your name.
+1. Verify the site in Google Search Console and submit `/sitemap.xml`; import the site into Bing Webmaster Tools.
+2. Turn on Crawler Hints, which tells Bing and other IndexNow engines when the site changes.
+3. Check Security → Bots: if AI crawlers are blocked, assistants such as ChatGPT and Perplexity cannot read the site.
+4. Put the site's address on LinkedIn and anywhere else you have a profile. Links from your own profiles matter most for ranking on your name.
 
 ## Fonts
 

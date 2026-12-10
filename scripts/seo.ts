@@ -136,7 +136,8 @@ function sitemap(site: string, today: string) {
  * Response headers for Cloudflare static assets. Hashed bundles never change,
  * so they are cached for a year. Fonts keep their names when their subsets are
  * rebuilt, so they are cached for a day. Once the site has its own domain, the
- * workers.dev address is kept out of search so the site is not indexed twice.
+ * Cloudflare addresses (pages.dev, workers.dev) are kept out of search so the
+ * site is not indexed twice. Pages already marks preview deployments noindex.
  */
 function headersFile(entry: ServerEntry, site: string | undefined) {
   const rules = [
@@ -146,7 +147,10 @@ function headersFile(entry: ServerEntry, site: string | undefined) {
     [entry.profile.resume, 'X-Robots-Tag: noindex'],
     ['/*', 'X-Content-Type-Options: nosniff', 'Referrer-Policy: strict-origin-when-cross-origin'],
   ]
-  if (site && !new URL(site).hostname.endsWith('.workers.dev')) rules.push(['https://:name.:account.workers.dev/*', 'X-Robots-Tag: noindex'])
+  const host = site && new URL(site).hostname
+  if (host && !host.endsWith('.pages.dev') && !host.endsWith('.workers.dev')) {
+    rules.push(['https://:project.pages.dev/*', 'X-Robots-Tag: noindex'], ['https://:name.:account.workers.dev/*', 'X-Robots-Tag: noindex'])
+  }
   return rules.map(([pattern, ...headers]) => [pattern, ...headers.map(header => `  ${header}`)].join('\n')).join('\n\n') + '\n'
 }
 
