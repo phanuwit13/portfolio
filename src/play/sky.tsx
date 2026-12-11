@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { drawBirds, stepBirds, takeOff } from './birds'
+import type { Bird } from './birds'
 import type { CSSProperties } from 'react'
 import { sfx } from './sfx'
 import { earn, STAMPS_COMPLETE, ToyRing } from './stamps'
@@ -6,7 +8,7 @@ import { isMorning, pick, prefersReduced } from './util'
 
 /*
  * The last page's sky. At night a tap sends up a firework (hanabi) to burst
- * where it landed; by day it puts up a flock of birds. Collecting every stamp
+ * where it landed; by day it puts up a flock of pigeons (see birds.ts). Collecting every stamp
  * sets off a whole show. Taps on links and buttons are left alone.
  */
 
@@ -52,11 +54,9 @@ function burst(sparks: Spark[], x: number, y: number, kind: Kind, small: boolean
   }
 }
 
-let birdFlock = 0
-
 export function Sky() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [flocks, setFlocks] = useState<{ id: number; x: number; y: number }[]>([])
+  const birdCanvas = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const element = canvas.current
@@ -154,9 +154,34 @@ export function Sky() {
       }
       run()
     }
+    // By day the birds have a canvas of their own, sized when a flock goes up.
+    const sky = birdCanvas.current
+    const b = sky?.getContext('2d')
+    const flock: Bird[] = []
+    let birdFrame = 0
+    let birdTime = 0
+    let skyWidth = 0
+    let skyHeight = 0
+    const fly = (now: number) => {
+      const dt = Math.min(0.05, (now - birdTime) / 1000 || 0)
+      birdTime = now
+      stepBirds(flock, dt, skyWidth, skyHeight)
+      if (b) drawBirds(b, flock, skyWidth, skyHeight)
+      birdFrame = flock.length ? requestAnimationFrame(fly) : 0
+    }
     const birds = (x: number, y: number) => {
-      if (!prefersReduced()) setFlocks(list => [...list.slice(-3), { id: ++birdFlock, x, y }])
       sfx.flutter()
+      if (prefersReduced() || !sky || !b) return
+      if (sky.clientWidth !== skyWidth || sky.clientHeight !== skyHeight) {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2)
+        skyWidth = sky.clientWidth
+        skyHeight = sky.clientHeight
+        sky.width = Math.round(skyWidth * ratio)
+        sky.height = Math.round(skyHeight * ratio)
+        b.setTransform(ratio, 0, 0, ratio, 0, 0)
+      }
+      takeOff(flock, x, y, skyWidth)
+      if (!birdFrame) { birdTime = performance.now(); birdFrame = requestAnimationFrame(fly) }
     }
 
     const tap = (event: PointerEvent) => {
@@ -188,16 +213,13 @@ export function Sky() {
       window.removeEventListener(STAMPS_COMPLETE, show)
       observer.disconnect()
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(birdFrame)
     }
   }, [])
 
   return <>
     <canvas ref={canvas} className="sky-toy night-only" aria-hidden="true" />
-    <div className="sky-birds morning-only" aria-hidden="true">
-      {flocks.map(flock => <span key={flock.id} className="sky-flock" style={{ left: flock.x, top: flock.y }} onAnimationEnd={event => { if (event.animationName === 'bird-away' && event.target === event.currentTarget.lastElementChild) setFlocks(list => list.filter(item => item.id !== flock.id)) }}>
-        {Array.from({ length: 6 }, (_, i) => <i key={i} style={{ '--dx': `${40 + i * 26 + Math.round(Math.random() * 40)}px`, '--dy': `${-90 - i * 14 - Math.round(Math.random() * 60)}px`, '--delay': `${i * 60}ms`, '--s': (0.8 + Math.random() * 0.5).toFixed(2) } as CSSProperties} />)}
-      </span>)}
-    </div>
+    <canvas ref={birdCanvas} className="sky-birds morning-only" aria-hidden="true" />
   </>
 }
 

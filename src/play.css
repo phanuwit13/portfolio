@@ -139,12 +139,8 @@ button.station-code { padding: 0; cursor: pointer; }
 .folio-contact .sheet { cursor: pointer; }
 .folio-contact :is(.contact-text, .credits) { cursor: auto; }
 .sky-toy, .sky-birds { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.sky-birds { overflow: hidden; }
-.sky-flock { position: absolute; }
-.sky-flock i { position: absolute; left: 0; top: 0; width: calc(28px * var(--s, 1)); height: calc(11px * var(--s, 1)); opacity: 0; }
-.sky-flock i::before, .sky-flock i::after { content: ''; position: absolute; top: 0; width: 50%; height: 100%; border-top: 2px solid #3d4560; border-radius: 50% 50% 0 0; }
-.sky-flock i::before { left: 0; transform: rotate(14deg); transform-origin: 100% 100%; }
-.sky-flock i::after { right: 0; transform: rotate(-14deg); transform-origin: 0 100%; }
+/* The birds fly over the paper glow behind the contact text (so they keep their colour), but under the text. */
+.sky-birds { z-index: 0; }
 .open-sign .toy-ring { inset: -10px; border-radius: 20px; }
 .sign-face--closed { transform: rotateY(180deg); border-color: #5e5578; background: rgba(16, 13, 38, .82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
 .sign-face--closed [lang='ja'] { color: #8d84a8; text-shadow: none; }
@@ -219,9 +215,6 @@ button.station-code { padding: 0; cursor: pointer; }
   @keyframes tie-on { from { opacity: 0; transform: translateY(-14px) rotate(-30deg); } }
   .fortune-card { animation: fortune-in .45s cubic-bezier(.2, .9, .3, 1.15) both; }
   @keyframes fortune-in { from { opacity: 0; transform: translateY(12px) rotate(-3deg); } }
-  .sky-flock i { animation: bird-away 2.4s cubic-bezier(.3, .1, .4, 1) var(--delay) both, bird-flap .42s ease-in-out infinite; }
-  @keyframes bird-away { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 12% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
-  @keyframes bird-flap { 50% { scale: 1 .35; } }
   .stamp-toast-card { animation: toast-in .45s cubic-bezier(.2, .9, .3, 1.2) both, toast-out .4s ease-in 2.4s forwards; }
   .stamp-toast-card.is-complete { animation: toast-in .45s cubic-bezier(.2, .9, .3, 1.2) both, toast-out .4s ease-in 4.8s forwards; }
   @keyframes toast-in { from { opacity: 0; transform: translateY(16px); } }

@@ -75,7 +75,7 @@ Every page has a small toy, built with canvas, CSS and the Web Animations API (n
 | 04 Selected work | Pet the street cat; it hops between shop signs | The same cat, in daylight colours |
 | 05 Honours | Buy a drink; four sevens wins a second one | Shake the omikuji box; tie a bad fortune to the rack |
 | 06 Skills | Call a train to a track: the row flips and the ticker announces it | The same, on the notice board |
-| 07 Contact | Tap the sky for fireworks, flip the 営業中 / 準備中 sign | Tap the sky for a flock of birds |
+| 07 Contact | Tap the sky for fireworks, flip the 営業中 / 準備中 sign | Tap the sky to put up a flock of pigeons (drawn in 3D in `src/play/birds.ts`) |
 
 - **Stamp rally:** the first time a toy is used it earns that page's stamp (灯 印 駅 猫 福 技 花). A short toast shows each one, the card in Contents keeps count, and all seven set off a show on the contact page. Stamps are kept in `localStorage` (`phanuwit-stamps`); "Start again" in the card clears them. A pulsing ring marks each toy until its stamp is collected.
 - **Sound effects** are synthesised with Web Audio (`src/play/sfx.ts`) and play only while Sound is on.
