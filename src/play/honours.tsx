@@ -3,6 +3,7 @@ import type { CSSProperties, MouseEvent } from 'react'
 import { sfx } from './sfx'
 import { earn, ToyRing } from './stamps'
 import { prefersReduced } from './util'
+import { DRINKS as drinks, VendingArt } from './vending-art'
 
 /*
  * The fifth page's toys. At night the vending machine sells a drink for ¥130
@@ -17,11 +18,6 @@ function useTimers() {
   return (run: () => void, delay: number) => { timers.current.push(window.setTimeout(run, delay)) }
 }
 
-const drinks = [
-  ['#3aa8ff', '#ff5d8f', '#ffd15c', '#7cf0b0', '#ffffff'],
-  ['#ff8a4c', '#3a5bff', '#e8f3ff', '#ff4d5e', '#5fe0d0'],
-  ['#c8955a', '#7a4a2a', '#ff7a3c', '#e2463a', '#f3d9a8'],
-]
 const PRICE = '¥130'
 let canCount = 0
 
@@ -74,7 +70,7 @@ export function VendingMachine({ className = '' }: { className?: string }) {
   }
 
   const pickDrink = (event: MouseEvent<HTMLElement>) => {
-    const drink = (event.target as HTMLElement).closest<HTMLElement>('[data-drink]')?.dataset.drink
+    const drink = (event.target as Element).closest('[data-drink]')?.getAttribute('data-drink')
     if (!drink) return
     const [row, column] = drink.split('-').map(Number)
     buy(row, column)
@@ -90,18 +86,18 @@ export function VendingMachine({ className = '' }: { className?: string }) {
 
   // The class list is left alone: the reveal adds is-in to it, and React would wipe that out.
   return <div className={`vending ${className}`} data-lucky={lucky || undefined} data-reveal>
-    <div className="vending-window" aria-hidden="true" onClick={pickDrink}>
-      {drinks.map((row, r) => <div className="vending-shelf" key={r}>
-        <div className="vending-row">{row.map((color, i) => <i key={i} data-drink={`${r}-${i}`} style={{ '--c': color } as CSSProperties} />)}</div>
-        <div className="vending-buttons">{row.map((_, i) => <b key={i} data-drink={`${r}-${i}`} className={`${r === 2 || i > 2 ? 'hot' : 'cold'}${pressed === `${r}-${i}` ? ' is-pressed' : ''}`} />)}</div>
-      </div>)}
-      <p className="vending-tags"><span className="cold" lang="ja">つめた〜い</span><span className="hot" lang="ja">あったか〜い</span></p>
-    </div>
-    <div className="vending-panel">
-      <span className="vending-coin" aria-hidden="true" />
-      <button type="button" className="vending-led" onClick={buyAny} aria-label="Buy a drink for 130 yen"><span aria-hidden="true" lang={/[^\x00-\x7f¥]/.test(led) ? 'ja' : undefined}>{led}</span><ToyRing page={4} /></button>
-    </div>
-    <div className="vending-tray">{tray.map(can => <button key={can.id} type="button" className="vending-can" style={{ '--c': can.color } as CSSProperties} onClick={event => take(event, can.id)} aria-label="Take the drink" />)}</div>
+    {/* The drawing is mouse-only: a click on a drink buys it. The LED below is the keyboard's way in. */}
+    <div className="vending-window" aria-hidden="true" onClick={pickDrink}><VendingArt pressed={pressed} /></div>
+    <button type="button" className="vending-led" onClick={buyAny} aria-label="Buy a drink for 130 yen"><span aria-hidden="true" lang={/[^\x00-\x7f¥]/.test(led) ? 'ja' : undefined}>{led}</span><ToyRing page={4} /></button>
+    <div className="vending-tray">{tray.map(can => <button key={can.id} type="button" className="vending-can" style={{ '--c': can.color } as CSSProperties} onClick={event => take(event, can.id)} aria-label="Take the drink">
+      <svg viewBox="0 0 30 13" aria-hidden="true">
+        <rect className="can-body" x="2" y="1" width="26" height="11" rx="1.5" />
+        <rect className="can-shade" x="2" y="8" width="26" height="4" />
+        <rect className="can-shine" x="4" y="3" width="22" height="1.4" />
+        <ellipse className="can-end" cx="28" cy="6.5" rx="1.7" ry="5.5" />
+        <rect className="can-ink" x="2" y="1" width="26" height="11" rx="1.5" />
+      </svg>
+    </button>)}</div>
     <span className="sr-only" role="status">{message}</span>
   </div>
 }
@@ -123,6 +119,50 @@ function drawFortune() {
 
 /** Where a tied fortune hangs: along the two ropes, between the ones already there. */
 const knots = [[18, 25], [58, 75], [78, 25], [38, 75], [48, 25], [88, 75]]
+
+/** The rack's posts and ropes. Drawn to stretch with the rack; its strokes keep their width. */
+function RackFrame() {
+  return <svg className="om-frame" viewBox="0 0 190 126" preserveAspectRatio="none" aria-hidden="true">
+    <path className="om-rope" d="M6 31.5h178M6 94.5h178" />
+    <path className="om-rope-twist" d="M6 31.5h178M6 94.5h178" />
+    <rect className="om-post" x="0" y="0" width="7" height="126" />
+    <rect className="om-post" x="183" y="0" width="7" height="126" />
+    <path className="om-post-shade" d="M4.6 0v126M187.6 0v126" />
+  </svg>
+}
+
+/** The little roof over the rack. */
+function RackRoof() {
+  return <svg className="om-roof" viewBox="0 0 214 24" aria-hidden="true">
+    <path className="om-roof-board" d="M1 17 18 4h178l17 13Z" />
+    <path className="om-roof-shade" d="M18 4h178l17 13h-22L180 9H32L21 17H1Z" />
+    <path className="om-roof-tiles" d="M40 4.6v12M64 4.6v12M88 4.6v12M112 4.6v12M136 4.6v12M160 4.6v12" />
+    <rect className="om-roof-edge" x="0" y="16" width="214" height="5" rx="1" />
+    <path className="om-ink" d="M1 17 18 4h178l17 13Z" />
+  </svg>
+}
+
+/** A six-sided omikuji box, in three-quarter view, with a stick showing at its hole. */
+function OmikujiBoxArt() {
+  return <svg className="om-box" viewBox="0 0 96 171" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <ellipse className="om-contact" cx="48" cy="166" rx="46" ry="4.4" />
+    <g className="om-stick"><path className="om-stick-wood" d="M47 31 56.6 0" /><path className="om-stick-tip" d="M55.4 4 56.6 0" /></g>
+    <path className="om-face om-face--left" d="M6 30 22 36V166L6 160Z" />
+    <path className="om-face om-face--front" d="M22 36H74V166H22Z" />
+    <path className="om-face om-face--right" d="M74 36 90 30V160L74 166Z" />
+    <path className="om-top" d="M6 30 22 24H74L90 30 74 36H22Z" />
+    <ellipse className="om-hole" cx="48" cy="30" rx="5.4" ry="2.4" />
+    <path className="om-grain" d="M28 50c2 18-1 36 1 56s-2 34 0 52M66 46c-2 20 2 40 0 60s2 30 0 54M12 48c1 20-1 50 1 104M82 46c-1 24 1 54-1 106" />
+    <path className="om-band" d="M6 37 22 43H74L90 37V45L74 51H22L6 45ZM6 149 22 155H74L90 149V157L74 163H22L6 157Z" />
+    <path className="om-brass" d="M20 41h4v12h-4zM72 41h4v12h-4zM20 153h4v12h-4zM72 153h4v12h-4z" />
+    <rect className="om-label" x="35" y="62" width="26" height="80" rx="1" />
+    <rect className="om-label-line" x="37.6" y="64.6" width="20.8" height="74.8" />
+    {['お', 'み', 'く', 'じ'].map((char, i) => <text key={char} className="om-label-text" x="48" y={82 + i * 17} lang="ja">{char}</text>)}
+    <path className="om-shine" d="M7.6 34 7.6 156" />
+    <path className="om-ink-thin" d="M22 36V166M74 36V166M22 36H74" />
+    <path className="om-ink" d="M6 30 22 24H74L90 30V160L74 166H22L6 160Z" />
+  </svg>
+}
 
 /** The morning's answer to the vending machine: fortunes tied to a rack, and the box they come from. */
 export function Omikuji({ className = '' }: { className?: string }) {
@@ -168,12 +208,14 @@ export function Omikuji({ className = '' }: { className?: string }) {
   }
 
   return <div className={`omikuji ${className}`}>
+    <RackRoof />
     <div className="omikuji-rack" aria-hidden="true">
+      <RackFrame />
       {Array.from({ length: 10 }, (_, i) => <i key={i} />)}
       {knots.slice(0, tied).map(([left, top], i) => <i key={`tied-${i}`} className="is-tied" style={{ left: `${left}%`, top: `${top}%` }} />)}
     </div>
     <button type="button" ref={box} className={`omikuji-box${shaking ? ' is-shaking' : ''}`} onClick={draw} aria-label="Shake the box and draw a fortune">
-      <span lang="ja" aria-hidden="true">おみくじ</span>
+      <OmikujiBoxArt />
       <ToyRing page={4} />
     </button>
     <p className="omikuji-slip" key={drawn?.count ?? 0} aria-hidden="true"><span lang="ja">{fortune.ja}</span></p>

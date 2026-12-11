@@ -92,10 +92,10 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .wires path { stroke: rgba(70, 62, 78, .5); }
 /* At night the wires on the first page end at the building with the signs. There is no building by day, so they run on to the edge of the paper, as they do on the left. */
 [data-theme='morning'] .intro-wires { width: 100%; }
-[data-theme='morning'] .pole { background: linear-gradient(90deg, #9d978d, #d2cdc2 45%, #9d978d); }
-[data-theme='morning'] .pole::before { background: #8d887e; box-shadow: 0 24px 0 #8d887e; }
-[data-theme='morning'] .pole::after { background: #ece7db; box-shadow: 18px 0 0 #ece7db, 36px 0 0 #ece7db, 52px 0 0 #ece7db; }
-[data-theme='morning'] .pole i { background: linear-gradient(90deg, #8f8a80, #bdb8ad 50%, #8f8a80); }
+[data-theme='morning'] .pole { --ink: #3a3430; --pole-lit: #e4dfd4; --pole: #c4beb2; --pole-dark: #9c968b; --guard: #e2ac2c; }
+[data-theme='morning'] .pole::before { background: linear-gradient(#a8a296 45%, #8a8479 45%); box-shadow: 0 24px 0 -1px #948e83, 0 24px 0 0 var(--ink); }
+[data-theme='morning'] .pole::after { background: #f2eee6; box-shadow: inset -2px 0 0 #cfc8bb, 0 0 0 1px var(--ink), 18px 0 0 0 #f2eee6, 18px 0 0 1px var(--ink), 36px 0 0 0 #f2eee6, 36px 0 0 1px var(--ink), 52px 0 0 0 #f2eee6, 52px 0 0 1px var(--ink); }
+[data-theme='morning'] .pole i { box-shadow: inset 0 3px 0 -1px #e6e1d6, inset 0 -4px 0 -2px #8f897e; background: linear-gradient(90deg, #a49e92 0 18%, #d6d1c6 18% 46%, #bcb6aa 46% 80%, #99938a 80%); }
 
 /* ---------- 01 Intro ---------- */
 [data-theme='morning'] .intro-greeting [lang='ja'] { color: #c2361f; text-shadow: none; }
@@ -114,25 +114,42 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 .shrine { position: relative; }
 .intro-shrine { height: min(66svh, 590px); }
 .torii { position: absolute; z-index: 0; top: -3%; right: -3%; width: min(100%, 400px); height: auto; overflow: visible; }
+.torii { --ink: #3a1a12; }
 .torii-red { fill: #d8432b; }
-.torii-black { fill: #2a2220; }
+.torii-shade { fill: #a52e1c; }
+.torii-sun { fill: none; stroke: #ff9f78; stroke-width: 2; stroke-linecap: round; }
+.torii-black { fill: #2a2220; stroke: var(--ink); stroke-width: 1.2; }
+.torii-black-lit { fill: none; stroke: #6e5f5a; stroke-width: 1.6; stroke-linecap: round; }
+.torii-ink { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.torii-rope { fill: none; stroke: #dcc48e; stroke-width: 5; stroke-linecap: round; }
+.torii-rope-twist { fill: none; stroke: #a8874e; stroke-width: 5; stroke-dasharray: 2 3.4; }
+.torii-shide { fill: none; stroke: #fffdf8; stroke-width: 3.2; stroke-linejoin: bevel; filter: drop-shadow(.7px .7px 0 var(--ink)) drop-shadow(-.5px -.3px 0 var(--ink)); }
 .torii-gold { fill: none; stroke: #d9a441; stroke-width: 1.5; }
 .torii-plaque { fill: #e9b955; font: 800 18px var(--round); }
 /* Morning mist gathering at the foot of the gate. */
 .shrine::after { content: ''; position: absolute; z-index: 1; left: -6%; right: -6%; bottom: -10%; height: 46%; background: radial-gradient(ellipse 50% 46% at 55% 72%, rgba(255, 250, 243, .9), rgba(255, 250, 243, .55) 55%, rgba(255, 250, 243, 0) 100%); pointer-events: none; }
-.nobori { position: absolute; z-index: 2; display: grid; justify-items: center; align-content: start; min-height: 60%; padding: 24px 11px 20px; font: 800 clamp(24px, 2.2vw, 32px)/1.04 var(--round);
-  box-shadow: 0 12px 24px -14px rgba(60, 30, 20, .5); transform-origin: 100% 0; }
+/* Cloth banners, inked, with soft folds in two hard-edged tones and loops tying them to the pole. */
+.nobori { --ink: #3a2014; --fold: rgba(40, 20, 10, .12); position: absolute; z-index: 2; display: grid; justify-items: center; align-content: start; min-height: 60%; padding: 24px 11px 20px; font: 800 clamp(24px, 2.2vw, 32px)/1.04 var(--round);
+  outline: 1.2px solid var(--ink); box-shadow: 0 12px 24px -14px rgba(60, 30, 20, .5); transform-origin: 100% 0; }
 .nobori [lang='ja'] { writing-mode: vertical-rl; text-orientation: upright; }
 /* The bamboo pole down the right edge and the bar across the top. */
-.nobori::before { content: ''; position: absolute; top: -14px; right: -9px; bottom: -70px; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #a77a3a, #dcb46e 50%, #8e652e); }
-.nobori::after { content: ''; position: absolute; top: -9px; left: 0; right: -9px; height: 5px; border-radius: 3px; background: linear-gradient(#dcb46e, #8e652e); }
-.nobori--white { right: 20px; top: 8%; color: #c2361f; background: linear-gradient(90deg, rgba(60, 30, 20, .05), transparent 35%), #fbf7ef; border-block: 10px solid #c2361f; }
-.nobori--indigo { right: 120px; top: 22%; color: #fff; background: linear-gradient(90deg, rgba(0, 0, 0, .12), transparent 35%), #23396a; border-top: 10px solid #c2361f; }
+.nobori::before { content: ''; position: absolute; top: -14px; right: -9px; bottom: -70px; width: 6px; border: 1px solid var(--ink); border-radius: 3px;
+  background: repeating-linear-gradient(transparent 0 46px, #7a5424 46px 48px, transparent 48px 50px), linear-gradient(90deg, #f0cf8a 0 40%, #c99a52 40% 70%, #8e652e 70%); }
+.nobori::after { content: ''; position: absolute; top: -9px; left: 0; right: -9px; height: 5px; border: 1px solid var(--ink); border-radius: 3px; background: linear-gradient(#f0cf8a 45%, #a77a3a 45%); }
+.nobori--white, .nobori--indigo, .nobori--red { background-image: repeating-linear-gradient(180deg, var(--loop) 0 8px, transparent 8px 42px), linear-gradient(90deg, var(--fold) 0 14%, transparent 14% 52%, var(--fold) 52% 63%, transparent 63%);
+  background-size: 4px 100%, 100% 100%; background-position: 100% 6px, 0 0; background-repeat: no-repeat; }
+.nobori--white { --loop: #c2361f; right: 20px; top: 8%; color: #c2361f; background-color: #fbf7ef; border-block: 10px solid #c2361f; }
+.nobori--indigo { --loop: #fbf7ef; --fold: rgba(0, 0, 20, .22); right: 120px; top: 22%; color: #fff; background-color: #23396a; border-top: 10px solid #c2361f; }
 .nobori--indigo small { margin-top: 10px; writing-mode: vertical-rl; color: #c3cfee; font: 700 9.5px var(--sans); text-transform: uppercase; letter-spacing: .24em; }
-.nobori--red { right: 218px; top: 12%; color: #fff; background: linear-gradient(90deg, rgba(0, 0, 0, .1), transparent 35%), #d23c25; border-top: 10px solid #fbf7ef; }
-.toro { position: absolute; z-index: 2; left: 2%; bottom: -2%; width: 88px; height: auto; fill: #aca79d; }
-.toro-window { fill: #5f5a51; }
-.toro-moss { fill: none; stroke: #8da068; stroke-width: 3; stroke-linecap: round; opacity: .75; }
+.nobori--red { --loop: #fbf7ef; --fold: rgba(60, 0, 0, .2); right: 218px; top: 12%; color: #fff; background-color: #d23c25; border-top: 10px solid #fbf7ef; }
+.toro { position: absolute; z-index: 2; left: 2%; bottom: -2%; width: 88px; height: auto; }
+.toro-stone { fill: #b4afa4; }
+.toro-shade { fill: #8a857b; }
+.toro-window { fill: #4f4a42; }
+.toro-speckle { fill: none; stroke: #6e695f; stroke-width: 1.6; stroke-linecap: round; opacity: .6; }
+.toro-chip { fill: none; stroke: #5a554c; stroke-width: .9; stroke-linecap: round; }
+.toro-ink { fill: none; stroke: #3a352e; stroke-width: 1.6; stroke-linejoin: round; }
+.toro-moss { fill: none; stroke: #7f9a52; stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 .8px 0 #3d4a22); }
 
 /* ---------- 02 About: the degree written on an ema ---------- */
 [data-theme='morning'] .about-lead em { color: #c2361f; text-shadow: none; }
@@ -159,13 +176,14 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .line-track { left: calc(var(--rail) - 10px); width: 20px; border-radius: 0; box-shadow: none;
   background: linear-gradient(90deg, transparent 4px, #8a8274 4px 6px, transparent 6px 14px, #8a8274 14px 16px, transparent 16px), repeating-linear-gradient(180deg, #b8986f 0 3px, transparent 3px 11px); }
 [data-theme='morning'] .line-train { filter: drop-shadow(0 4px 3px rgba(80, 50, 30, .35)); }
-[data-theme='morning'] .train-body { fill: #f5ead3; }
+[data-theme='morning'] .train-front { --ink: #3a2a1c; --body: #f5ead3; --shade: #dcc7a0; --band: #c2361f; --lamp: #ffe7a8; --metal: #4a3a2c; }
 [data-theme='morning'] .train-sign { fill: #2b2433; }
-[data-theme='morning'] .train-glass { fill: #34445e; stroke: none; }
-[data-theme='morning'] .train-pillar { stroke: #f5ead3; }
-[data-theme='morning'] .train-band { fill: #c2361f; }
-[data-theme='morning'] .train-lamp { fill: #ffe7a8; }
-[data-theme='morning'] :is(.train-coupler, .train-wheels) { fill: #4a3a2c; }
+[data-theme='morning'] .train-sign-text { stroke: #ffe7a8; }
+[data-theme='morning'] .train-glass { fill: #34445e; }
+[data-theme='morning'] .train-lamp { filter: none; }
+[data-theme='morning'] .train-rim { stroke: transparent; }
+[data-theme='morning'] .train-pantograph { stroke: #6e655a; }
+[data-theme='morning'] .train-wheels { fill: #2e241a; }
 [data-theme='morning'] .station::after { border-color: #c2361f; box-shadow: 0 12px 26px -18px rgba(120, 40, 20, .7); }
 [data-theme='morning'] .station[data-here] .station-code { border-color: #c2361f; color: #fff; background: #c2361f; box-shadow: 0 3px 0 #8a2414; }
 [data-theme='morning'] .line-hint { color: #c2361f; }
@@ -195,19 +213,50 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .neon-ring b { color: #2b2433; text-shadow: none; }
 [data-theme='morning'] .neon-ring small { color: var(--neon); }
 .omikuji { position: relative; width: 190px; height: min(46svh, 316px); }
-/* Drawn fortunes tied to two ropes between posts. */
-.omikuji-rack { position: absolute; top: 0; left: 0; right: 0; height: 40%; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; place-items: center; padding: 0 10px; border-inline: 6px solid #8e652e;
-  background: linear-gradient(#b9935a, #b9935a) 0 25% / 100% 3px no-repeat, linear-gradient(#b9935a, #b9935a) 0 75% / 100% 3px no-repeat; }
-.omikuji-rack i { width: 9px; height: 22px; border-radius: 1px; background: linear-gradient(#fffdf8 45%, #efe8db); box-shadow: 0 1px 2px rgba(60, 40, 20, .25); transform: rotate(-8deg); }
+/* Drawn fortunes tied to two ropes between posts, under a little roof. Drawn in play/honours.tsx. */
+.omikuji { --ink: #3a2414; }
+.om-roof { position: absolute; z-index: 1; left: -12px; top: -14px; width: 214px; height: 24px; overflow: visible; }
+.om-roof-board { fill: #6e4a26; }
+.om-roof-shade { fill: #4e3218; }
+.om-roof-tiles { fill: none; stroke: #8a6238; stroke-width: 1; }
+.om-roof-edge { fill: #2e2219; stroke: var(--ink); stroke-width: .8; }
+.omikuji-rack { position: absolute; top: 0; left: 0; right: 0; height: 40%; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; place-items: center; padding: 0 10px; }
+.om-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.om-frame * { vector-effect: non-scaling-stroke; }
+.om-rope { fill: none; stroke: #c9a46c; stroke-width: 3.4; }
+.om-rope-twist { fill: none; stroke: #8a6a3e; stroke-width: 3.4; stroke-dasharray: 1.6 2.4; }
+.om-post { fill: #8e652e; stroke: var(--ink); stroke-width: 1.1; }
+.om-post-shade { fill: none; stroke: #6a4a20; stroke-width: 2.4; }
+/* Each fortune is folded into a strip and knotted round the rope: a lit half, a shaded half, a knot. */
+.omikuji-rack i { position: relative; width: 9px; height: 22px; border: .8px solid #8a7458; border-radius: 1px; background: linear-gradient(90deg, #fffdf8 52%, #e9dfcc 52%); box-shadow: 0 2px 2px -1px rgba(60, 40, 20, .3); transform: rotate(-8deg); }
+.omikuji-rack i::before { content: ''; position: absolute; left: -2.5px; right: -2.5px; top: 40%; height: 5px; border: .8px solid #8a7458; border-radius: 2px; background: linear-gradient(#fffdf8 50%, #e6dbc6 50%); }
 .omikuji-rack i:nth-child(3n) { transform: rotate(10deg); height: 19px; }
 .omikuji-rack i:nth-child(4n + 1) { transform: rotate(3deg); }
 /* The six-sided box the sticks are shaken from. */
-.omikuji-box { position: absolute; left: 50%; bottom: 0; display: grid; place-items: center; width: 96px; height: 54%; margin-left: -48px; border-radius: 6px 6px 3px 3px;
-  background: linear-gradient(90deg, #6e4a26 0 16%, #b07f44 16% 84%, #6e4a26 84%); box-shadow: inset 0 8px 0 #5a3c1e, 0 18px 24px -16px rgba(60, 30, 10, .7); }
-.omikuji-box::before { content: ''; position: absolute; top: -26px; left: 58%; width: 5px; height: 34px; border-radius: 2px; background: #e3c48e; transform: rotate(12deg); }
-.omikuji-box span { writing-mode: vertical-rl; padding: 10px 5px; border: 1px solid rgba(194, 54, 31, .35); color: #c2361f; background: #fbf6ec; font: 800 16px/1.05 var(--round); }
+.omikuji-box { position: absolute; left: 50%; bottom: 0; display: block; width: 96px; height: 54%; margin-left: -48px; background: none; }
+.om-box { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.om-contact { fill: #5a3c1e; opacity: .28; }
+.om-stick-wood { fill: none; stroke: #e8cf9c; stroke-width: 4.4; stroke-linecap: round; }
+.om-stick-tip { fill: none; stroke: #c2361f; stroke-width: 4.4; }
+.om-stick { filter: drop-shadow(.8px 0 0 var(--ink)) drop-shadow(-.8px 0 0 var(--ink)); }
+.om-face--left { fill: #c99558; }
+.om-face--front { fill: #b07f44; }
+.om-face--right { fill: #7c5428; }
+.om-top { fill: #8e6534; stroke: var(--ink); stroke-width: .8; }
+.om-hole { fill: #1e140c; }
+.om-grain { fill: none; stroke: #7a4e22; stroke-width: .7; opacity: .45; }
+.om-band { fill: #2e2219; }
+.om-brass { fill: #dcae4c; stroke: var(--ink); stroke-width: .6; }
+.om-label { fill: #fbf6ec; stroke: var(--ink); stroke-width: .7; }
+.om-label-line { fill: none; stroke: #c2361f; stroke-width: .9; }
+.om-label-text { fill: #c2361f; font: 800 15px var(--round); text-anchor: middle; }
+.om-shine { fill: none; stroke: #ecc68e; stroke-width: 1.4; }
+.om-ink, .om-ink-thin { fill: none; stroke: var(--ink); stroke-linejoin: round; }
+.om-ink { stroke-width: 1.6; }
+.om-ink-thin { stroke-width: .9; }
+.omikuji-box.is-shaking .om-stick { opacity: 0; }
 /* One fortune drawn: 大吉, the best there is. */
-.omikuji-slip { position: absolute; right: -6px; bottom: 16%; padding: 12px 5px 10px; border-top: 4px solid #c2361f; color: #c2361f; background: #fffdf8; box-shadow: 0 8px 14px -8px rgba(60, 40, 20, .5); transform: rotate(9deg); }
+.omikuji-slip { position: absolute; right: -6px; bottom: 16%; padding: 12px 5px 10px; border: .8px solid #8a7458; border-top: 4px solid #c2361f; color: #c2361f; background: linear-gradient(90deg, #fffdf8 70%, #efe6d4 70%); box-shadow: 0 8px 14px -8px rgba(60, 40, 20, .5), inset 0 0 0 2px #fffdf8, inset 0 0 0 2.8px rgba(194, 54, 31, .5); transform: rotate(9deg); }
 .omikuji-slip span { writing-mode: vertical-rl; font: 800 19px/1 var(--round); }
 
 /* ---------- 06 Skills: a wooden notice board ---------- */

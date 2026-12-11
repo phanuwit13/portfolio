@@ -48,17 +48,31 @@ export function TicketToy() {
 const pad = (value: number) => String(value).padStart(2, '0')
 
 /** The train, seen from the front: destination sign, windscreen, a coloured band and two headlights. */
+/** The train seen head-on, inked and cel-shaded: pantograph, lit destination sign, split windscreen, headlamps. */
 function TrainFront() {
   return <svg className="train-front" viewBox="0 0 30 40" aria-hidden="true">
-    <rect className="train-body" x="2" y="2" width="26" height="33" rx="7" />
-    <rect className="train-sign" x="8" y="5" width="14" height="4" rx="1" />
-    <rect className="train-glass" x="5" y="11" width="20" height="12" rx="3" />
-    <path className="train-pillar" d="M15 11v12" />
-    <rect className="train-band" x="2" y="25" width="26" height="3" />
-    <circle className="train-lamp" cx="8.5" cy="31" r="2" />
-    <circle className="train-lamp" cx="21.5" cy="31" r="2" />
-    <rect className="train-coupler" x="12" y="31" width="6" height="4" rx="1" />
-    <path className="train-wheels" d="M6 35h6v3H6zM18 35h6v3h-6z" />
+    <path className="train-pantograph" d="M10 2.4 15-2.6l5 5M11.4-2.6h7.2" />
+    <path className="train-body" d="M4 4.4Q4 2 6.6 2h16.8Q26 2 26 4.4l2 25.6V33q0 2-2 2H4q-2 0-2-2v-3Z" />
+    <path className="train-shade" d="M20 2h3.4Q26 2 26 4.4l2 25.6V33q0 2-2 2h-5Z" />
+    <path className="train-shine" d="M7.4 3.6h8.6" />
+    <rect className="train-sign" x="8.5" y="4.4" width="13" height="4" rx=".8" />
+    <path className="train-sign-text" d="M10.4 6.4h3.6M15.8 6.4h3.8" />
+    <path className="train-glass" d="M5.4 11.4Q5.6 10 7 10h16q1.4 0 1.6 1.4l.8 10.2q.1 1.4-1.3 1.4H5.9q-1.4 0-1.3-1.4Z" />
+    <path className="train-glare" d="M8.4 10.4h3l-3.6 12.2H5.6Z" />
+    <path className="train-pillar" d="M15 10v13" />
+    <path className="train-wiper" d="M9.4 22.4l3.4-4.4M18.8 22.4l3.4-4.4" />
+    <path className="train-band" d="M2.4 25h25.2l.2 3.2H2.2Z" />
+    <path className="train-band-shine" d="M3 25.8h24" />
+    <circle className="train-lamp" cx="7.6" cy="31" r="2.1" />
+    <circle className="train-lamp" cx="22.4" cy="31" r="2.1" />
+    <circle className="train-lamp-core" cx="7.1" cy="30.5" r=".8" />
+    <circle className="train-lamp-core" cx="21.9" cy="30.5" r=".8" />
+    <rect className="train-plate" x="12.6" y="29" width="4.8" height="2.4" rx=".4" />
+    <path className="train-rim" d="M4.5 4.6 3 29" />
+    <path className="train-ink" d="M4 4.4Q4 2 6.6 2h16.8Q26 2 26 4.4l2 25.6V33q0 2-2 2H4q-2 0-2-2v-3Z" />
+    <rect className="train-coupler" x="12.4" y="32.6" width="5.2" height="3.6" rx=".8" />
+    <path className="train-skirt" d="M3 35h24l-1.6 2.4H4.6Z" />
+    <path className="train-wheels" d="M5.6 37.4h6v2.4h-6zM18.4 37.4h6v2.4h-6z" />
   </svg>
 }
 
