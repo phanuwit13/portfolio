@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App'
 import './tokyo.css'
 import './morning.css'
+import './play.css'
 
 const root = document.getElementById('root')!
 const app = <StrictMode><App /></StrictMode>

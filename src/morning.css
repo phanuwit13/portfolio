@@ -154,9 +154,21 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .ticket-stamp { border: 0; color: #fbf1df; background: #c2361f; box-shadow: inset 0 0 0 3px #f4e2c4, inset 0 0 0 5px #c2361f; }
 [data-theme='morning'] .facts dt { color: var(--neon); text-shadow: none; }
 
-/* ---------- 03 Experience: a stepping-stone path the sun climbs ---------- */
-[data-theme='morning'] .line-track { left: 23px; width: 12px; border-radius: 0; background: radial-gradient(ellipse closest-side, #c4bdb0 86%, transparent) 50% 0 / 12px 22px repeat-y; box-shadow: none; }
-[data-theme='morning'] .line-train { left: -5px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fff1d2, #ffc06a 45%, #f0803a); box-shadow: 0 0 0 4px rgba(255, 190, 110, .3), 0 0 18px rgba(255, 160, 80, .8); }
+/* ---------- 03 Experience: a local line and the first train of the day ---------- */
+/* Two rails on wooden sleepers, centred on the same --rail as the night line. */
+[data-theme='morning'] .line-track { left: calc(var(--rail) - 10px); width: 20px; border-radius: 0; box-shadow: none;
+  background: linear-gradient(90deg, transparent 4px, #8a8274 4px 6px, transparent 6px 14px, #8a8274 14px 16px, transparent 16px), repeating-linear-gradient(180deg, #b8986f 0 3px, transparent 3px 11px); }
+[data-theme='morning'] .line-train { filter: drop-shadow(0 4px 3px rgba(80, 50, 30, .35)); }
+[data-theme='morning'] .train-body { fill: #f5ead3; }
+[data-theme='morning'] .train-sign { fill: #2b2433; }
+[data-theme='morning'] .train-glass { fill: #34445e; stroke: none; }
+[data-theme='morning'] .train-pillar { stroke: #f5ead3; }
+[data-theme='morning'] .train-band { fill: #c2361f; }
+[data-theme='morning'] .train-lamp { fill: #ffe7a8; }
+[data-theme='morning'] :is(.train-coupler, .train-wheels) { fill: #4a3a2c; }
+[data-theme='morning'] .station::after { border-color: #c2361f; box-shadow: 0 12px 26px -18px rgba(120, 40, 20, .7); }
+[data-theme='morning'] .station[data-here] .station-code { border-color: #c2361f; color: #fff; background: #c2361f; box-shadow: 0 3px 0 #8a2414; }
+[data-theme='morning'] .line-hint { color: #c2361f; }
 [data-theme='morning'] .station { background: linear-gradient(90deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .35)); }
 [data-theme='morning'] .station-code { border-color: #b2ab9e; color: #c2361f; background: #f7f3ea; font-weight: 800; box-shadow: 0 3px 0 #9c968a; }
 /* Line heights of the LED type at night, so the rounded type by day takes the same room. */
@@ -226,7 +238,7 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .contact-links a { border-color: rgba(90, 60, 40, .25); background: rgba(255, 251, 244, .82); }
 [data-theme='morning'] .contact-links a:hover { border-color: #2f5aa8; box-shadow: 0 6px 16px -8px rgba(47, 90, 168, .5); }
 /* The OPEN sign, painted on a board. */
-[data-theme='morning'] .open-sign { border-color: #6e4a26; background: linear-gradient(170deg, #f5e3c0, #e3c48e); box-shadow: 0 14px 24px -14px rgba(60, 30, 10, .6), inset 0 0 0 4px rgba(110, 74, 38, .18); }
+[data-theme='morning'] .sign-face { border-color: #6e4a26; background: linear-gradient(170deg, #f5e3c0, #e3c48e); box-shadow: 0 14px 24px -14px rgba(60, 30, 10, .6), inset 0 0 0 4px rgba(110, 74, 38, .18); }
 [data-theme='morning'] .open-sign [lang='ja'] { color: #2a170a; text-shadow: none; }
 [data-theme='morning'] .open-sign b { color: #c2361f; line-height: 26px; text-shadow: none; }
 [data-theme='morning'] .credits { color: var(--text-soft); background: rgba(255, 251, 244, .86); }

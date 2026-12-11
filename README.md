@@ -54,9 +54,28 @@ The 朝 / 夜 button in the top bar switches between the neon city at night and 
 
 - The theme is `<html data-theme>`. A script in `index.html` sets it before the first paint, from the visitor's saved choice or else their system's light or dark setting, so the page never flashes the wrong one. `src/hooks/use-theme.ts` switches it and saves the choice.
 - Both versions of each scene are in the page and the stylesheet shows one (`.night-only`, `.morning-only`), so switching moves nothing: the layout and the scroll position stay put. Morning light spreads out from the button (a View Transition); browsers without View Transitions, and visitors who prefer reduced motion, switch at once.
-- Every page has a morning version. The train ticket becomes a wooden ema plaque with the GPA as a red hanko seal; the train line becomes a stepping-stone path with the sun climbing it; the shop signs become noren curtains; the neon rings become ensō brush circles and the vending machine an omikuji stand with a 大吉 fortune drawn; the departure board becomes a wooden notice board; and the contact page looks over the city in the late-morning light. The Contents route map and the Ask guide have a paper look too.
+- Every page has a morning version. The train ticket becomes a wooden ema plaque with the GPA as a red hanko seal; the neon line becomes a local railway on wooden sleepers with a cream-and-vermilion first train (始発列車); the shop signs become noren curtains; the neon rings become ensō brush circles and the vending machine an omikuji stand with a 大吉 fortune drawn; the departure board becomes a wooden notice board; and the contact page looks over the city in the late-morning light. The Contents route map and the Ask guide have a paper look too.
 - Morning styles live in `src/morning.css`. The neon colour variables keep their names and take vermilion, indigo, ochre and plum values by day.
 - Each morning piece takes exactly the room of the night piece it replaces (same box sizes and line heights, a greeting and subtitle as long as the night's, roofs and gables drawn outside the box), so no text moves when the theme changes, on desktop or on a phone. Keep it that way when changing either side.
+
+## Things to play with
+
+Every page has a small toy, built with canvas, CSS and the Web Animations API (no game library). Each one is a real button or has one, so it works from the keyboard too.
+
+| Page | Night | Morning |
+|---|---|---|
+| 01 Introduction | Tap the red lantern to swing it, poke a sign to make it flicker, run the pointer across the wires to pluck them | Light the stone lantern, flap the nobori banners |
+| 02 About | Punch holes in the train ticket | Press red seals onto the ema plaque |
+| 03 Experience | Tap a station or its card: the train runs there and that job's card lights up | The same, on the morning local line |
+| 04 Selected work | Pet the street cat; it hops between shop signs | The same cat, in daylight colours |
+| 05 Honours | Buy a drink; four sevens wins a second one | Shake the omikuji box; tie a bad fortune to the rack |
+| 06 Skills | Call a train to a track: the row flips and the ticker announces it | The same, on the notice board |
+| 07 Contact | Tap the sky for fireworks, flip the 営業中 / 準備中 sign | Tap the sky for a flock of birds |
+
+- **Stamp rally:** the first time a toy is used it earns that page's stamp (灯 印 駅 猫 福 技 花). A short toast shows each one, the card in Contents keeps count, and all seven set off a show on the contact page. Stamps are kept in `localStorage` (`phanuwit-stamps`); "Start again" in the card clears them. A pulsing ring marks each toy until its stamp is collected.
+- **Sound effects** are synthesised with Web Audio (`src/play/sfx.ts`) and play only while Sound is on.
+- With reduced motion the toys still work and still earn stamps, but nothing swings, flies or flips.
+- The toys live in `src/play/` and `src/play.css`. Their first render is the same on the server and in the browser; anything random happens only after a tap.
 
 ## Other features
 

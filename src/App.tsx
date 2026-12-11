@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
-import { education, experiences, profile, selectedWork, skillGroups } from './data/profile'
+import { education, profile, selectedWork } from './data/profile'
 import { flatQuery, folios, useActiveFolio, useFolios } from './hooks/use-folios'
 import { useAmbientAudio } from './hooks/use-ambient-audio'
 import { useReveal } from './hooks/use-reveal'
 import { useTheme } from './hooks/use-theme'
-import { City, Omikuji, Pole, Shrine, SignCluster, VendingMachine, Wires } from './components/City'
+import { City, Pole, Wires } from './components/City'
 import QuestionGuide from './components/QuestionGuide'
+import { StreetCat } from './play/cat'
+import { Omikuji, VendingMachine } from './play/honours'
+import { Shrine, SignCluster } from './play/intro'
+import { DepartureBoard, TicketToy, TrainLine } from './play/pages'
+import { setSoundOn } from './play/sfx'
+import { OpenSign, Sky } from './play/sky'
+import { StampCard, StampToast } from './play/stamps'
 
 /** Stagger position for reveals. */
 const at = (i: number) => ({ '--i': i }) as CSSProperties
@@ -67,8 +74,6 @@ const mentorship = [
 ]
 /** Each piece of work is a shopfront with its own sign. */
 const shopSigns = [{ jp: '商い', tone: 'pink' }, { jp: '小売', tone: 'cyan' }, { jp: 'ブランド', tone: 'amber' }, { jp: '決済', tone: 'violet' }]
-const skillJapanese = ['フロントエンド', '状態とデータ', 'バックエンド', 'データベース', '設計と道具', 'リーダーシップ']
-const ticker = '次は、連絡先です。 The next stop is Contact. ・ '
 
 function App() {
   const { book, go } = useFolios()
@@ -84,6 +89,9 @@ function App() {
   const menu = useRef<HTMLDialogElement>(null)
   const menuTrigger = useRef<HTMLButtonElement>(null)
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle')
+
+  // The toys' little sounds play only while Sound is on.
+  useEffect(() => setSoundOn(enabled), [enabled])
 
   useEffect(() => {
     if (!opening) return
@@ -174,7 +182,7 @@ function App() {
 
     <main ref={book} className="book">
       <Folio index={0} className="folio-intro">
-        <Wires className="intro-wires" />
+        <Wires className="intro-wires" page={0} />
         <div className="intro-text">
           <p className="intro-greeting" data-lit style={at(0)}><span lang="ja" className="night-only">こんばんは</span><span lang="ja" className="morning-only">おはよう</span><span>Good<span className="night-only"> evening</span><span className="morning-only"> morning</span>, I am</span></p>
           <h1 id="intro-title" data-lit style={at(1)}><span className="intro-first">{profile.firstName}</span> <span className="intro-last">Kittirong</span></h1>
@@ -206,6 +214,7 @@ function App() {
               <p>{education.institution}</p>
               <p className="ticket-meta">{education.distinction}</p>
               <span className="ticket-stamp" role="img" aria-label={`GPA ${education.gpa}`}><b>{education.gpa}</b><small>GPA</small></span>
+              <TicketToy />
             </div>
             <dl className="facts">{facts.map(([figure, label, tone], i) => <div key={figure} className={`neon--${tone}`} data-reveal style={at(i + 2)}><dt>{figure}</dt><dd>{label}</dd></div>)}</dl>
           </aside>
@@ -214,27 +223,16 @@ function App() {
 
       <Folio index={2} className="folio-experience">
         <Heading index={2} />
-        <p className="folio-intro-line" data-reveal><span lang="ja" aria-hidden="true" className="night-only">各駅停車・新しい順</span><span lang="ja" aria-hidden="true" className="morning-only">朝の参道・新しい順</span> Every stop on the line, newest first.</p>
-        <div className="line">
-          <span className="line-track" aria-hidden="true"><span className="line-train" /></span>
-          {experiences.map((experience, i) => <article className="station" key={experience.company} data-reveal style={at(i)}>
-            <span className="station-code" aria-hidden="true"><small>P</small>{pad(experiences.length - i)}</span>
-            <div className="station-meta">
-              <p className="station-period">{experience.period}</p>
-              <h3>{experience.role}</h3>
-              <p className="station-company">{experience.shortName}{experience.current && <span className="station-current"><span lang="ja" aria-hidden="true">在籍中</span> Current role</span>}</p>
-              {experience.earlierRole && <p className="station-earlier">Before: {experience.earlierRole.role} <span>{experience.earlierRole.period}</span></p>}
-            </div>
-            <ul>{experience.highlights.map(point => <li key={point}>{point}</li>)}</ul>
-          </article>)}
-        </div>
+        <p className="folio-intro-line" data-reveal><span lang="ja" aria-hidden="true" className="night-only">各駅停車・新しい順</span><span lang="ja" aria-hidden="true" className="morning-only">始発列車・新しい順</span> Every stop on the line, newest first. <span className="line-hint">Tap a station to ride there.</span></p>
+        <TrainLine order={at} />
       </Folio>
 
       <Folio index={3} className="folio-work">
         <Heading index={3} />
         <p className="folio-intro-line" data-reveal>Four shopfronts on one street, each lit by its own sign.</p>
         <div className="street">
-          <Wires className="street-wires" />
+          <Wires className="street-wires" page={3} />
+          <StreetCat />
           {selectedWork.map((work, i) => <article className={`shop neon--${shopSigns[i].tone}`} key={work.id} data-reveal style={at(i)}>
             {i > 0 && <Pole className="shop-pole" />}
             <p className="shop-sign" aria-hidden="true"><span className="shop-number">{pad(i + 1)}</span><span lang="ja">{shopSigns[i].jp}</span></p>
@@ -269,23 +267,13 @@ function App() {
 
       <Folio index={5} className="folio-skills">
         <Heading index={5} />
-        <div className="board" data-reveal>
-          <table className="board-table">
-            <caption className="sr-only">Technical skills by area</caption>
-            <thead><tr><th scope="col"><span lang="ja" aria-hidden="true">番線</span> Track</th><th scope="col"><span lang="ja" aria-hidden="true">分野</span> Area</th><th scope="col"><span lang="ja" aria-hidden="true">技術</span> Skills</th></tr></thead>
-            <tbody>{skillGroups.map((group, i) => <tr key={group.category} data-reveal style={at(i)}>
-              <td className="board-track"><span>{i + 1}</span></td>
-              <th scope="row"><span className="board-jp" lang="ja" aria-hidden="true">{skillJapanese[i]}</span><span className="board-area">{group.category}</span></th>
-              <td><ul className="board-skills">{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></td>
-            </tr>)}</tbody>
-          </table>
-          <p className="board-ticker" aria-hidden="true"><span>{ticker.repeat(3)}</span></p>
-        </div>
+        <DepartureBoard />
       </Folio>
 
       <Folio index={6} className="folio-contact">
         <City variant="dusk" className="contact-city contact-city--night" />
         <City variant="morning" className="contact-city contact-city--morning" />
+        <Sky />
         <div className="contact-text">
           <p className="contact-kicker" data-reveal><span lang="ja" aria-hidden="true">お便りお待ちしています</span> Write to me</p>
           <h2 id="contact-title" data-reveal style={at(1)}>Let’s <em>talk.</em></h2>
@@ -301,7 +289,7 @@ function App() {
             <a href={profile.resume} download>Resume <Arrow diagonal /></a>
           </div>
         </div>
-        <p className="open-sign" data-reveal style={at(3)} aria-hidden="true"><span lang="ja">営業中</span><b>OPEN</b></p>
+        <OpenSign style={at(3)} />
         <footer className="credits"><span suppressHydrationWarning>© {new Date().getFullYear()} {profile.name}</span><span>The city on these pages is drawn in code.</span></footer>
       </Folio>
     </main>
@@ -312,12 +300,14 @@ function App() {
     </div>}
     {error && <p className="sound-error" role="status">{error}</p>}
     <QuestionGuide />
+    <StampToast />
 
     <dialog ref={menu} className="contents-dialog" aria-labelledby="contents-heading" onCancel={() => setMenuOpen(false)} onClick={event => { if (event.target === menu.current) closeMenu() }}>
       <div className="contents-board">
         <div className="contents-head"><h2 id="contents-heading"><span lang="ja" aria-hidden="true">目次</span> Contents</h2><button type="button" className="contents-close" onClick={closeMenu} aria-label="Close contents">Close <span aria-hidden="true">×</span></button></div>
         <p className="contents-sub"><span lang="ja" aria-hidden="true">路線図</span> Route map</p>
         <nav aria-label="Portfolio pages"><RouteMap jump={jump} /></nav>
+        <StampCard />
         <div className="contents-extras"><a href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a><button type="button" onClick={toggle} onPointerEnter={prepare} onFocus={prepare} aria-pressed={enabled} aria-busy={loading}>{loading ? 'Loading music…' : enabled ? 'Sound on' : 'Sound off'}</button></div>
       </div>
     </dialog>

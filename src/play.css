@@ -1,0 +1,216 @@
+/*
+ * The toys on every page and the stamp rally that ties them together (see
+ * src/play). Night styles come first and the morning's follow each one. No
+ * toy changes the size of anything around it, so switching between night and
+ * morning still moves nothing.
+ */
+
+/* ---------- Shared ---------- */
+.toy-hit { position: absolute; inset: 0; z-index: 3; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(.lantern, .toro, .station-code, .cat, .vending-led, .vending-can, .omikuji-box, .board-track button) { -webkit-tap-highlight-color: transparent; }
+/* A ring pulses round each toy until its page's stamp is collected. */
+.toy-ring { position: absolute; inset: -9px; border: 2px solid var(--cyan); border-radius: 50%; opacity: .75; pointer-events: none; }
+[data-theme='morning'] .toy-ring { border-color: #c2361f; }
+@media (prefers-reduced-motion: no-preference) {
+  .toy-ring { animation: toy-ring 2.4s ease-out infinite; }
+  @keyframes toy-ring { 0% { transform: scale(.86); opacity: .9; } 70%, 100% { transform: scale(1.28); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toy-ring { border-style: dashed; }
+}
+
+/* ---------- 01 The lantern, the signs and the stone lantern ---------- */
+.lantern { padding: 0; border: 0; cursor: pointer; }
+.lantern:hover { filter: brightness(1.12); }
+.signs .sign, .nobori { cursor: pointer; }
+.toro { padding: 0; border: 0; background: none; cursor: pointer; }
+.toro svg { display: block; width: 100%; height: auto; }
+.toro .toy-ring { inset: 22% -6% 52%; border-radius: 40%; }
+.toro-flame { fill: #ffae45; opacity: 0; transition: opacity .3s; transform-origin: 45px 76px; }
+.toro[aria-pressed='true'] .toro-window { fill: #ffe1a0; }
+.toro[aria-pressed='true'] .toro-flame { opacity: 1; }
+.toro[aria-pressed='true'] svg { filter: drop-shadow(0 0 14px rgba(255, 168, 80, .85)); }
+
+/* ---------- 02 Punch holes and seals ---------- */
+.ticket-marks { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.ticket-mark { position: absolute; translate: -50% -50%; }
+/* A hole through the ticket, showing the dark page behind, and the scrap of card falling away. */
+.ticket-mark--punch { width: 13px; height: 13px; border-radius: 50%; background: #0b0a24; box-shadow: inset 0 2px 3px #000, 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 0 1.5px rgba(18, 34, 62, .18); }
+.ticket-mark--punch s { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(160deg, #eefcff, #bde9f5); opacity: 0; }
+.ticket-mark--seal b { display: grid; place-items: center; width: 36px; height: 36px; border: 2.5px solid #c2361f; border-radius: 6px; color: #c2361f; font: 800 21px/1 var(--round); rotate: var(--tilt); opacity: .84; mix-blend-mode: multiply;
+  box-shadow: inset 0 0 0 2px rgba(194, 54, 31, .18); }
+.ticket-hit .toy-ring { inset: auto; top: 12px; left: 50%; width: 18px; height: 18px; margin-left: -9px; }
+
+/* ---------- 03 The stations ---------- */
+.station { cursor: pointer; }
+button.station-code { padding: 0; cursor: pointer; }
+.station:hover .station-code { box-shadow: 0 0 18px var(--pink); }
+[data-theme='morning'] .station:hover .station-code { box-shadow: 0 0 0 4px rgba(194, 54, 31, .18); }
+
+/* ---------- 04 The street cat ---------- */
+.cat { position: absolute; z-index: 4; left: 0; top: -40px; width: 62px; height: 55px; padding: 0; border: 0; background: none; cursor: pointer; }
+/* It waits off stage until the script has found its seat. */
+.cat:not([style]) { visibility: hidden; }
+.cat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cat[data-facing='right'] svg { scale: -1 1; }
+.cat .toy-ring { inset: -6px -4px -2px; }
+.cat-fur { fill: #1d1838; stroke: rgba(255, 150, 210, .6); stroke-width: 1; }
+.cat-tail { fill: none; stroke: #1d1838; stroke-width: 4.5; stroke-linecap: round; transform-origin: 34px 41px; filter: drop-shadow(0 0 1px rgba(255, 150, 210, .7)); }
+.cat-patch, .cat-smile { display: none; }
+.cat-ear { fill: #4a2f62; }
+.cat-eyes { fill: #ffd84a; filter: drop-shadow(0 0 2px #ffd84a); transform-origin: 26px 14px; }
+.cat-smile { fill: none; stroke: #ffd84a; stroke-width: 1.4; stroke-linecap: round; }
+.cat-nose { fill: #ff8ab8; }
+.cat-whiskers { stroke: rgba(255, 255, 255, .42); stroke-width: .7; }
+.cat[data-happy] .cat-eyes { display: none; }
+.cat[data-happy] .cat-smile { display: inline; }
+[data-theme='morning'] .cat-fur { fill: #fffaf2; stroke: #4a3628; stroke-width: 1.1; }
+[data-theme='morning'] .cat-tail { stroke: #e8954a; filter: none; }
+[data-theme='morning'] .cat-patch { display: inline; }
+.cat-patch--orange { fill: #e8954a; }
+.cat-patch--black { fill: #2e2622; }
+[data-theme='morning'] .cat-ear { fill: #f3b8a8; }
+[data-theme='morning'] .cat-eyes { fill: #2b2433; filter: none; }
+[data-theme='morning'] .cat-smile { stroke: #2b2433; }
+[data-theme='morning'] .cat-nose { fill: #e88b8b; }
+[data-theme='morning'] .cat-whiskers { stroke: rgba(60, 40, 30, .45); }
+.cat-says { position: absolute; left: 50%; bottom: 100%; translate: -50% -4px; padding: 1px 9px; border-radius: 999px; color: #1a0a20; background: #fff; font: 800 13px/1.6 var(--round); white-space: nowrap; box-shadow: 0 0 12px rgba(255, 79, 168, .6); }
+[data-theme='morning'] .cat-says { color: #fff; background: #c2361f; box-shadow: 0 6px 12px -6px rgba(60, 30, 10, .5); }
+.cat-heart { position: absolute; left: calc(50% + var(--x)); top: 4px; width: 12px; height: 11px; background: var(--pink); opacity: 0;
+  clip-path: path('M6 11 L0.8 5.8 A3.1 3.1 0 0 1 6 1.8 A3.1 3.1 0 0 1 11.2 5.8 Z'); }
+
+/* ---------- 05 The vending machine ---------- */
+.vending-window [data-drink] { cursor: pointer; }
+.vending-row i:hover { filter: brightness(1.18); }
+.vending-buttons b { position: relative; }
+/* A finger-sized target round each small button. */
+.vending-buttons b::before { content: ''; position: absolute; inset: -7px -1px; }
+.vending-buttons b.is-pressed { background: #fff; box-shadow: 0 0 8px #fff; }
+.vending-led { position: relative; border: 0; cursor: pointer; }
+.vending-led:hover { box-shadow: 0 0 0 1px rgba(87, 255, 154, .5); }
+.vending-led .toy-ring { inset: -6px -8px; border-radius: 8px; }
+.vending[data-lucky] .vending-led { color: #ffe066; text-shadow: 0 0 8px #ffbe4a; }
+.vending-tray { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.vending-can { width: 30px; height: 13px; padding: 0; border: 0; border-radius: 4px; cursor: pointer;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 45%, color-mix(in srgb, var(--c) 65%, #000)); box-shadow: 0 0 6px rgba(255, 255, 255, .35); }
+
+/* ---------- 05 The omikuji box ---------- */
+.omikuji-box { padding: 0; border: 0; cursor: pointer; transform-origin: 50% 100%; }
+.omikuji-box .toy-ring { inset: -10px; border-radius: 14px; }
+.omikuji-box.is-shaking::before { opacity: 0; }
+.omikuji-rack i.is-tied { position: absolute; width: 9px; height: 20px; translate: -50% -50%; background: linear-gradient(#fffdf8 45%, #efe8db); border-top: 3px solid #c2361f; }
+.fortune-card { position: absolute; z-index: 6; left: 50%; top: -6px; margin-left: -119px; width: 238px; padding: 14px 16px 12px; border-top: 5px solid #c2361f; border-radius: 3px; color: #2b2433; background: #fffdf8; text-align: left;
+  box-shadow: 0 18px 32px -14px rgba(60, 40, 20, .55), 0 0 0 1px rgba(110, 70, 50, .12); }
+.fortune-card.is-bad { border-top-color: #2b2433; }
+.fortune-head { display: flex; align-items: baseline; gap: 10px; color: #c2361f; font: 700 11.5px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.fortune-card.is-bad .fortune-head { color: #2b2433; }
+.fortune-head [lang='ja'] { font: 800 28px/1 var(--round); letter-spacing: 0; }
+.fortune-text { margin-top: 8px; font-size: 14.5px; line-height: 1.5; }
+.fortune-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fortune-actions button { padding: 6px 13px; border: 1px solid rgba(110, 70, 50, .3); border-radius: 999px; background: none; cursor: pointer; font-size: 13px; }
+.fortune-actions button:first-child { color: #fff; background: #c2361f; border-color: #c2361f; }
+
+/* ---------- 06 The departure board ---------- */
+.board { --board-flash: rgba(255, 190, 74, .18); }
+[data-theme='morning'] .board { --board-flash: rgba(194, 54, 31, .12); }
+.board tbody tr { cursor: pointer; }
+.board-track button { position: relative; display: inline-grid; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.board tbody tr:hover .board-track span { box-shadow: 0 0 12px rgba(255, 255, 255, .8); }
+[data-theme='morning'] .board tbody tr:hover .board-track span { box-shadow: 0 0 0 4px rgba(194, 54, 31, .2); }
+.board-track .toy-ring { inset: -7px; }
+
+/* ---------- 07 The sky and the shop sign ---------- */
+.folio-contact .sheet { cursor: pointer; }
+.folio-contact :is(.contact-text, .credits) { cursor: auto; }
+.sky-toy, .sky-birds { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sky-birds { overflow: hidden; }
+.sky-flock { position: absolute; }
+.sky-flock i { position: absolute; left: 0; top: 0; width: calc(28px * var(--s, 1)); height: calc(11px * var(--s, 1)); opacity: 0; }
+.sky-flock i::before, .sky-flock i::after { content: ''; position: absolute; top: 0; width: 50%; height: 100%; border-top: 2px solid #3d4560; border-radius: 50% 50% 0 0; }
+.sky-flock i::before { left: 0; transform: rotate(14deg); transform-origin: 100% 100%; }
+.sky-flock i::after { right: 0; transform: rotate(-14deg); transform-origin: 0 100%; }
+.open-sign .toy-ring { inset: -10px; border-radius: 20px; }
+.sign-face--closed { transform: rotateY(180deg); border-color: #5e5578; background: rgba(16, 13, 38, .82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
+.sign-face--closed [lang='ja'] { color: #8d84a8; text-shadow: none; }
+.sign-face--closed b { color: #6f6890; text-shadow: none; letter-spacing: .2em; text-indent: .2em; }
+.open-sign[aria-pressed='true'] .sign-face--open { transform: rotateY(-180deg); }
+.open-sign[aria-pressed='true'] .sign-face--closed { transform: rotateY(0deg); }
+[data-theme='morning'] .sign-face--closed { border-color: #5c3c1c; background: linear-gradient(170deg, #c9a46c, #a9824c); }
+[data-theme='morning'] .sign-face--closed [lang='ja'] { color: #3a2414; }
+[data-theme='morning'] .sign-face--closed b { color: #6e4a26; }
+
+/* ---------- The stamp rally ---------- */
+.contents-board { max-height: calc(100svh - 32px); overflow: auto; }
+.stamp-card { margin-top: 16px; padding: 12px 14px; border: 1px dashed rgba(170, 160, 255, .35); border-radius: 12px; }
+.stamp-card h3 { display: flex; align-items: baseline; gap: 10px; font: 800 15px var(--round); }
+.stamp-card h3 [lang='ja'] { color: var(--pink-light); }
+.stamp-count { margin-left: auto; color: var(--text-soft); font: 400 13px var(--led); letter-spacing: .1em; }
+.stamp-card ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.stamp-slot { display: grid; place-items: center; aspect-ratio: 1; max-width: 46px; margin: 0 auto; border: 1.5px dashed rgba(170, 160, 255, .38); border-radius: 50%; color: rgba(241, 236, 255, .4); font: 400 12px var(--led); }
+.stamp-card li { display: grid; }
+.is-stamped .stamp-slot { border: 0; }
+.stamp-slot b, .stamp-mark { display: grid; place-items: center; width: 100%; height: 100%; border: 2.5px solid #ff4d6a; border-radius: 50%; color: #ff4d6a; font: 800 20px/1 var(--round); rotate: var(--tilt); box-shadow: inset 0 0 0 2px rgba(255, 77, 106, .22); }
+.stamp-help { margin-top: 10px; color: var(--text-soft); font-size: 13px; line-height: 1.5; }
+.stamp-help button { margin-left: 6px; padding: 2px 10px; border: 1px solid rgba(170, 160, 255, .35); border-radius: 999px; background: none; cursor: pointer; font-size: 12.5px; }
+[data-theme='morning'] .stamp-card { border-color: rgba(110, 70, 50, .3); }
+[data-theme='morning'] .stamp-slot { border-color: rgba(110, 70, 50, .3); color: rgba(43, 36, 51, .4); }
+[data-theme='morning'] :is(.stamp-slot b, .stamp-mark) { border-color: #c2361f; color: #c2361f; box-shadow: inset 0 0 0 2px rgba(194, 54, 31, .15); }
+
+.stamp-toast { position: fixed; z-index: 70; left: calc(var(--margin) + 28px); bottom: 30px; pointer-events: none; }
+.stamp-toast-card { display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border: 1px solid rgba(255, 196, 228, .45); border-radius: 14px; background: rgba(14, 11, 38, .94);
+  box-shadow: 0 0 24px -6px rgba(255, 79, 168, .55), 0 18px 30px -18px #000; }
+.stamp-mark { width: 46px; height: 46px; font-size: 24px; }
+.stamp-toast-text b { display: block; font: 800 15px var(--round); }
+.stamp-toast-text b [lang='ja'] { margin-right: 4px; color: var(--pink-light); }
+.stamp-toast-text small { display: block; color: var(--text-soft); font-size: 12.5px; }
+[data-theme='morning'] .stamp-toast-card { border-color: rgba(194, 54, 31, .3); background: rgba(255, 250, 242, .97); box-shadow: 0 18px 30px -16px rgba(60, 30, 10, .45); }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* The train rocks a little while it runs. */
+  .line-train[data-running] .train-front { animation: rattle .16s steps(2) infinite; }
+  @keyframes rattle { 50% { transform: translateY(-1px); } }
+  .toro[aria-pressed='true'] .toro-flame { animation: flame 1.4s ease-in-out infinite; }
+  @keyframes flame { 50% { transform: scale(.82, 1.1); opacity: .8; } }
+  .ticket-mark--punch s { animation: chad-fall .9s ease-in both; }
+  @keyframes chad-fall { from { opacity: 1; } to { opacity: 0; transform: translate(16px, 90px) rotate(260deg); } }
+  .ticket-mark--seal b { animation: seal-press .32s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes seal-press { from { opacity: 0; scale: 1.7; } }
+  .cat-tail { animation: tail 3.4s ease-in-out infinite; }
+  @keyframes tail { 50% { rotate: -16deg; } }
+  .cat-eyes { animation: blink 4.8s infinite; }
+  @keyframes blink { 0%, 93%, 100% { scale: 1 1; } 96% { scale: 1 .1; } }
+  .cat[data-happy] svg { animation: purr .14s linear infinite; }
+  @keyframes purr { 50% { translate: 0 .7px; } }
+  .cat-says { animation: pop .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes pop { from { opacity: 0; scale: .4; } }
+  .cat-heart { animation: heart-up 1.15s ease-out both; }
+  @keyframes heart-up { 0% { opacity: 0; transform: translateY(6px) scale(.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px) scale(1.15); } }
+  .vending-can { animation: can-drop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+  @keyframes can-drop { from { opacity: 0; transform: translateY(-18px) rotate(-24deg); } }
+  .vending[data-lucky] .vending-led { animation: lucky .26s steps(1) infinite; }
+  @keyframes lucky { 50% { opacity: .35; } }
+  .omikuji-rack i.is-tied { animation: tie-on .45s cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes tie-on { from { opacity: 0; transform: translateY(-14px) rotate(-30deg); } }
+  .fortune-card { animation: fortune-in .45s cubic-bezier(.2, .9, .3, 1.15) both; }
+  @keyframes fortune-in { from { opacity: 0; transform: translateY(12px) rotate(-3deg); } }
+  .sky-flock i { animation: bird-away 2.4s cubic-bezier(.3, .1, .4, 1) var(--delay) both, bird-flap .42s ease-in-out infinite; }
+  @keyframes bird-away { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 12% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
+  @keyframes bird-flap { 50% { scale: 1 .35; } }
+  .stamp-toast-card { animation: toast-in .45s cubic-bezier(.2, .9, .3, 1.2) both, toast-out .4s ease-in 2.4s forwards; }
+  .stamp-toast-card.is-complete { animation: toast-in .45s cubic-bezier(.2, .9, .3, 1.2) both, toast-out .4s ease-in 4.8s forwards; }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+  .stamp-toast-card .stamp-mark { animation: stamp-slam .5s cubic-bezier(.3, 1.6, .5, 1) .15s both; }
+  @keyframes stamp-slam { from { opacity: 0; scale: 1.9; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-face { transition: none; }
+  .cat-heart { opacity: 1; }
+}
+
+/* ---------- Small or short screens ---------- */
+@media (max-width: 899px), (max-height: 620px) {
+  .fortune-card { top: auto; bottom: calc(100% + 10px); }
+  .stamp-toast { left: 50%; top: 76px; bottom: auto; width: max-content; max-width: calc(100vw - 32px); translate: -50% 0; }
+}

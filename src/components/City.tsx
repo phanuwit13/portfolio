@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { sfx } from '../play/sfx'
+import { earn } from '../play/stamps'
 import type { CSSProperties } from 'react'
 
 /** A small seeded random generator, so the city looks the same on every visit. */
@@ -273,92 +275,88 @@ export function City({ variant, className = '' }: { variant: Variant; className?
   </div>
 }
 
-/** Overhead power lines, sagging between poles. They draw themselves in. */
-export function Wires({ className = '' }: { className?: string }) {
-  return <svg className={`wires ${className}`} viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-    <path pathLength={1} d="M0 6 Q 500 46 1000 4" />
-    <path pathLength={1} d="M0 16 Q 520 60 1000 14" />
-    <path pathLength={1} d="M0 1 Q 470 30 1000 24" />
+/** The three lines, as quadratic curves across a 1000 by 60 box. */
+const wireLines = [{ from: 6, at: 500, bend: 46, to: 4 }, { from: 16, at: 520, bend: 60, to: 14 }, { from: 1, at: 470, bend: 30, to: 24 }]
+type WireLine = typeof wireLines[number]
+const wirePath = (line: WireLine, offset = 0) => `M0 ${line.from} Q ${line.at} ${+(line.bend + offset).toFixed(2)} 1000 ${line.to}`
+
+/**
+ * Overhead power lines, sagging between poles. They draw themselves in, and a
+ * pointer crossing one plucks it: the line springs and wobbles back to rest.
+ */
+export function Wires({ className = '', page }: { className?: string; page?: number }) {
+  const svg = useRef<SVGSVGElement>(null)
+
+  useEffect(() => {
+    const element = svg.current
+    const area = element?.closest('.sheet')
+    if (!element || !area || page === undefined || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const paths = [...element.querySelectorAll('path')]
+    const lines = wireLines.map(() => ({ offset: 0, speed: 0, twanged: 0 }))
+    let last: { x: number; y: number; time: number } | null = null
+    let frame = 0
+    let previous = 0
+    const heightAt = (i: number, x: number) => {
+      const t = x / 1000
+      return (1 - t) ** 2 * wireLines[i].from + 2 * (1 - t) * t * (wireLines[i].bend + lines[i].offset) + t * t * wireLines[i].to
+    }
+    const step = (now: number) => {
+      const dt = Math.min(0.034, (now - previous) / 1000)
+      previous = now
+      let moving = false
+      lines.forEach((line, i) => {
+        line.speed += (-150 * line.offset - 3 * line.speed) * dt
+        line.offset += line.speed * dt
+        if (Math.abs(line.offset) < 0.05 && Math.abs(line.speed) < 0.5) {
+          line.offset = 0
+          line.speed = 0
+        } else moving = true
+        paths[i].setAttribute('d', wirePath(wireLines[i], line.offset))
+      })
+      frame = moving ? requestAnimationFrame(step) : 0
+    }
+    const move = (event: globalThis.PointerEvent) => {
+      const box = element.getBoundingClientRect()
+      if (!box.width || !box.height) return
+      const x = ((event.clientX - box.left) / box.width) * 1000
+      const y = ((event.clientY - box.top) / box.height) * 60
+      const time = event.timeStamp
+      if (last && x > 0 && x < 1000) {
+        const velocity = (y - last.y) / (Math.max(8, time - last.time) / 1000)
+        lines.forEach((line, i) => {
+          const height = heightAt(i, x)
+          if ((last!.y - height) * (y - height) >= 0) return
+          const middle = 4 * (x / 1000) * (1 - x / 1000)
+          line.speed += Math.max(-260, Math.min(260, velocity * 0.5)) * (0.4 + middle)
+          if (time - line.twanged > 140) {
+            line.twanged = time
+            sfx.twang(Math.abs(velocity) / 10)
+          }
+          earn(page)
+          if (!frame) {
+            previous = performance.now()
+            frame = requestAnimationFrame(step)
+          }
+        })
+      }
+      last = { x, y, time }
+    }
+    const leave = () => { last = null }
+    area.addEventListener('pointermove', move as EventListener)
+    area.addEventListener('pointerleave', leave)
+    return () => {
+      area.removeEventListener('pointermove', move as EventListener)
+      area.removeEventListener('pointerleave', leave)
+      cancelAnimationFrame(frame)
+    }
+  }, [page])
+
+  return <svg ref={svg} className={`wires ${className}`} viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+    {wireLines.map((line, i) => <path key={i} pathLength={1} d={wirePath(line)} />)}
   </svg>
 }
 
 /** A utility pole with its crossarms and a transformer. */
 export function Pole({ className = '' }: { className?: string }) {
   return <span className={`pole ${className}`} aria-hidden="true"><i /></span>
-}
-
-/** Signs hanging from the corner of a building: a neon tube, two lightboxes and a lantern. */
-export function SignCluster({ className = '' }: { className?: string }) {
-  return <div className={`signs ${className}`} aria-hidden="true">
-    <span className="signs-wall" />
-    <span className="sign sign--tube" data-reveal style={{ '--i': 2 } as CSSProperties}><span lang="ja">パヌウィット</span></span>
-    <span className="sign sign--box" data-reveal style={{ '--i': 3 } as CSSProperties}><span lang="ja">エンジニアリング</span><small>Engineering</small></span>
-    <span className="sign sign--amber" data-reveal style={{ '--i': 4 } as CSSProperties}><span lang="ja">マネージャー</span></span>
-    <span className="lantern" data-reveal style={{ '--i': 5 } as CSSProperties}><span lang="ja">夜</span></span>
-  </div>
-}
-
-const drinks = [
-  ['#3aa8ff', '#ff5d8f', '#ffd15c', '#7cf0b0', '#ffffff'],
-  ['#ff8a4c', '#3a5bff', '#e8f3ff', '#ff4d5e', '#5fe0d0'],
-  ['#c8955a', '#7a4a2a', '#ff7a3c', '#e2463a', '#f3d9a8'],
-]
-
-/** A vending machine glowing on the street corner: cold drinks on the left, warm on the right. */
-export function VendingMachine({ className = '' }: { className?: string }) {
-  return <div className={`vending ${className}`} aria-hidden="true" data-reveal>
-    <div className="vending-window">
-      {drinks.map((row, r) => <div className="vending-shelf" key={r}>
-        <div className="vending-row">{row.map((color, i) => <i key={i} style={{ '--c': color } as CSSProperties} />)}</div>
-        <div className="vending-buttons">{row.map((_, i) => <b key={i} className={r === 2 || i > 2 ? 'hot' : 'cold'} />)}</div>
-      </div>)}
-      <p className="vending-tags"><span className="cold" lang="ja">つめた〜い</span><span className="hot" lang="ja">あったか〜い</span></p>
-    </div>
-    <div className="vending-panel"><span className="vending-coin" /><span className="vending-led">¥130</span></div>
-    <div className="vending-tray" />
-  </div>
-}
-
-/**
- * The morning counterpart of the signs: a torii at the top of the approach,
- * three nobori banners stirring in the breeze and a stone lantern.
- */
-export function Shrine({ className = '' }: { className?: string }) {
-  return <div className={`shrine ${className}`} aria-hidden="true">
-    <svg className="torii" viewBox="0 0 320 300" data-reveal style={{ '--i': 1 } as CSSProperties}>
-      <path className="torii-black" d="M0 14 Q160 42 320 14 L313 33 Q160 56 7 33 Z" />
-      <path className="torii-red" d="M16 36 Q160 58 304 36 L300 50 Q160 70 20 50 Z" />
-      <path className="torii-red" d="M66 56 L84 56 L80 300 L58 300 Z M236 56 L254 56 L262 300 L240 300 Z" />
-      <rect className="torii-red" x="24" y="100" width="272" height="16" rx="2" />
-      <rect className="torii-red" x="152" y="62" width="16" height="38" />
-      <rect className="torii-black" x="141" y="60" width="38" height="34" rx="2" />
-      <rect className="torii-gold" x="145" y="64" width="30" height="26" rx="1" />
-      <text className="torii-plaque" x="160" y="84" textAnchor="middle">朝</text>
-      <path className="torii-black" d="M54 286 L84 286 L86 300 L52 300 Z M236 286 L266 286 L268 300 L234 300 Z" />
-    </svg>
-    <span className="nobori nobori--white" data-reveal style={{ '--i': 2 } as CSSProperties}><span lang="ja">パヌウィット</span></span>
-    <span className="nobori nobori--indigo" data-reveal style={{ '--i': 3 } as CSSProperties}><span lang="ja">エンジニアリング</span><small>Engineering</small></span>
-    <span className="nobori nobori--red" data-reveal style={{ '--i': 4 } as CSSProperties}><span lang="ja">マネージャー</span></span>
-    <svg className="toro" viewBox="0 0 90 190" data-reveal style={{ '--i': 5 } as CSSProperties}>
-      <circle cx="45" cy="13" r="7" />
-      <path d="M45 2 L48 8 L42 8 Z" />
-      <path d="M6 42 Q45 16 84 42 L78 48 L12 48 Z" />
-      <rect x="22" y="48" width="46" height="36" rx="2" />
-      <rect className="toro-window" x="33" y="55" width="24" height="22" rx="1" />
-      <path d="M14 84 L76 84 L70 96 L20 96 Z" />
-      <rect x="37" y="96" width="16" height="58" />
-      <path d="M20 154 L70 154 L76 170 L14 170 Z" />
-      <rect x="10" y="170" width="70" height="16" rx="2" />
-      <path className="toro-moss" d="M12 176 q8 -6 16 0 q6 -5 12 0 M60 158 q6 -4 12 0" />
-    </svg>
-  </div>
-}
-
-/** The morning's answer to the vending machine: fortunes tied to a rack, the box they come from, and one drawn. */
-export function Omikuji({ className = '' }: { className?: string }) {
-  return <div className={`omikuji ${className}`} aria-hidden="true">
-    <div className="omikuji-rack">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div>
-    <div className="omikuji-box"><span lang="ja">おみくじ</span></div>
-    <p className="omikuji-slip"><span lang="ja">大吉</span></p>
-  </div>
 }
