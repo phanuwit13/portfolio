@@ -297,10 +297,10 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .credits { color: var(--text-soft); background: rgba(255, 251, 244, .86); }
 
 /* ---------- Birds over the morning city ---------- */
-.city-bird { position: absolute; left: 0; width: calc(18px * var(--s, 1)); height: calc(7px * var(--s, 1)); opacity: .55; }
-.city-bird::before, .city-bird::after { content: ''; position: absolute; top: 0; width: 50%; height: 100%; border-top: 2px solid #4f566f; border-radius: 50% 50% 0 0; }
-.city-bird::before { left: 0; transform: rotate(14deg); transform-origin: 100% 100%; }
-.city-bird::after { right: 0; transform: rotate(-14deg); transform-origin: 0 100%; }
+/* Each bird steps through a strip of 54 frames of a pigeon (cruiseSprite in
+   src/play/birds.ts): four wingbeats, then a glide. Until the strip is drawn
+   --pigeon is unset and the birds are simply not there. */
+.city-bird { --frame: calc(40px * var(--s, 1)); position: absolute; left: 0; width: var(--frame); height: var(--frame); margin-top: calc(-20px * var(--s, 1)); opacity: .62; background: var(--pigeon) 0 0 / calc(var(--frame) * 54) 100% no-repeat; }
 
 /* ---------- Opening: the sliding doors are drawn apart ---------- */
 .shoji { position: absolute; inset: 0 var(--margin); display: grid; place-content: center; }
@@ -355,9 +355,11 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
   .omikuji-rack i { animation: flutter 3.2s ease-in-out infinite; }
   .omikuji-rack i:nth-child(odd) { animation-duration: 4.1s; animation-delay: -1.3s; }
   @keyframes flutter { 50% { translate: 1px 0; rotate: 6deg; } }
-  .city-bird { animation: fly var(--d) linear infinite, flap 1.1s ease-in-out infinite; }
+  .city-bird { animation: fly var(--d) linear infinite, pigeon-wings 1.8s steps(54) infinite, pigeon-rise 1.8s ease-in-out infinite; }
   @keyframes fly { from { transform: translateX(-40px); } to { transform: translateX(calc(100vw + 40px)); } }
-  @keyframes flap { 50% { scale: 1 .4; } }
+  @keyframes pigeon-wings { to { background-position-x: calc(var(--frame) * -54); } }
+  /* A bird gains a little height while it beats its wings and sinks in the glide. */
+  @keyframes pigeon-rise { 55% { translate: 0 calc(-3px * var(--s, 1)); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .city-bird { display: none; }

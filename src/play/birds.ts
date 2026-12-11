@@ -249,3 +249,46 @@ export function drawBirds(g: CanvasRenderingContext2D, birds: Bird[], width: num
   }
   g.globalAlpha = 1
 }
+
+/** Frames in the strip of a far-off pigeon cruising past, one every 1/30 s: four wingbeats, then a glide. */
+export const CRUISE_FRAMES = 54
+const CRUISE_FPS = 30
+
+/** Wingbeat phase and how far the wings are held, at time t into one cruise cycle. */
+function cruisePose(t: number): [number, number] {
+  const flapping = 1
+  const end = CRUISE_FRAMES / CRUISE_FPS
+  if (t < flapping) return [(t * 4) % 1, ease(Math.max(0, (t - 0.85) / 0.15))]
+  // Out of the glide the wings rise into the top of the next downstroke.
+  if (t > end - 0.15) { const k = (t - (end - 0.15)) / 0.15; return [0.8 + 0.2 * k, 1 - ease(k)] }
+  return [0.6, 1]
+}
+
+let cruise: Promise<string> | undefined
+
+/**
+ * A strip of frames of one pigeon flying to the right and away across the
+ * morning sky, seen from the street (a bird seen square from the side is only
+ * a body and two strokes), drawn with the same model as the flock. Drawn once and
+ * shared; the birds over the morning city step through it in CSS.
+ */
+export function cruiseSprite(size = 64): Promise<string> {
+  cruise ??= new Promise(resolve => {
+    const frame = document.createElement('canvas')
+    frame.width = frame.height = size
+    const strip = document.createElement('canvas')
+    strip.width = size * CRUISE_FRAMES
+    strip.height = size
+    const g = frame.getContext('2d')
+    const out = strip.getContext('2d')
+    if (!g || !out) return resolve('')
+    const flock: Flock = { heading: 0, turn: 0, climb: 0, cruise: 0 }
+    for (let i = 0; i < CRUISE_FRAMES; i++) {
+      const [phase, hold] = cruisePose(i / CRUISE_FPS)
+      drawBirds(g, [{ x: size / 2, y: size * 0.55, z: 0, vx: 1, vy: 0, vz: 0.9, phase, rate: 4, glide: 0, hold, span: size * 0.3, age: 1, bank: 0, flock }], size, size)
+      out.drawImage(frame, i * size, 0)
+    }
+    strip.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : strip.toDataURL()))
+  })
+  return cruise
+}

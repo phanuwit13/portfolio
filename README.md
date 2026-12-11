@@ -37,7 +37,7 @@ The page scrolls vertically through seven lit panels, numbered 01–07:
 6. **技術 Skills**: an LED departure board, one track per skill area, with a scrolling ticker.
 7. **連絡先 Contact**: a skyline at dusk with a lattice tower and an 営業中 OPEN sign.
 
-The skyline behind every panel and the dusk skyline on Contact are drawn on a canvas in `src/components/City.tsx`. The things on the pages are drawn like an anime background: inked outlines, two-tone cel shading with tinted shadows, a rim of light from the neon (or the low sun by day) and small lived-in details. No image files are used for any of it.
+The city behind every panel and on Contact is drawn on a canvas by `src/components/City.tsx` and `src/components/city-art.ts`, in the same style as the rest: buildings with a shaded front, a lit side and a rim of light, roof tanks, air conditioners, antennas and billboards, windows lit floor by floor, cel-shaded clouds, a crescent moon at night, a lattice tower at dusk and Fuji and a pagoda in the morning. The things on the pages are drawn like an anime background: inked outlines, two-tone cel shading with tinted shadows, a rim of light from the neon (or the low sun by day) and small lived-in details. No image files are used for any of it.
 
 - The name on the first page and "Let's talk." on the last are SVG titles drawn by `src/components/TitleArt.tsx`: extruded, outlined and cel-shaded, with a sheen that runs across them now and then. The words are real text inside the SVG, so they can still be read and indexed.
 - The vending machine is one inline SVG in `src/play/vending-art.tsx`, with glare on the glass, a recycling bin beside it and streaked reflections on the wet pavement.
