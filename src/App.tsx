@@ -164,8 +164,8 @@ function App() {
 
   return <>
     <a className="skip-link" href="#about" onClick={event => jump(1, event)}>Skip to content</a>
-    <City variant="night" className="backdrop backdrop--night" />
-    <City variant="morning" className="backdrop backdrop--morning" />
+    <City variant="night" backdrop className="backdrop backdrop--night" />
+    <City variant="morning" backdrop className="backdrop backdrop--morning" />
     <header className="topbar">
       <a className="brand" href="#intro" onClick={event => jump(0, event)} aria-label="Phanuwit Kittirong, back to the first page"><span className="brand-seal" aria-hidden="true">PK</span><span>{profile.name}</span></a>
       <nav className="tools" aria-label="Quick links">

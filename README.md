@@ -42,6 +42,7 @@ The city behind every panel and on Contact is drawn on a canvas by `src/componen
 - The name on the first page and "Let's talk." on the last are SVG titles drawn by `src/components/TitleArt.tsx`: extruded, outlined and cel-shaded, with a sheen that runs across them now and then. The words are real text inside the SVG, so they can still be read and indexed.
 - The vending machine is one inline SVG in `src/play/vending-art.tsx`, with glare on the glass, a recycling bin beside it and streaked reflections on the wet pavement.
 - The building the cover's signs hang from, the red paper lantern, the torii (with its rope and paper streamers) and the stone lantern are SVG in `src/play/intro.tsx`. The neon board, lightbox cases and steel arms of the signs, the poles and the nobori banners are CSS.
+- The shrine's grounds by day are SVG in `src/play/shrine-art.tsx`: a hall through the gate, an autumn grove and a sacred tree in ginkgo gold, maple orange and ember red, a stone fence, gravel strewn with fallen leaves, a stone approach and the street the utility pole stands on. The drawing uses the torii's own coordinates, and `morning.css` sizes it all from the box with container units, so the gate, its ground and the banners' poles meet at every screen size. Leaf clumps and cedar crowns are drawn once and placed with `<use>`.
 - The cat (`src/play/cat.tsx`), the train (`src/play/pages.tsx`) and the omikuji box, rack and roof (`src/play/honours.tsx`) are SVG.
 
 ## Motion

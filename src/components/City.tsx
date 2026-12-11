@@ -30,8 +30,11 @@ const birds = [
   { top: '14%', size: 0.7, duration: '71s', delay: '-40s' },
 ]
 
-/** The city (drawn in city-art.ts), drawn once into a canvas and redrawn when its size changes. */
-export function City({ variant, className = '' }: { variant: Variant; className?: string }) {
+/**
+ * The city (drawn in city-art.ts), drawn once into a canvas and redrawn when
+ * its size changes. backdrop marks the city behind the pages.
+ */
+export function City({ variant, className = '', backdrop = false }: { variant: Variant; className?: string; backdrop?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const root = useRef<HTMLDivElement>(null)
 
@@ -71,13 +74,13 @@ export function City({ variant, className = '' }: { variant: Variant; className?
       const g = element.getContext('2d')
       if (!g) return
       g.setTransform(ratio, 0, 0, ratio, 0, 0)
-      drawCityArt(g, width, height, variant)
+      drawCityArt(g, width, height, variant, backdrop)
     }
     draw()
     const observer = new ResizeObserver(draw)
     observer.observe(element)
     return () => observer.disconnect()
-  }, [variant])
+  }, [variant, backdrop])
 
   return <div ref={root} className={`city city--${variant} ${className}`} aria-hidden="true">
     <canvas ref={canvas} />
@@ -169,7 +172,7 @@ export function Wires({ className = '', page }: { className?: string; page?: num
   </svg>
 }
 
-/** A utility pole with its crossarms and a transformer. */
+/** A utility pole with its crossarms, a transformer and (by day, on the first page) its concrete footing. */
 export function Pole({ className = '' }: { className?: string }) {
-  return <span className={`pole ${className}`} aria-hidden="true"><i /></span>
+  return <span className={`pole ${className}`} aria-hidden="true"><i /><b /></span>
 }

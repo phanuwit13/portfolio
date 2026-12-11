@@ -3,6 +3,7 @@ import type { CSSProperties, MouseEvent, PointerEvent } from 'react'
 import { sfx } from './sfx'
 import { earn, ToyRing } from './stamps'
 import { flicker, fromKeyboard, prefersReduced } from './util'
+import { ShrineGrounds } from './shrine-art'
 
 /*
  * The first page's toys. At night the red lantern swings when it is tapped and
@@ -160,8 +161,9 @@ export function SignCluster({ className = '' }: { className?: string }) {
 }
 
 /**
- * The morning counterpart of the signs: a torii at the top of the approach,
- * three nobori banners stirring in the breeze and a stone lantern to light.
+ * The morning counterpart of the signs: a torii at the street end of a shrine's
+ * approach (its grounds are in shrine-art.tsx), three nobori banners stirring
+ * in the breeze and a stone lantern to light.
  */
 export function Shrine({ className = '' }: { className?: string }) {
   const [lit, setLit] = useState(false)
@@ -183,6 +185,7 @@ export function Shrine({ className = '' }: { className?: string }) {
   }
 
   return <div className={`shrine ${className}`}>
+    <ShrineGrounds />
     <svg className="torii" viewBox="0 0 320 300" aria-hidden="true" data-reveal style={{ '--i': 1 } as CSSProperties}>
       {/* Lit from the left by the low sun: a hard shadow down each post's right side, a warm edge on its left. */}
       <path className="torii-red" d="M66 56 L84 56 L80 300 L58 300 Z M236 56 L254 56 L262 300 L240 300 Z" />
@@ -214,6 +217,10 @@ export function Shrine({ className = '' }: { className?: string }) {
     <span className="nobori nobori--white" aria-hidden="true" data-reveal style={{ '--i': 2 } as CSSProperties} onPointerDown={flap}><span lang="ja">パヌウィット</span></span>
     <span className="nobori nobori--indigo" aria-hidden="true" data-reveal style={{ '--i': 3 } as CSSProperties} onPointerDown={flap}><span lang="ja">エンジニアリング</span><small>Engineering</small></span>
     <span className="nobori nobori--red" aria-hidden="true" data-reveal style={{ '--i': 4 } as CSSProperties} onPointerDown={flap}><span lang="ja">マネージャー</span></span>
+    {/* Each banner's bamboo pole, planted in a stone on the ground; the cloth flaps, the pole stands. */}
+    <i className="nobori-pole nobori-pole--white" aria-hidden="true" />
+    <i className="nobori-pole nobori-pole--indigo" aria-hidden="true" />
+    <i className="nobori-pole nobori-pole--red" aria-hidden="true" />
     <button type="button" className="toro" data-reveal style={{ '--i': 5 } as CSSProperties} onClick={light} aria-pressed={lit} aria-label="Light the stone lantern">
       <svg viewBox="0 0 90 190" aria-hidden="true">
         {/* Grey granite in sunlight: one shadow tone on the right, ink round every block, moss at the foot. */}

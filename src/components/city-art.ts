@@ -606,7 +606,7 @@ function pagoda(g: G, x: number, base: number, size: number) {
   g.fill()
 }
 
-function drawMorningArt(g: G, width: number, height: number) {
+function drawMorningArt(g: G, width: number, height: number, backdrop: boolean) {
   const r = seeded(11)
   const unit = Math.min(height, width * 1.1)
   sky(g, width, height, morningSky)
@@ -634,9 +634,13 @@ function drawMorningArt(g: G, width: number, height: number) {
   }
   g.restore()
 
-  // Heaped clouds on the right, white above, shaded below, the sun catching their lower edge;
-  // smaller, fainter ones on the left so the text stays clear.
-  const heaps: Array<[number, number, number, number]> = [[0.68, 0.36, 48, 1], [0.97, 0.47, 38, 1], [0.6, 0.15, 24, 0.8], [0.46, 0.12, 18, 0.6]]
+  // Heaped clouds, white above, shaded below, the sun catching their lower edge. On the last
+  // page they sit to the right and above the text. Behind the pages they stay in the middle:
+  // the city there only shows at the edges of the screen and in the gap above a page as it
+  // folds, where a cloud would seem to sit on the page or be cut in half beside it.
+  const heaps: Array<[number, number, number, number]> = backdrop
+    ? [[0.42, 0.44, 40, 0.9], [0.6, 0.38, 46, 1]]
+    : [[0.68, 0.36, 48, 1], [0.97, 0.47, 38, 1], [0.6, 0.15, 24, 0.8], [0.46, 0.12, 18, 0.6]]
   const scale = Math.min(1, 0.5 + width / 1800)
   for (const [cx, cy, size, alpha] of heaps) {
     g.globalAlpha = alpha
@@ -671,9 +675,12 @@ function drawMorningArt(g: G, width: number, height: number) {
   street(g, r, width, ground, unit, { minH: 0.02, maxH: 0.11, minW: 34, maxW: 90, look: { face: '#878ea9', side: '#cfb9ae', rim: '#f7d8be', rimWidth: 2, outline: '#5c6282', roof: '#7d84a0', lit: 0, glass: '#a6b1c8', glassSide: '#e8d4c6', glint: 0.09, signs: 0, detail: 0.7 } }, sunX, false)
 }
 
-/** The city in the anime style: at night behind the pages, at dusk on the last page, and in the morning. */
-export function drawCityArt(g: G, width: number, height: number, variant: ArtVariant) {
+/**
+ * The city in the anime style: at night behind the pages, at dusk on the last
+ * page, and in the morning in both places. backdrop is the city behind the pages.
+ */
+export function drawCityArt(g: G, width: number, height: number, variant: ArtVariant, backdrop = false) {
   if (variant === 'night') drawNight(g, width, height)
   else if (variant === 'dusk') drawDusk(g, width, height)
-  else drawMorningArt(g, width, height)
+  else drawMorningArt(g, width, height, backdrop)
 }

@@ -37,8 +37,10 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] :focus-visible { outline-color: #2f5aa8; }
 [data-theme='morning'] ::selection { color: #fff; background: #d8432b; }
 
-/* The switch: morning light spreads from the button over the whole page. */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* The switch (use-theme.ts): a wash spreads from the button over the whole page, then fades. */
+.theme-wash { position: fixed; z-index: 200; inset: 0; pointer-events: none; }
+.theme-wash[data-to='morning'] { background: radial-gradient(circle at var(--x) var(--y), #fffbf2, #f9ecd6 38%, #efdcc2); }
+.theme-wash[data-to='night'] { background: radial-gradient(circle at var(--x) var(--y), #3a2570, #170f3c 40%, #0a0920); }
 
 /* ---------- The time-of-day button ---------- */
 .theme-toggle { gap: 8px; padding: 0 14px 0 12px; }
@@ -116,10 +118,17 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .link-neon { color: #2f5aa8; border-bottom-color: #2f5aa8; box-shadow: none; }
 [data-theme='morning'] .link-neon:hover { color: #1e3f80; }
 
-/* The shrine: torii, nobori banners and a stone lantern. */
-.shrine { position: relative; }
+/*
+ * The shrine: torii, nobori banners and a stone lantern on its grounds
+ * (shrine-art.tsx). Sizes come from the box (a size container): --u is the
+ * torii's width, the drawing's scale; --foot is how far above the bottom
+ * the gate stands, so the ground in front of it keeps one depth, unless the
+ * box is too short, when the gate keeps to the top as before.
+ */
+.shrine { position: relative; container-type: size; --u: min(100cqw, 400px); --foot: min(calc(var(--u) * .32), calc(103cqh - var(--u) * .9375));
+  --bw: calc(22px + clamp(24px, 2.2vw, 32px) * 1.04); --t-white: 8%; --t-indigo: 10%; --t-red: 12%; --b0: 56px; --l0: calc(clamp(26px, 3.2vw, 54px) + 52px); }
 .intro-shrine { height: min(66svh, 590px); }
-.torii { position: absolute; z-index: 0; top: -3%; right: -3%; width: min(100%, 400px); height: auto; overflow: visible; }
+.torii { position: absolute; z-index: 0; right: -3cqw; bottom: var(--foot); width: var(--u); height: auto; overflow: visible; }
 .torii { --ink: #3a1a12; }
 .torii-red { fill: #d8432b; }
 .torii-shade { fill: #a52e1c; }
@@ -132,23 +141,32 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 .torii-shide { fill: none; stroke: #fffdf8; stroke-width: 3.2; stroke-linejoin: bevel; filter: drop-shadow(.7px .7px 0 var(--ink)) drop-shadow(-.5px -.3px 0 var(--ink)); }
 .torii-gold { fill: none; stroke: #d9a441; stroke-width: 1.5; }
 .torii-plaque { fill: #e9b955; font: 800 18px var(--round); }
-/* Morning mist gathering at the foot of the gate. */
-.shrine::after { content: ''; position: absolute; z-index: 1; left: -6%; right: -6%; bottom: -10%; height: 46%; background: radial-gradient(ellipse 50% 46% at 55% 72%, rgba(255, 250, 243, .9), rgba(255, 250, 243, .55) 55%, rgba(255, 250, 243, 0) 100%); pointer-events: none; }
 /* Cloth banners, inked, with soft folds in two hard-edged tones and loops tying them to the pole. */
 .nobori { --ink: #3a2014; --fold: rgba(40, 20, 10, .12); position: absolute; z-index: 2; display: grid; justify-items: center; align-content: start; min-height: 60%; padding: 24px 11px 20px; font: 800 clamp(24px, 2.2vw, 32px)/1.04 var(--round);
   outline: 1.2px solid var(--ink); box-shadow: 0 12px 24px -14px rgba(60, 30, 20, .5); transform-origin: 100% 0; }
 .nobori [lang='ja'] { writing-mode: vertical-rl; text-orientation: upright; }
-/* The bamboo pole down the right edge and the bar across the top. */
-.nobori::before { content: ''; position: absolute; top: -14px; right: -9px; bottom: -70px; width: 6px; border: 1px solid var(--ink); border-radius: 3px;
-  background: repeating-linear-gradient(transparent 0 46px, #7a5424 46px 48px, transparent 48px 50px), linear-gradient(90deg, #f0cf8a 0 40%, #c99a52 40% 70%, #8e652e 70%); }
+/* The bar across the top, tied to the pole (.nobori-pole): on the right, or on the left for the banner left of the approach. */
 .nobori::after { content: ''; position: absolute; top: -9px; left: 0; right: -9px; height: 5px; border: 1px solid var(--ink); border-radius: 3px; background: linear-gradient(#f0cf8a 45%, #a77a3a 45%); }
 .nobori--white, .nobori--indigo, .nobori--red { background-image: repeating-linear-gradient(180deg, var(--loop) 0 8px, transparent 8px 42px), linear-gradient(90deg, var(--fold) 0 14%, transparent 14% 52%, var(--fold) 52% 63%, transparent 63%);
   background-size: 4px 100%, 100% 100%; background-position: 100% 6px, 0 0; background-repeat: no-repeat; }
-.nobori--white { --loop: #c2361f; right: 20px; top: 8%; color: #c2361f; background-color: #fbf7ef; border-block: 10px solid #c2361f; }
-.nobori--indigo { --loop: #fbf7ef; --fold: rgba(0, 0, 20, .22); right: 120px; top: 22%; color: #fff; background-color: #23396a; border-top: 10px solid #c2361f; }
+.nobori--white { --loop: #c2361f; right: 20px; top: var(--t-white); color: #c2361f; background-color: #fbf7ef; border-block: 10px solid #c2361f; }
+.nobori--indigo { --loop: #fbf7ef; --fold: rgba(0, 0, 20, .22); right: calc(var(--bw) + 22px); top: var(--t-indigo); color: #fff; background-color: #23396a; border-top: 10px solid #c2361f; }
 .nobori--indigo small { margin-top: 10px; writing-mode: vertical-rl; color: #c3cfee; font: 700 9.5px var(--sans); text-transform: uppercase; letter-spacing: .24em; }
-.nobori--red { --loop: #fbf7ef; --fold: rgba(60, 0, 0, .2); right: 218px; top: 12%; color: #fff; background-color: #d23c25; border-top: 10px solid #fbf7ef; }
-.toro { position: absolute; z-index: 2; left: 2%; bottom: -2%; width: 88px; height: auto; }
+.nobori--red { --loop: #fbf7ef; --fold: rgba(60, 0, 0, .2); right: 218px; top: var(--t-red); color: #fff; background-color: #d23c25; border-top: 10px solid #fbf7ef; background-position: 0 6px, 0 0; transform-origin: 0 0; }
+.nobori--red::after { left: -9px; right: 0; }
+/* The poles stand on the ground, nearer the street the lower they stand: --f is a pole's foot above the box's bottom. */
+.nobori-pole { --ink: #3a2014; position: absolute; z-index: 2; top: calc(var(--t) - 4px); bottom: var(--f); width: 6px; border: 1px solid var(--ink); border-radius: 3px; pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 46px, #7a5424 46px 48px, transparent 48px 50px), linear-gradient(90deg, #f0cf8a 0 40%, #c99a52 40% 70%, #8e652e 70%); }
+.nobori-pole::after { content: ''; position: absolute; left: -7px; bottom: -3px; width: 18px; height: 10px; border: 1px solid #5c554b; border-radius: 2px 2px 1px 1px; box-shadow: inset 0 2px 0 -1px #faf7f1;
+  background: linear-gradient(90deg, #f1ede5 0 16%, #d6cfc3 16% 64%, #b2aa9d 64%); }
+.nobori-pole::before { content: ''; position: absolute; left: 6px; bottom: -4px; width: 86px; height: 6px; border-radius: 50%; background: linear-gradient(90deg, rgba(90, 78, 125, .38), rgba(90, 78, 125, 0)); transform: rotate(4deg); transform-origin: 0 100%; }
+.nobori-pole--white { --t: var(--t-white); --f: 34px; right: 11px; }
+.nobori-pole--indigo { --t: var(--t-indigo); --f: 8px; right: calc(var(--bw) + 13px); }
+.nobori-pole--red { --t: var(--t-red); --f: 44px; right: calc(var(--bw) + 221px); }
+.toro { position: absolute; z-index: 2; left: 2%; bottom: 18px; width: 88px; height: auto; }
+/* Where it stands, and its long shadow across the gravel. */
+.toro::before { content: ''; position: absolute; left: 4px; right: 4px; bottom: -5px; height: 11px; border-radius: 50%; background: radial-gradient(closest-side, rgba(80, 70, 115, .42), rgba(80, 70, 115, 0)); }
+.toro::after { content: ''; position: absolute; left: 60px; bottom: -3px; width: 130px; height: 9px; border-radius: 50%; background: linear-gradient(90deg, rgba(90, 78, 125, .34), rgba(90, 78, 125, 0)); transform: rotate(3deg); transform-origin: 0 100%; }
 .toro-stone { fill: #b4afa4; }
 .toro-shade { fill: #8a857b; }
 .toro-window { fill: #4f4a42; }
@@ -156,6 +174,96 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 .toro-chip { fill: none; stroke: #5a554c; stroke-width: .9; stroke-linecap: round; }
 .toro-ink { fill: none; stroke: #3a352e; stroke-width: 1.6; stroke-linejoin: round; }
 .toro-moss { fill: none; stroke: #7f9a52; stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 .8px 0 #3d4a22); }
+
+/*
+ * The grounds behind it all. Left of the box they reach out to the utility
+ * pole, but only low down: the trees stop at the box, clear of the text.
+ * The drawing shares the torii's coordinates: 1 unit = --u / 320.
+ */
+.shrine-grounds { --low: calc(var(--b0) + var(--foot) + var(--u) * .15); position: absolute; z-index: 0; top: var(--t0, -40px); right: var(--r0, -30px); bottom: calc(-1 * var(--b0)); left: calc(-1 * var(--l0)); overflow: clip; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 24px), transparent), linear-gradient(90deg, transparent calc(var(--l0) - 16px), #000 calc(var(--l0) + 14px), #000 calc(100% - 34px), transparent calc(100% - 4px)), linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 34px), transparent calc(100% - 4px));
+  mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 24px), transparent), linear-gradient(90deg, transparent calc(var(--l0) - 16px), #000 calc(var(--l0) + 14px), #000 calc(100% - 34px), transparent calc(100% - 4px)), linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 34px), transparent calc(100% - 4px));
+  -webkit-mask-size: 100% 100%, 100% calc(100% - var(--low)), 100% var(--low); mask-size: 100% 100%, 100% calc(100% - var(--low)), 100% var(--low);
+  -webkit-mask-position: 0 0, 0 0, 0 100%; mask-position: 0 0, 0 0, 0 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in, source-over; mask-composite: intersect, add; }
+.sg-art { position: absolute; right: calc(30px - 3cqw - var(--u) * .3125); bottom: calc(var(--b0) + var(--foot) - var(--u) * .53125); width: calc(var(--u) * 2.25); height: calc(var(--u) * 2); overflow: visible; }
+/* The street in front: a concrete gutter, the white edge line, then asphalt. */
+.sg-street { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--b0) + 2px);
+  background: linear-gradient(#8f887c, #8f887c) 0 0 / 100% 1px no-repeat, linear-gradient(#faf7f0, #faf7f0) 0 1px / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 47px, #a9a294 47px 48px) 0 1px / 100% 8px no-repeat, linear-gradient(#e6e0d4, #d3ccbf) 0 1px / 100% 8px no-repeat,
+    linear-gradient(#958f84, #958f84) 0 9px / 100% 1px no-repeat, linear-gradient(#f7f4ee, #f7f4ee) 0 17px / 100% 3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='22'%3E%3Cpath stroke='%23c3c1c8' stroke-width='1.2' stroke-linecap='round' d='M4 3h.1M19 9h.1M33 4h.1M41 15h.1M11 17h.1M27 19h.1'/%3E%3Cpath stroke='%238a8892' stroke-width='1.2' stroke-linecap='round' d='M8 11h.1M24 2h.1M37 10h.1M16 20h.1M44 5h.1'/%3E%3C/svg%3E") 0 10px / 46px 22px,
+    linear-gradient(#aeacb3, #a2a0a8); }
+
+.sg-kerb { fill: #c5bdaf; }
+.sg-slab { fill: #dcd5c9; }
+.sg-slab-light { fill: none; stroke: #f3eee5; stroke-width: 1; }
+.sg-joint { fill: none; stroke: #9e9689; stroke-width: 1.1; }
+.sg-joint--far { stroke-width: .7; }
+.sg-moss { fill: none; stroke: #86a45c; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.sg-cast { fill: url(#sg-cast); }
+.sg-cast ellipse, .sg-cast path:nth-child(3) { fill: rgba(90, 78, 125, .16); }
+.sg-cast-soft { fill: rgba(90, 78, 125, .2); }
+.sg-sunspot { fill: #fff9ec; opacity: .8; }
+/* Autumn: the grove fades to apricot in the haze; nearer trees gold; the sacred tree and hedges gold, maple orange and ember red. */
+.sg-grove { --cr-base: #eccaa6; --cr-shade: #e0b58e; --cr-lit: #f9e4c8; --cr-lit-w: 1.4px; }
+.sg-cedar { --cr-base: #e4a744; --cr-shade: #c4842e; --cr-lit: #ffd786; --cr-lit-w: 2px; --cr-ink: #6e4a1c; }
+.sg-bark { fill: #9a6a4c; }
+.sg-bark-shade { fill: #74503a; }
+.sg-bark-ink { fill: none; stroke: #4a3020; stroke-width: 1; }
+.sg-leaves .k-gold { --k-ink: #7a4a12; --k-shade: #d9982a; --k-base: #f1c03e; --k-lit: #ffe27e; }
+.sg-leaves .k-maple { --k-ink: #6e3214; --k-shade: #cf5f2a; --k-base: #ec8a3a; --k-lit: #ffb866; }
+.sg-leaves .k-ember { --k-ink: #642816; --k-shade: #b8432a; --k-base: #dc6a3c; --k-lit: #f6a064; }
+.sg-leaves--hedge { --k-ink-w: 1.3px; }
+.sg-leaves--shrub { --k-ink-w: 1.1px; }
+.sg-glint { fill: none; stroke: #ffe39a; stroke-width: 3.6; stroke-linecap: round; filter: drop-shadow(.6px .8px 0 #b8662a); }
+.sg-fallen { fill: none; stroke-width: 3.4; stroke-linecap: round; }
+.sg-fallen--gold { stroke: #f0b83a; }
+.sg-fallen--orange { stroke: #e2733a; }
+.sg-stone { fill: #ddd7cb; }
+.sg-stone-shade { fill: #b8b0a3; }
+.sg-stone-light { fill: none; stroke: #f8f5ef; stroke-width: 1; }
+.sg-stone-ink { fill: none; stroke: #6d665b; stroke-width: .9; stroke-linejoin: round; }
+.sg-hall-ink { fill: none; stroke: #4a2a20; stroke-width: .8; }
+.sg-wall { fill: #f4eee3; }
+.sg-lattice { fill: none; stroke: #8a6a52; stroke-width: .8; }
+.sg-inside { fill: #4a3a30; }
+.sg-gold-line { fill: none; stroke: #d9a441; stroke-width: 1; stroke-linecap: round; }
+.sg-curtain { fill: #fbf8f2; stroke: #8a7a6a; stroke-width: .5; }
+.sg-curtain-band { fill: #6a4f9a; }
+.sg-red { fill: #d8432b; }
+.sg-red-shade { fill: #a52e1c; }
+.sg-rope { fill: none; stroke: #dcc48e; stroke-width: 3.4; stroke-linecap: round; }
+.sg-rope-twist { fill: none; stroke: #a8874e; stroke-width: 3.4; stroke-dasharray: 1.4 2.4; }
+.sg-rope--thick { stroke-width: 7; }
+.sg-rope-twist.sg-rope--thick { stroke-dasharray: 2.4 3.6; }
+.sg-shide { fill: none; stroke: #fffdf8; stroke-width: 2.2; stroke-linejoin: bevel; filter: drop-shadow(.5px .5px 0 #5a4a3a); }
+.sg-bell-rope { fill: none; stroke: #e04a3a; stroke-width: 1.6; stroke-dasharray: 2 2; }
+.sg-bell { fill: #e9b955; stroke: #6a4a20; stroke-width: .6; }
+.sg-wood { fill: #a0704a; stroke: #4a2e1e; stroke-width: .6; }
+.sg-wood-line { fill: none; stroke: #6a4630; stroke-width: .8; }
+.sg-eave { fill: #4e3329; }
+.sg-rafters { fill: none; stroke: #c89a72; stroke-width: 1.6; }
+.sg-gable { fill: #5a3a2e; stroke: #3a2218; stroke-width: .6; }
+.sg-roof { fill: #77b29e; }
+.sg-roof-shade { fill: #5c9886; }
+.sg-roof-seam { fill: none; stroke: #4e8676; stroke-width: .7; }
+.sg-roof-light { fill: none; stroke: #c4e8d6; stroke-width: 1.4; stroke-linecap: round; }
+.sg-ridge { fill: #3d5c55; }
+.sg-roof-ink { fill: none; stroke: #2c4741; stroke-width: .9; stroke-linejoin: round; }
+.sg-trunk { fill: #8d6a52; }
+.sg-trunk-shade { fill: #644838; }
+.sg-trunk-light { fill: none; stroke: #c09c7a; stroke-width: 2.2; stroke-linecap: round; }
+.sg-bark-line { fill: none; stroke: #5e4434; stroke-width: 1.2; stroke-linecap: round; opacity: .8; }
+.sg-trunk-ink { fill: none; stroke: #3a2a20; stroke-width: 1.4; stroke-linejoin: round; }
+.sg-rays { fill: url(#sg-ray); }
+.sg-leaf { fill: #ec8236; stroke: #8a3a16; stroke-width: .5; stroke-linejoin: round; opacity: 0; }
+.sg-leaf--gold { fill: #f3bd3c; stroke: #8a5a14; }
+/* The utility pole stands on the gravel by the street, in front of the grounds. */
+.pole b { display: none; }
+[data-theme='morning'] .intro-pole { z-index: 1; }
+[data-theme='morning'] .intro-pole b { display: block; position: absolute; left: -6px; bottom: -4px; width: 20px; height: 9px; border: 1px solid #5c554b; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #f1ede5 0 18%, #d3ccbf 18% 62%, #aea698 62%); }
+[data-theme='morning'] .intro-pole b::before { content: ''; position: absolute; z-index: -1; left: 12px; bottom: -3px; width: 130px; height: 6px; border-radius: 50%; background: linear-gradient(90deg, rgba(90, 78, 125, .38), rgba(90, 78, 125, 0)); transform: rotate(4deg); transform-origin: 0 100%; }
 
 /* ---------- 02 About: the degree written on an ema ---------- */
 [data-theme='morning'] .about-lead em { color: #c2361f; text-shadow: none; }
@@ -340,6 +448,25 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
   .reveal-ready .nobori[data-reveal].is-in { clip-path: inset(-20px -14px -80px -6px);
     animation: unroll 1.2s cubic-bezier(.3, .7, .2, 1) calc(var(--i, 0) * 170ms + 250ms) both, stir var(--stir, 6.5s) ease-in-out var(--stir-at, 0s) infinite; }
   @keyframes unroll { from { clip-path: inset(-20px -14px 100% -6px); } to { clip-path: inset(-20px -14px -80px -6px); } }
+  /* The red banner hangs from its left, so it is cut free on that side. */
+  .reveal-ready .nobori--red[data-reveal] { clip-path: inset(-20px -6px 100% -14px); }
+  .reveal-ready .nobori--red[data-reveal].is-in { clip-path: inset(-20px -6px -80px -14px); animation-name: unroll-left, stir; }
+  @keyframes unroll-left { from { clip-path: inset(-20px -6px 100% -14px); } to { clip-path: inset(-20px -6px -80px -14px); } }
+  /* The grounds come up with the morning; shafts of sun breathe, and the camphor lets a leaf go now and then. */
+  .shrine-grounds { animation: grounds-in 1s ease both; }
+  @keyframes grounds-in { from { opacity: 0; } }
+  .sg-rays { animation: rays 7s ease-in-out infinite alternate; }
+  @keyframes rays { from { opacity: .45; } to { opacity: 1; } }
+  .sg-leaf { transform-box: fill-box; transform-origin: center; animation: leaf-fall var(--d) linear var(--at) infinite; }
+  @keyframes leaf-fall {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    8% { opacity: 1; }
+    25% { transform: translate(16px, 70px) rotate(90deg); }
+    50% { transform: translate(-6px, 140px) rotate(180deg); }
+    75% { transform: translate(18px, 210px) rotate(270deg); }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translate(6px, 280px) rotate(350deg); }
+  }
   .nobori { animation: stir var(--stir, 6.5s) ease-in-out var(--stir-at, 0s) infinite; }
   .nobori--indigo { --stir: 7.4s; --stir-at: -2s; }
   .nobori--red { --stir: 5.8s; --stir-at: -4s; }
@@ -370,9 +497,8 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
   [data-theme='morning'] .topbar { background: linear-gradient(rgba(246, 238, 226, .96) 60%, transparent); }
   /* The same height as the night's signs, so switching moves nothing below. */
   .intro-shrine { height: 400px; margin-top: 40px; }
+  .shrine { --bw: calc(18px + 21px * 1.04); --t-indigo: 13%; --b0: 28px; --l0: 24px; --r0: -24px; --t0: 0px; }
   .nobori { min-height: 54%; padding: 20px 9px 16px; font-size: 21px; }
-  .nobori::before { bottom: -36px; }
-  .nobori--indigo { top: 16%; }
   .theme-toggle { padding: 0 12px 0 10px; }
   .omikuji { margin: 10px auto 34px; }
 }

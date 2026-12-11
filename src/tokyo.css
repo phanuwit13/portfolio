@@ -134,6 +134,8 @@ button { font: inherit; color: inherit; }
     .sheet::after { animation: fold-shade linear both; animation-timeline: --folio; animation-range: cover 0% cover 200vh; }
   }
 }
+/* For one style pass after the theme switches (use-theme.ts), so the folds start again. */
+html[data-refold] .sheet, html[data-refold] .sheet::after { animation: none; }
 @keyframes fold {
   0% { transform: translateY(-50%) perspective(1900px) rotateX(-72deg) translateY(50%); }
   50% { transform: translateY(-50%) perspective(1900px) rotateX(0deg) translateY(50%); }
