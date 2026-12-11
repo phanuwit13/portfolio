@@ -6,6 +6,7 @@ import { useAmbientAudio } from './hooks/use-ambient-audio'
 import { useReveal } from './hooks/use-reveal'
 import { useTheme } from './hooks/use-theme'
 import { City, Pole, Wires } from './components/City'
+import { TitleArt } from './components/TitleArt'
 import QuestionGuide from './components/QuestionGuide'
 import { StreetCat } from './play/cat'
 import { Omikuji, VendingMachine } from './play/honours'
@@ -185,7 +186,8 @@ function App() {
         <Wires className="intro-wires" page={0} />
         <div className="intro-text">
           <p className="intro-greeting" data-lit style={at(0)}><span lang="ja" className="night-only">こんばんは</span><span lang="ja" className="morning-only">おはよう</span><span>Good<span className="night-only"> evening</span><span className="morning-only"> morning</span>, I am</span></p>
-          <h1 id="intro-title" data-lit style={at(1)}><span className="intro-first">{profile.firstName}</span> <span className="intro-last">Kittirong</span></h1>
+          <h1 id="intro-title" data-lit style={at(1)}><span className="intro-first"><TitleArt id="nm" className="name-art" text={profile.firstName} width={564} height={112} baseline={96} textLength={537.6}
+            glints={[[58, 'pair'], [306, 'pair'], [478, 'single']]} sparkles={[[17, 23, 1], [494, 13, .75], [552, 54, .5]]} /></span> <span className="intro-last">Kittirong</span></h1>
           <p className="intro-role" data-lit style={at(2)}><strong>{profile.title}.</strong> I build thoughtful web experiences, and help the people behind them grow.</p>
           <p className="intro-now" data-lit style={at(3)}><span className="on-air night-only" aria-hidden="true">ON AIR</span><span className="today morning-only" lang="ja" aria-hidden="true">本日</span>Building at <b>7solutions</b> · Teaching at <b>WeStride</b></p>
           <div className="intro-actions" data-lit style={at(4)}>
@@ -276,7 +278,8 @@ function App() {
         <Sky />
         <div className="contact-text">
           <p className="contact-kicker" data-reveal><span lang="ja" aria-hidden="true">お便りお待ちしています</span> Write to me</p>
-          <h2 id="contact-title" data-reveal style={at(1)}>Let’s <em>talk.</em></h2>
+          <h2 id="contact-title" data-reveal style={at(1)}><TitleArt id="lt" className="talk-art" text="Let’s " tail="talk." width={604} height={106} baseline={91} textLength={581.3}
+            glints={[[50, 'pair'], [292, 'single'], [452, 'pair']]} sparkles={[[16, 21, 1], [574, 13, .75], [598, 70, .5]]} /></h2>
           <p className="contact-note" data-reveal style={at(2)}>A project, an idea, or a new chapter.<br />I’d love to hear what you have in mind.</p>
           <div className="email-row" data-reveal style={at(3)}>
             <a className="email-link" href={`mailto:${profile.email}`}>{profile.email}</a>

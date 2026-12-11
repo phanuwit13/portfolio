@@ -165,8 +165,29 @@ button { font: inherit; color: inherit; }
 .intro-greeting { display: flex; align-items: baseline; gap: 14px; color: var(--text-soft); font: 500 20px var(--sans); }
 .intro-greeting [lang='ja'] { color: #fff; font: 800 28px var(--round); text-shadow: 0 0 2px #fff, 0 0 8px var(--cyan), 0 0 22px var(--cyan); }
 .folio-intro h1 { margin: 10px 0 26px; }
-.intro-first { display: block; padding-bottom: .06em; font: 400 clamp(70px, 8.4vw, 146px)/1 var(--display); letter-spacing: -.01em;
-  background: linear-gradient(180deg, #fff0f8 8%, #ff8cc6 46%, #ff7a8a 72%, #ffae6e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(255, 79, 168, .45)); }
+/* The name, drawn in components/TitleArt.tsx. Its size follows the font size, as the text did. */
+.intro-first { display: block; font: 400 clamp(70px, 8.4vw, 146px)/1 var(--display); }
+/* Drawn titles (components/TitleArt.tsx). Each layer names the colours of its tail through --tail. */
+.title-art { display: block; width: min(var(--w), 100%); height: auto; margin: -.04em 0 0 -.06em; overflow: visible; filter: drop-shadow(0 0 20px rgba(255, 79, 168, .42)); }
+.ta-word { font: 400 100px var(--display); }
+.ta-tail { fill: var(--tail); stroke: var(--tail-stroke); }
+.ta-top { stop-color: var(--top); } .ta-mid { stop-color: var(--mid); } .ta-shade { stop-color: var(--shade); } .ta-low { stop-color: var(--low); }
+.ta-top2 { stop-color: var(--top2, var(--top)); } .ta-mid2 { stop-color: var(--mid2, var(--mid)); } .ta-shade2 { stop-color: var(--shade2, var(--shade)); } .ta-low2 { stop-color: var(--low2, var(--low)); }
+.ta-outline { --tail: var(--ink); --tail-stroke: var(--ink); fill: var(--ink); stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; }
+.ta-rim { --tail: var(--far2, var(--far)); --tail-stroke: var(--rim); fill: var(--far); stroke: var(--rim); stroke-width: 2.4; stroke-linejoin: round; }
+.ta-far { --tail: var(--far2, var(--far)); --tail-stroke: var(--far2, var(--far)); fill: var(--far); stroke: var(--far); stroke-width: 1.2; }
+.ta-near { --tail: var(--near2, var(--near)); --tail-stroke: var(--near2, var(--near)); fill: var(--near); stroke: var(--near); stroke-width: 1.2; }
+.ta-face-ink { --tail: var(--ink); --tail-stroke: var(--ink); fill: var(--ink); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.ta-light { --tail: var(--light2, var(--light)); --tail-stroke: none; fill: var(--light); }
+.ta-face { --tail-stroke: none; }
+.ta-glint { fill: #fff; opacity: .55; }
+.ta-sweep { opacity: 0; }
+.ta-edge { --tail: none; --tail-stroke: var(--ink); fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
+.ta-sparkles { fill: var(--spark); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--pink)); }
+/* Night: the name in neon pink, with a cyan rim from the signs; "Let's" in white, "talk." in amber. */
+.name-art { --ink: #1c0a2a; --top: #ffd9ee; --mid: #ff7dbf; --shade: #e5457f; --low: #ff7a8e; --light: #fff; --near: #c23a86; --far: #74195c; --rim: #7ff3ff; --spark: #fff; }
+.talk-art { --ink: #1c0a2a; --top: #fff; --mid: #f3ecff; --shade: #c3b0f4; --low: #b9a5ef; --light: #fff; --near: #c23a86; --far: #74195c; --rim: #ff9ad4; --spark: #fff;
+  --top2: #fff3c6; --mid2: #ffc95e; --shade2: #ef8a2c; --low2: #e6782a; --light2: #fffbe8; --near2: #c45f22; --far2: #7a3010; --sweep: 700px; }
 .intro-last { display: block; margin-top: 10px; color: #fff; font: 800 clamp(24px, 2.6vw, 40px)/1.1 var(--round); letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 0 2px #fff, 0 0 8px var(--cyan), 0 0 24px var(--cyan); }
 .intro-role { max-width: 34em; color: var(--text); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.6; }
 .intro-role strong { color: var(--pink-light); font-weight: 600; }
@@ -513,8 +534,8 @@ button { font: inherit; color: inherit; }
 .contact-text::before { content: ''; position: absolute; z-index: -1; inset: -70px -120px -60px -140px; background: radial-gradient(ellipse at 40% 50%, rgba(10, 8, 34, .78), rgba(10, 8, 34, .45) 55%, transparent 74%); pointer-events: none; }
 .contact-kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; color: var(--text-soft); font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: .24em; }
 .contact-kicker [lang='ja'] { color: #fff; font: 800 22px var(--round); letter-spacing: .02em; text-transform: none; text-shadow: 0 0 2px #fff, 0 0 8px var(--cyan), 0 0 22px var(--cyan); }
-.folio-contact h2 { margin: 14px 0 22px; color: #fff; font: 400 clamp(62px, 7.2vw, 122px)/1 var(--display); text-shadow: 0 0 2px #fff, 0 0 14px var(--pink), 0 0 40px rgba(255, 79, 168, .6); }
-.folio-contact h2 em { font-style: normal; color: var(--amber-light); text-shadow: 0 0 2px #fff, 0 0 14px var(--amber), 0 0 40px rgba(255, 190, 74, .6); }
+/* Drawn in components/TitleArt.tsx; its size follows this font size. */
+.folio-contact h2 { margin: 14px 0 22px; font: 400 clamp(62px, 7.2vw, 122px)/1 var(--display); }
 .contact-note { color: rgba(241, 236, 255, .88); font-size: 18px; line-height: 1.65; }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
 .email-link { padding-bottom: 6px; border-bottom: 1px solid var(--pink); text-decoration: none; font: 400 clamp(22px, 2.1vw, 32px) var(--sans); text-shadow: 0 1px 14px rgba(10, 8, 34, .9); }
@@ -597,6 +618,14 @@ button { font: inherit; color: inherit; }
   h1[data-lit] { animation: ignite 1s steps(1) calc(var(--i, 0) * 140ms + var(--lit-after, 1.75s)) both; }
   .opened [data-lit] { --lit-after: .1s; }
   @keyframes lit-in { from { opacity: .08; transform: translateY(12px); } }
+  /* Now and then a sheen runs across the name, and its sparkles twinkle. */
+  .ta-sweep { opacity: 1; transform: translateX(-120px); animation: ta-sweep 9s cubic-bezier(.45, 0, .2, 1) 3.2s infinite; }
+  .talk-art .ta-sweep { animation-delay: 1.4s; }
+  @keyframes ta-sweep { 0% { transform: translateX(-120px); } 16%, 100% { transform: translateX(var(--sweep, 640px)); } }
+  .ta-sparkles path { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+  .ta-sparkles g:nth-child(2) path { animation-delay: -.9s; }
+  .ta-sparkles g:nth-child(3) path { animation-delay: -1.7s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } 50% { opacity: .35; transform: scale(.55) rotate(45deg); } }
 
   .reveal-ready [data-reveal] { opacity: 0; transform: translateY(16px); filter: blur(3px);
     transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1), filter .9s ease; transition-delay: calc(var(--i, 0) * 110ms + 100ms); }
