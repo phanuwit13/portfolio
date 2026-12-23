@@ -168,9 +168,7 @@ export function TrainLine({ order }: { order: (i: number) => CSSProperties }) {
 
 /* ---------- 06 Skills: call a train in to a track ---------- */
 
-/** Each area's English name spelled out in katakana, as a Japanese board would print it. */
-const skillKatakana = ['フロントエンド', 'ステート & データ', 'バックエンド & API', 'データベース & ORM', 'アーキテクチャ & ツール', 'リーダーシップ & ピープル']
-const idleTicker = 'The next stop is Contact. ・ '
+const idleTicker = 'The next stop is Contact. · '
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 /** Shuffles the letters not yet settled, like a board flipping to a new train. */
 const shuffle = (text: string, settled: number) => [...text].map((letter, i) => letter === ' ' || i < text.length * settled ? letter : glyphs[Math.floor(Math.random() * glyphs.length)]).join('')
@@ -206,7 +204,7 @@ function BoardRow({ group, index, call, onCall }: { group: SkillGroup; index: nu
 
   return <tr ref={row} data-reveal style={at(index)} onClick={tapRow}>
     <td className="board-track"><button type="button" onClick={() => onCall(index)} aria-label={`Call the train in to track ${index + 1}, ${group.category}`}><span aria-hidden="true">{index + 1}</span>{index === 0 && <ToyRing page={5} />}</button></td>
-    <th scope="row"><span className="board-area">{group.category}</span><span className="board-kana" lang="ja" aria-hidden="true">{skillKatakana[index]}</span></th>
+    <th scope="row"><span className="board-area">{group.category}</span></th>
     <td><ul className="board-skills">{group.skills.map((skill, k) => <li key={skill}>{shown?.[k] ?? skill}</li>)}</ul></td>
   </tr>
 }
@@ -222,7 +220,7 @@ export function DepartureBoard() {
   }, [])
 
   const ticker = call
-    ? `Now arriving at track ${call.track + 1}: ${skillGroups[call.track].category}. ・ `
+    ? `Now arriving at track ${call.track + 1}: ${skillGroups[call.track].category}. · `
     : idleTicker
 
   return <div className="board" data-reveal>

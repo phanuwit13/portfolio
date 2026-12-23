@@ -150,9 +150,9 @@ export function SignCluster({ className = '' }: { className?: string }) {
   return <div ref={root} className={`signs ${className}`}>
     <BuildingWall />
     {/* Farthest from the wall first, so each sign's arms pass behind the signs nearer the wall. */}
-    <span className="sign sign--amber" aria-hidden="true" data-reveal style={{ '--i': 4 } as CSSProperties} onPointerDown={tapSign}><span className="sign-depth" /><span lang="ja">マネージャー</span><small>Manager</small></span>
-    <span className="sign sign--box" aria-hidden="true" data-reveal style={{ '--i': 3 } as CSSProperties} onPointerDown={tapSign}><span className="sign-depth" /><span lang="ja">エンジニアリング</span><small>Engineering</small></span>
-    <span className="sign sign--tube" aria-hidden="true" data-reveal style={{ '--i': 2 } as CSSProperties} onPointerDown={tapSign}><span className="sign-board"><i /></span><span lang="ja">パヌウィット</span></span>
+    <span className="sign sign--amber" aria-hidden="true" data-reveal style={{ '--i': 4 } as CSSProperties} onPointerDown={tapSign}><span className="sign-depth" /><span className="lettering">MANAGER</span></span>
+    <span className="sign sign--box" aria-hidden="true" data-reveal style={{ '--i': 3 } as CSSProperties} onPointerDown={tapSign}><span className="sign-depth" /><span className="lettering">ENGINEERING</span></span>
+    <span className="sign sign--tube" aria-hidden="true" data-reveal style={{ '--i': 2 } as CSSProperties} onPointerDown={tapSign}><span className="sign-board"><i /></span><span className="lettering">PHANUWIT</span></span>
     <button type="button" ref={lantern.ref} className="lantern" data-reveal style={{ '--i': 5 } as CSSProperties} onClick={tapLantern} aria-label="Swing the red lantern">
       <LanternArt />
       <ToyRing page={0} />
@@ -214,9 +214,9 @@ export function Shrine({ className = '' }: { className?: string }) {
       <path className="torii-black" d="M54 286 L84 286 L86 300 L52 300 Z M236 286 L266 286 L268 300 L234 300 Z" />
       <path className="torii-ink" d="M54 286 L84 286 L86 300 L52 300 Z M236 286 L266 286 L268 300 L234 300 Z" />
     </svg>
-    <span className="nobori nobori--white" aria-hidden="true" data-reveal style={{ '--i': 2 } as CSSProperties} onPointerDown={flap}><span lang="ja">パヌウィット</span></span>
-    <span className="nobori nobori--indigo" aria-hidden="true" data-reveal style={{ '--i': 3 } as CSSProperties} onPointerDown={flap}><span lang="ja">エンジニアリング</span><small>Engineering</small></span>
-    <span className="nobori nobori--red" aria-hidden="true" data-reveal style={{ '--i': 4 } as CSSProperties} onPointerDown={flap}><span lang="ja">マネージャー</span><small>Manager</small></span>
+    <span className="nobori nobori--white" aria-hidden="true" data-reveal style={{ '--i': 2 } as CSSProperties} onPointerDown={flap}><span className="lettering">PHANUWIT</span></span>
+    <span className="nobori nobori--indigo" aria-hidden="true" data-reveal style={{ '--i': 3 } as CSSProperties} onPointerDown={flap}><span className="lettering">ENGINEERING</span></span>
+    <span className="nobori nobori--red" aria-hidden="true" data-reveal style={{ '--i': 4 } as CSSProperties} onPointerDown={flap}><span className="lettering">MANAGER</span></span>
     {/* Each banner's bamboo pole, planted in a stone on the ground; the cloth flaps, the pole stands. */}
     <i className="nobori-pole nobori-pole--white" aria-hidden="true" />
     <i className="nobori-pole nobori-pole--indigo" aria-hidden="true" />

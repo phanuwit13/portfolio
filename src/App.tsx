@@ -211,7 +211,7 @@ function App() {
             <div className="ticket" data-reveal style={at(1)}>
               <p className="ticket-head">Degree <span className="ticket-no" aria-hidden="true">No. 2021-0370</span></p>
               <p className="ticket-route"><span><b>2017</b><small aria-hidden="true">Start</small></span><span className="ticket-arrow" aria-hidden="true">→</span><span><b>2021</b><small aria-hidden="true">Finish</small></span><span className="sr-only">Studied from 2017 to 2021</span></p>
-              <h3>Computer Engineering <span lang="ja" aria-hidden="true">コンピュータエンジニアリング</span></h3>
+              <h3>Computer Engineering</h3>
               <p>{education.institution}</p>
               <p className="ticket-meta">{education.distinction}</p>
               <span className="ticket-stamp" role="img" aria-label={`GPA ${education.gpa}`}><b>{education.gpa}</b><small>GPA</small></span>

@@ -125,8 +125,8 @@ After the first deploy:
 
 ## Fonts
 
-The words are English. Headings and signs are set in Stick, a Japanese face whose Latin letters are built from katakana strokes (`--sign` in `src/tokyo.css`). Katakana appears only where it spells out an English word or the name: the hanging signs and banners, the degree, the skill areas and the OPEN / CLOSED sign.
+The words are English. Headings and signs are set in Stick, a Japanese face whose Latin letters are built from katakana strokes (`--sign` in `src/tokyo.css`).
 
-Stick, Dela Gothic One, M PLUS Rounded 1c, DotGothic16 and Inter Tight are self-hosted under the SIL Open Font License. The Japanese files are subsets that contain only the katakana the page uses; if you add more, regenerate those subsets or the new characters fall back to a system font. Provenance and license notices are in `public/fonts/`.
+Stick, Dela Gothic One, M PLUS Rounded 1c, DotGothic16 and Inter Tight are self-hosted under the SIL Open Font License. Only the Latin subsets are shipped. Provenance and license notices are in `public/fonts/`.
 
 No backend is required.

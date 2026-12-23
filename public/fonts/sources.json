@@ -34,39 +34,12 @@
     "license": "SIL Open Font License 1.1"
   },
   {
-    "family": "M PLUS Rounded 1c",
-    "weight": "500",
-    "subset": "Katakana used on the site",
-    "file": "m-plus-rounded-1c-500-japanese.woff2",
-    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=VdGBAYIAV6gnpUpoWwNkYvrugw9RuM1y55sPxeymzy7US7AtOtXGs8BJb6D7D_G2qtCSLqHnBhiqx5AnFBdEk-hf66s-vFXyXYS1NB5AfaaSIjAZIr6guQ9uXPx3oMAbyQ3dE58G50kshREDUbxgYcp--JHTlKzIqBd_7CX_qd48-1inXqbHcOsLh8sdBoOBjtsyqUGjRF_BGaBsU2OLywf4AWfzHF5slQgZhY80EpvvtZcPAwsQJsc2Yw1Mf_9zJA&skey=d36c2534c9d27248&v=v22",
-    "bytes": 5152,
-    "license": "SIL Open Font License 1.1"
-  },
-  {
-    "family": "M PLUS Rounded 1c",
-    "weight": "800",
-    "subset": "Katakana used on the site",
-    "file": "m-plus-rounded-1c-800-japanese.woff2",
-    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=VdGBAYIAV6gnpUpoWwNkYvrugw9RuM0m4psPxeymzy7US7AtOtXGs8BJb6D7D_G2qtCSLqHnBhiqx5AnFBdEk-hf66s-vFXyXYS1NB5AfaaSIjAZIr6guQ9uXPx3oMAbyQ3dE58G50kshREDUbxgYcp--JHTlKzIqBd_7CX_qd48-1inXqbHcOsLh8sdBoOBjtsyqUGjRF_BGaBsU2OLywf4AWfzHF5slQgZhY80EpvvtZcPAwsQJsc2Yw1Mf_9zJA&skey=37f5a06c4e274142&v=v22",
-    "bytes": 5432,
-    "license": "SIL Open Font License 1.1"
-  },
-  {
     "family": "DotGothic16",
     "weight": "400",
     "subset": "latin",
     "file": "dotgothic16-400-latin.woff2",
     "sourceUrl": "https://fonts.gstatic.com/s/dotgothic16/v22/v6-QGYjBJFKgyw5nSoDAGH7M6X96P0rS.woff2",
     "bytes": 10508,
-    "license": "SIL Open Font License 1.1"
-  },
-  {
-    "family": "DotGothic16",
-    "weight": "400",
-    "subset": "Katakana used on the site",
-    "file": "dotgothic16-400-japanese.woff2",
-    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=v6-QGYjBJFKgyw5nSoDAGE7O43hYPXBNUU2FsyAYhY4PI-3C8gfhTbCsMSDqu_wnque5NlJMb05DYLLnOaZ7crZZ4wYwPHJUvkoMiXaIv0dRYzX7PssU3my0M05TzArDv4RMVY8o_Fq3EcE26w6yq3uhVV8FIm46Uj0ikRxy6YZsHfX1XtiEx47kfShJgq35g9uN-ePYoq5yhUBAd8SNSnnFWatDbgnlU_R-Da3UWMG2eO8TxW1gXA&skey=eecae415a788803c&v=v22",
-    "bytes": 2892,
     "license": "SIL Open Font License 1.1"
   },
   {

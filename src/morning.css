@@ -141,18 +141,16 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 .torii-gold { fill: none; stroke: #d9a441; stroke-width: 1.5; }
 .torii-plaque { fill: #e9b955; font: 800 16px var(--round); }
 /* Cloth banners, inked, with soft folds in two hard-edged tones and loops tying them to the pole. */
-.nobori { --ink: #3a2014; --fold: rgba(40, 20, 10, .12); position: absolute; z-index: 2; display: grid; justify-items: center; align-content: start; min-height: 60%; padding: 24px 11px 20px; font: 800 clamp(24px, 2.2vw, 32px)/1.04 var(--round);
+.nobori { --ink: #3a2014; --fold: rgba(40, 20, 10, .12); position: absolute; z-index: 2; display: grid; justify-items: center; align-content: start; min-height: 60%; padding: 24px 11px 20px; font: 400 clamp(24px, 2.2vw, 32px)/1.04 var(--sign);
   outline: 1.2px solid var(--ink); box-shadow: 0 12px 24px -14px rgba(60, 30, 20, .5); transform-origin: 100% 0; }
-.nobori [lang='ja'] { writing-mode: vertical-rl; text-orientation: upright; }
+.nobori .lettering { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: -.1em; margin-bottom: -.1em; }
 /* The bar across the top, tied to the pole (.nobori-pole): on the right, or on the left for the banner left of the approach. */
 .nobori::after { content: ''; position: absolute; top: -9px; left: 0; right: -9px; height: 5px; border: 1px solid var(--ink); border-radius: 3px; background: linear-gradient(#f0cf8a 45%, #a77a3a 45%); }
 .nobori--white, .nobori--indigo, .nobori--red { background-image: repeating-linear-gradient(180deg, var(--loop) 0 8px, transparent 8px 42px), linear-gradient(90deg, var(--fold) 0 14%, transparent 14% 52%, var(--fold) 52% 63%, transparent 63%);
   background-size: 4px 100%, 100% 100%; background-position: 100% 6px, 0 0; background-repeat: no-repeat; }
 .nobori--white { --loop: #c2361f; right: 20px; top: var(--t-white); color: #c2361f; background-color: #fbf7ef; border-block: 10px solid #c2361f; }
 .nobori--indigo { --loop: #fbf7ef; --fold: rgba(0, 0, 20, .22); right: calc(var(--bw) + 22px); top: var(--t-indigo); color: #fff; background-color: #23396a; border-top: 10px solid #c2361f; }
-.nobori small { margin-top: 10px; writing-mode: vertical-rl; color: #c3cfee; font: 700 9.5px var(--sans); text-transform: uppercase; letter-spacing: .24em; }
 .nobori--red { --loop: #fbf7ef; --fold: rgba(60, 0, 0, .2); right: 218px; top: var(--t-red); color: #fff; background-color: #d23c25; border-top: 10px solid #fbf7ef; background-position: 0 6px, 0 0; transform-origin: 0 0; }
-.nobori--red small { color: #ffe0d2; }
 .nobori--red::after { left: -9px; right: 0; }
 /* The poles stand on the ground, nearer the street the lower they stand: --f is a pole's foot above the box's bottom. */
 .nobori-pole { --ink: #3a2014; position: absolute; z-index: 2; top: calc(var(--t) - 4px); bottom: var(--f); width: 6px; border: 1px solid var(--ink); border-radius: 3px; pointer-events: none;
@@ -278,7 +276,7 @@ html:not([data-theme='morning']) .morning-only, [data-theme='morning'] .night-on
 [data-theme='morning'] .ticket::after { border-left-color: rgba(92, 58, 28, .22); }
 [data-theme='morning'] .ticket-head { color: #7a5230; }
 [data-theme='morning'] .ticket-route { color: #3a2414; }
-[data-theme='morning'] :is(.ticket-no, .ticket-route small, .ticket h3 [lang='ja'], .ticket-meta) { color: #7a5230; }
+[data-theme='morning'] :is(.ticket-no, .ticket-route small, .ticket-meta) { color: #7a5230; }
 [data-theme='morning'] .ticket-arrow { color: #c2361f; }
 [data-theme='morning'] .ticket h3 { color: #2a170a; }
 /* The GPA, pressed in red like a hanko seal. */

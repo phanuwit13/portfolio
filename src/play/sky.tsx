@@ -223,7 +223,7 @@ export function Sky() {
   </>
 }
 
-/** The shop sign in the window: OPEN on one side and CLOSED on the other, each with its katakana spelling. */
+/** The shop sign in the window: OPEN on one side and CLOSED on the other. */
 export function OpenSign({ style }: { style?: CSSProperties }) {
   const [closed, setClosed] = useState(false)
   const flip = () => {
@@ -233,8 +233,8 @@ export function OpenSign({ style }: { style?: CSSProperties }) {
     earn(6)
   }
   return <button type="button" className="open-sign" data-reveal style={style} onClick={flip} aria-pressed={closed} aria-label="Flip the shop sign between open and closed">
-    <span className="sign-face sign-face--open" aria-hidden="true"><span className="lettering">OPEN</span><b lang="ja">オープン</b></span>
-    <span className="sign-face sign-face--closed" aria-hidden="true"><span className="lettering">CLOSED</span><b lang="ja">クローズド</b></span>
+    <span className="sign-face sign-face--open" aria-hidden="true"><span className="lettering">OPEN</span><b>Come on in</b></span>
+    <span className="sign-face sign-face--closed" aria-hidden="true"><span className="lettering">CLOSED</span><b>Back soon</b></span>
     <ToyRing page={6} />
   </button>
 }
