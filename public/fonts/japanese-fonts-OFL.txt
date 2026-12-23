@@ -1,8 +1,9 @@
-Dela Gothic One, M PLUS Rounded 1c, and DotGothic16 are licensed under the SIL Open Font License, Version 1.1.
+Dela Gothic One, M PLUS Rounded 1c, DotGothic16, and Stick are licensed under the SIL Open Font License, Version 1.1.
 
 Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
 Copyright 2016 The Rounded M+ Project Authors.
 Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16)
+Copyright 2020 The Stick Project Authors (https://github.com/fontworks-fonts/Stick)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

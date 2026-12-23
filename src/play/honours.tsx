@@ -59,7 +59,7 @@ export function VendingMachine({ className = '' }: { className?: string }) {
     const settle = 650 + roll * 70
     if (win) {
       later(() => { setLed('7777'); setLucky(true); sfx.fanfare() }, settle)
-      later(() => setLed('当たり'), settle + 500)
+      later(() => setLed('WIN!'), settle + 500)
       later(() => { drop(drinks[Math.floor(Math.random() * 3)][Math.floor(Math.random() * 5)]); setMessage('Four sevens! A second drink, on the house.') }, settle + 900)
       later(() => { setLed(PRICE); setLucky(false); busy.current = false }, settle + 2600)
     } else {
@@ -88,7 +88,7 @@ export function VendingMachine({ className = '' }: { className?: string }) {
   return <div className={`vending ${className}`} data-lucky={lucky || undefined} data-reveal>
     {/* The drawing is mouse-only: a click on a drink buys it. The LED below is the keyboard's way in. */}
     <div className="vending-window" aria-hidden="true" onClick={pickDrink}><VendingArt pressed={pressed} /></div>
-    <button type="button" className="vending-led" onClick={buyAny} aria-label="Buy a drink for 130 yen"><span aria-hidden="true" lang={/[^\x00-\x7f¥]/.test(led) ? 'ja' : undefined}>{led}</span><ToyRing page={4} /></button>
+    <button type="button" className="vending-led" onClick={buyAny} aria-label="Buy a drink for 130 yen"><span aria-hidden="true">{led}</span><ToyRing page={4} /></button>
     <div className="vending-tray">{tray.map(can => <button key={can.id} type="button" className="vending-can" style={{ '--c': can.color } as CSSProperties} onClick={event => take(event, can.id)} aria-label="Take the drink">
       <svg viewBox="0 0 30 13" aria-hidden="true">
         <rect className="can-body" x="2" y="1" width="26" height="11" rx="1.5" />
@@ -103,12 +103,12 @@ export function VendingMachine({ className = '' }: { className?: string }) {
 }
 
 const fortunes = [
-  { ja: '大吉', en: 'Great blessing', text: 'Every build turns green on the first try.', weight: 16 },
-  { ja: '中吉', en: 'Middle blessing', text: 'A teammate’s review saves your week.', weight: 18 },
-  { ja: '小吉', en: 'Small blessing', text: 'Today’s bug is a one-line fix.', weight: 20 },
-  { ja: '吉', en: 'Blessing', text: 'A good idea arrives over coffee.', weight: 20 },
-  { ja: '末吉', en: 'Future blessing', text: 'Patience. The merge will come.', weight: 14 },
-  { ja: '凶', en: 'Bad luck', text: 'Not a day to deploy. Tie it to the rack and leave the bad luck here.', weight: 12 },
+  { slip: 'GREAT', name: 'Great luck', text: 'Every build turns green on the first try.', weight: 16 },
+  { slip: 'GOOD', name: 'Good luck', text: 'A teammate’s review saves your week.', weight: 18 },
+  { slip: 'SMALL', name: 'Small luck', text: 'Today’s bug is a one-line fix.', weight: 20 },
+  { slip: 'LUCKY', name: 'Lucky day', text: 'A good idea arrives over coffee.', weight: 20 },
+  { slip: 'LATER', name: 'Luck to come', text: 'Patience. The merge will come.', weight: 14 },
+  { slip: 'BAD', name: 'Bad luck', text: 'Not a day to deploy. Tie it to the rack and leave the bad luck here.', weight: 12 },
 ]
 const BAD = fortunes.length - 1
 
@@ -157,7 +157,7 @@ function OmikujiBoxArt() {
     <path className="om-brass" d="M20 41h4v12h-4zM72 41h4v12h-4zM20 153h4v12h-4zM72 153h4v12h-4z" />
     <rect className="om-label" x="35" y="62" width="26" height="80" rx="1" />
     <rect className="om-label-line" x="37.6" y="64.6" width="20.8" height="74.8" />
-    {['お', 'み', 'く', 'じ'].map((char, i) => <text key={char} className="om-label-text" x="48" y={82 + i * 17} lang="ja">{char}</text>)}
+    {['L', 'U', 'C', 'K'].map((char, i) => <text key={char} className="om-label-text" x="48" y={82 + i * 17}>{char}</text>)}
     <path className="om-shine" d="M7.6 34 7.6 156" />
     <path className="om-ink-thin" d="M22 36V166M74 36V166M22 36H74" />
     <path className="om-ink" d="M6 30 22 24H74L90 30V160L74 166H22L6 160Z" />
@@ -192,7 +192,7 @@ export function Omikuji({ className = '' }: { className?: string }) {
       setDrawn(previous => ({ count: (previous?.count ?? 0) + 1, fortune: next }))
       setOpen(true)
       setShaking(false)
-      setMessage(`You drew ${fortunes[next].en}: ${fortunes[next].text}`)
+      setMessage(`You drew ${fortunes[next].name}: ${fortunes[next].text}`)
     }, prefersReduced() ? 100 : 760)
   }
   // Closing the card hands focus back to the box, so a keyboard can draw again.
@@ -218,9 +218,9 @@ export function Omikuji({ className = '' }: { className?: string }) {
       <OmikujiBoxArt />
       <ToyRing page={4} />
     </button>
-    <p className="omikuji-slip" key={drawn?.count ?? 0} aria-hidden="true"><span lang="ja">{fortune.ja}</span></p>
+    <p className="omikuji-slip" key={drawn?.count ?? 0} aria-hidden="true"><span>{fortune.slip}</span></p>
     {open && drawn && <div className={`fortune-card${drawn.fortune === BAD ? ' is-bad' : ''}`}>
-      <p className="fortune-head"><span lang="ja">{fortune.ja}</span> {fortune.en}</p>
+      <p className="fortune-head">{fortune.name}</p>
       <p className="fortune-text">{fortune.text}</p>
       <div className="fortune-actions">
         {drawn.fortune === BAD && <button type="button" onClick={tie}>Tie it to the rack</button>}

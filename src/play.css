@@ -37,7 +37,7 @@
 /* A hole through the ticket, showing the dark page behind, and the scrap of card falling away. */
 .ticket-mark--punch { width: 13px; height: 13px; border-radius: 50%; background: #0b0a24; box-shadow: inset 0 2px 3px #000, 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 0 1.5px rgba(18, 34, 62, .18); }
 .ticket-mark--punch s { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(160deg, #eefcff, #bde9f5); opacity: 0; }
-.ticket-mark--seal b { display: grid; place-items: center; width: 36px; height: 36px; border: 2.5px solid #c2361f; border-radius: 6px; color: #c2361f; font: 800 21px/1 var(--round); rotate: var(--tilt); opacity: .84; mix-blend-mode: multiply;
+.ticket-mark--seal b { display: grid; place-items: center; width: 36px; height: 36px; border: 2.5px solid #c2361f; border-radius: 6px; color: #c2361f; font: 400 11px/1 var(--sign); rotate: var(--tilt); opacity: .84; mix-blend-mode: multiply;
   box-shadow: inset 0 0 0 2px rgba(194, 54, 31, .18); }
 .ticket-hit .toy-ring { inset: auto; top: 12px; left: 50%; width: 18px; height: 18px; margin-left: -9px; }
 
@@ -118,9 +118,8 @@ button.station-code { padding: 0; cursor: pointer; }
 .fortune-card { position: absolute; z-index: 6; left: 50%; top: -6px; margin-left: -119px; width: 238px; padding: 14px 16px 12px; border-top: 5px solid #c2361f; border-radius: 3px; color: #2b2433; background: #fffdf8; text-align: left;
   box-shadow: 0 18px 32px -14px rgba(60, 40, 20, .55), 0 0 0 1px rgba(110, 70, 50, .12); }
 .fortune-card.is-bad { border-top-color: #2b2433; }
-.fortune-head { display: flex; align-items: baseline; gap: 10px; color: #c2361f; font: 700 11.5px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.fortune-head { display: flex; align-items: baseline; gap: 10px; color: #c2361f; font: 400 25px/1.1 var(--sign); }
 .fortune-card.is-bad .fortune-head { color: #2b2433; }
-.fortune-head [lang='ja'] { font: 800 28px/1 var(--round); letter-spacing: 0; }
 .fortune-text { margin-top: 8px; font-size: 14.5px; line-height: 1.5; }
 .fortune-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .fortune-actions button { padding: 6px 13px; border: 1px solid rgba(110, 70, 50, .3); border-radius: 999px; background: none; cursor: pointer; font-size: 13px; }
@@ -143,25 +142,24 @@ button.station-code { padding: 0; cursor: pointer; }
 .sky-birds { z-index: 0; }
 .open-sign .toy-ring { inset: -10px; border-radius: 20px; }
 .sign-face--closed { transform: rotateY(180deg); border-color: #5e5578; background: rgba(16, 13, 38, .82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
-.sign-face--closed [lang='ja'] { color: #8d84a8; text-shadow: none; }
-.sign-face--closed b { color: #6f6890; text-shadow: none; letter-spacing: .2em; text-indent: .2em; }
+.sign-face--closed .lettering { color: #8d84a8; text-shadow: none; }
+.sign-face--closed b { color: #6f6890; text-shadow: none; }
 .open-sign[aria-pressed='true'] .sign-face--open { transform: rotateY(-180deg); }
 .open-sign[aria-pressed='true'] .sign-face--closed { transform: rotateY(0deg); }
 [data-theme='morning'] .sign-face--closed { border-color: #5c3c1c; background: linear-gradient(170deg, #c9a46c, #a9824c); }
-[data-theme='morning'] .sign-face--closed [lang='ja'] { color: #3a2414; }
+[data-theme='morning'] .sign-face--closed .lettering { color: #3a2414; }
 [data-theme='morning'] .sign-face--closed b { color: #6e4a26; }
 
 /* ---------- The stamp rally ---------- */
 .contents-board { max-height: calc(100svh - 32px); overflow: auto; }
 .stamp-card { margin-top: 16px; padding: 12px 14px; border: 1px dashed rgba(170, 160, 255, .35); border-radius: 12px; }
 .stamp-card h3 { display: flex; align-items: baseline; gap: 10px; font: 800 15px var(--round); }
-.stamp-card h3 [lang='ja'] { color: var(--pink-light); }
 .stamp-count { margin-left: auto; color: var(--text-soft); font: 400 13px var(--led); letter-spacing: .1em; }
 .stamp-card ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .stamp-slot { display: grid; place-items: center; aspect-ratio: 1; max-width: 46px; margin: 0 auto; border: 1.5px dashed rgba(170, 160, 255, .38); border-radius: 50%; color: rgba(241, 236, 255, .4); font: 400 12px var(--led); }
 .stamp-card li { display: grid; }
 .is-stamped .stamp-slot { border: 0; }
-.stamp-slot b, .stamp-mark { display: grid; place-items: center; width: 100%; height: 100%; border: 2.5px solid #ff4d6a; border-radius: 50%; color: #ff4d6a; font: 800 20px/1 var(--round); rotate: var(--tilt); box-shadow: inset 0 0 0 2px rgba(255, 77, 106, .22); }
+.stamp-slot b, .stamp-mark { display: grid; place-items: center; width: 100%; height: 100%; border: 2.5px solid #ff4d6a; border-radius: 50%; color: #ff4d6a; font: 400 10px/1 var(--sign); rotate: var(--tilt); box-shadow: inset 0 0 0 2px rgba(255, 77, 106, .22); }
 .stamp-help { margin-top: 10px; color: var(--text-soft); font-size: 13px; line-height: 1.5; }
 .stamp-help button { margin-left: 6px; padding: 2px 10px; border: 1px solid rgba(170, 160, 255, .35); border-radius: 999px; background: none; cursor: pointer; font-size: 12.5px; }
 [data-theme='morning'] .stamp-card { border-color: rgba(110, 70, 50, .3); }
@@ -171,9 +169,8 @@ button.station-code { padding: 0; cursor: pointer; }
 .stamp-toast { position: fixed; z-index: 70; left: calc(var(--margin) + 28px); bottom: 30px; pointer-events: none; }
 .stamp-toast-card { display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border: 1px solid rgba(255, 196, 228, .45); border-radius: 14px; background: rgba(14, 11, 38, .94);
   box-shadow: 0 0 24px -6px rgba(255, 79, 168, .55), 0 18px 30px -18px #000; }
-.stamp-mark { width: 46px; height: 46px; font-size: 24px; }
+.stamp-mark { width: 46px; height: 46px; font-size: 13px; }
 .stamp-toast-text b { display: block; font: 800 15px var(--round); }
-.stamp-toast-text b [lang='ja'] { margin-right: 4px; color: var(--pink-light); }
 .stamp-toast-text small { display: block; color: var(--text-soft); font-size: 12.5px; }
 [data-theme='morning'] .stamp-toast-card { border-color: rgba(194, 54, 31, .3); background: rgba(255, 250, 242, .97); box-shadow: 0 18px 30px -16px rgba(60, 30, 10, .45); }
 

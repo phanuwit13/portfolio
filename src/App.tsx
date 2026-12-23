@@ -31,7 +31,7 @@ function PageTabs({ jump }: { jump: Jump }) {
 /** The pages in the contents, as stops on a route map. */
 function RouteMap({ jump }: { jump: Jump }) {
   const active = useActiveFolio()
-  return <ol className="route">{folios.map((folio, i) => <li key={folio.id}><button type="button" onClick={() => jump(i)} aria-current={active === i ? 'page' : undefined}><span className="contents-number" aria-hidden="true">{folio.number}</span><span className="contents-jp" lang="ja" aria-hidden="true">{folio.jp}</span><span className="contents-name">{folio.title}</span></button></li>)}</ol>
+  return <ol className="route">{folios.map((folio, i) => <li key={folio.id}><button type="button" onClick={() => jump(i)} aria-current={active === i ? 'page' : undefined}><span className="contents-number" aria-hidden="true">{folio.number}</span><span className="contents-name">{folio.title}</span></button></li>)}</ol>
 }
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -43,7 +43,6 @@ function Heading({ index }: { index: number }) {
   const folio = folios[index]
   return <div className="heading" data-reveal>
     <span className="heading-number" aria-hidden="true">{folio.number}</span>
-    <span className="heading-jp" lang="ja" aria-hidden="true">{folio.jp}</span>
     <h2 id={`${folio.id}-title`}>{folio.title}</h2>
     <span className="heading-rule" aria-hidden="true" />
   </div>
@@ -74,7 +73,7 @@ const mentorship = [
   { title: 'Growing together', meta: 'Engineering Manager · 7solutions', text: 'Mentoring engineers through IDPs and career paths, running performance reviews, and planning resources so teams can deliver.' },
 ]
 /** Each piece of work is a shopfront with its own sign. */
-const shopSigns = [{ jp: '商い', tone: 'pink' }, { jp: '小売', tone: 'cyan' }, { jp: 'ブランド', tone: 'amber' }, { jp: '決済', tone: 'violet' }]
+const shopSigns = [{ word: 'Commerce', tone: 'pink' }, { word: 'Retail', tone: 'cyan' }, { word: 'Brand', tone: 'amber' }, { word: 'Payments', tone: 'violet' }]
 
 function App() {
   const { book, go } = useFolios()
@@ -172,8 +171,8 @@ function App() {
         <a className="tool tool--neon" href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a>
         <a className="tool tool--wide" href="#contact" onClick={event => jump(6, event)}>Contact</a>
         <button type="button" className="tool tool--wide" onClick={toggle} onPointerEnter={prepare} onFocus={prepare} aria-pressed={enabled} aria-busy={loading} aria-label={enabled ? 'Turn music off' : 'Turn music on'}><span className="sound-bars" data-playing={enabled} data-loading={loading} aria-hidden="true"><i/><i/><i/></span>Sound</button>
-        <button type="button" className="tool theme-toggle" onClick={event => toggleTheme(event.currentTarget)} aria-label={theme === 'night' ? 'Switch to morning' : 'Switch to night'}><span className="theme-icon" aria-hidden="true" /><span lang="ja" aria-hidden="true">{theme === 'night' ? '朝' : '夜'}</span></button>
-        <button type="button" ref={menuTrigger} className="tool" onClick={openMenu} aria-haspopup="dialog" aria-expanded={menuOpen}><span className="tool-jp" lang="ja" aria-hidden="true">目次</span>Contents</button>
+        <button type="button" className="tool theme-toggle" onClick={event => toggleTheme(event.currentTarget)} aria-label={theme === 'night' ? 'Switch to morning' : 'Switch to night'}><span className="theme-icon" aria-hidden="true" /><span className="lettering" aria-hidden="true">{theme === 'night' ? 'AM' : 'PM'}</span></button>
+        <button type="button" ref={menuTrigger} className="tool" onClick={openMenu} aria-haspopup="dialog" aria-expanded={menuOpen}>Contents</button>
       </nav>
     </header>
 
@@ -185,11 +184,11 @@ function App() {
       <Folio index={0} className="folio-intro">
         <Wires className="intro-wires" page={0} />
         <div className="intro-text">
-          <p className="intro-greeting" data-lit style={at(0)}><span lang="ja" className="night-only">こんばんは</span><span lang="ja" className="morning-only">おはよう</span><span>Good<span className="night-only"> evening</span><span className="morning-only"> morning</span>, I am</span></p>
+          <p className="intro-greeting" data-lit style={at(0)}><span><span className="lettering">Good<span className="night-only"> evening</span><span className="morning-only"> morning</span></span>, I am</span></p>
           <h1 id="intro-title" data-lit style={at(1)}><span className="intro-first"><TitleArt id="nm" className="name-art" text={profile.firstName} width={564} height={112} baseline={96} textLength={537.6}
             glints={[[58, 'pair'], [306, 'pair'], [478, 'single']]} sparkles={[[17, 23, 1], [494, 13, .75], [552, 54, .5]]} /></span> <span className="intro-last">Kittirong</span></h1>
           <p className="intro-role" data-lit style={at(2)}><strong>{profile.title}.</strong> I build thoughtful web experiences, and help the people behind them grow.</p>
-          <p className="intro-now" data-lit style={at(3)}><span className="on-air night-only" aria-hidden="true">ON AIR</span><span className="today morning-only" lang="ja" aria-hidden="true">本日</span>Building at <b>7solutions</b> · Teaching at <b>WeStride</b></p>
+          <p className="intro-now" data-lit style={at(3)}><span className="on-air night-only" aria-hidden="true">ON AIR</span><span className="today morning-only" aria-hidden="true">TODAY</span>Building at <b>7solutions</b> · Teaching at <b>WeStride</b></p>
           <div className="intro-actions" data-lit style={at(4)}>
             <a className="button-neon" href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a>
             <a className="link-neon" href="#contact" onClick={event => jump(6, event)}>Get in touch <Arrow /></a>
@@ -198,7 +197,7 @@ function App() {
         <Pole className="intro-pole" />
         <SignCluster className="intro-signs night-only" />
         <Shrine className="intro-shrine morning-only" />
-        <button type="button" className="turn-hint" onClick={() => go(1)}><span lang="ja" aria-hidden="true">次へ</span> Next page <span className="turn-arrow" aria-hidden="true">↓</span></button>
+        <button type="button" className="turn-hint" onClick={() => go(1)}>Next page <span className="turn-arrow" aria-hidden="true">↓</span></button>
       </Folio>
 
       <Folio index={1} className="folio-about">
@@ -210,9 +209,9 @@ function App() {
           </div>
           <aside className="about-side" aria-label="Education and quick facts">
             <div className="ticket" data-reveal style={at(1)}>
-              <p className="ticket-head"><span lang="ja" aria-hidden="true">学位</span> Degree <span className="ticket-no" aria-hidden="true">No. 2021-0370</span></p>
-              <p className="ticket-route"><span><b>2017</b><small lang="ja" aria-hidden="true">入学</small></span><span className="ticket-arrow" aria-hidden="true">→</span><span><b>2021</b><small lang="ja" aria-hidden="true">卒業</small></span><span className="sr-only">Studied from 2017 to 2021</span></p>
-              <h3>Computer Engineering <span lang="ja" aria-hidden="true">コンピュータ工学</span></h3>
+              <p className="ticket-head">Degree <span className="ticket-no" aria-hidden="true">No. 2021-0370</span></p>
+              <p className="ticket-route"><span><b>2017</b><small aria-hidden="true">Start</small></span><span className="ticket-arrow" aria-hidden="true">→</span><span><b>2021</b><small aria-hidden="true">Finish</small></span><span className="sr-only">Studied from 2017 to 2021</span></p>
+              <h3>Computer Engineering <span lang="ja" aria-hidden="true">コンピュータエンジニアリング</span></h3>
               <p>{education.institution}</p>
               <p className="ticket-meta">{education.distinction}</p>
               <span className="ticket-stamp" role="img" aria-label={`GPA ${education.gpa}`}><b>{education.gpa}</b><small>GPA</small></span>
@@ -225,7 +224,7 @@ function App() {
 
       <Folio index={2} className="folio-experience">
         <Heading index={2} />
-        <p className="folio-intro-line" data-reveal><span lang="ja" aria-hidden="true" className="night-only">各駅停車・新しい順</span><span lang="ja" aria-hidden="true" className="morning-only">始発列車・新しい順</span> Every stop on the line, newest first. <span className="line-hint">Tap a station to ride there.</span></p>
+        <p className="folio-intro-line" data-reveal><span aria-hidden="true" className="lettering night-only">Local train</span><span aria-hidden="true" className="lettering morning-only">First train</span> Every stop on the line, newest first. <span className="line-hint">Tap a station to ride there.</span></p>
         <TrainLine order={at} />
       </Folio>
 
@@ -237,7 +236,7 @@ function App() {
           <StreetCat />
           {selectedWork.map((work, i) => <article className={`shop neon--${shopSigns[i].tone}`} key={work.id} data-reveal style={at(i)}>
             {i > 0 && <Pole className="shop-pole" />}
-            <p className="shop-sign" aria-hidden="true"><span className="shop-number">{pad(i + 1)}</span><span lang="ja">{shopSigns[i].jp}</span></p>
+            <p className="shop-sign" aria-hidden="true"><span className="shop-number">{pad(i + 1)}</span><span className="lettering">{shopSigns[i].word}</span></p>
             <p className="shop-category">{work.category}</p>
             <h3>{work.title}</h3>
             <p className="shop-text">{work.description}</p>
@@ -277,7 +276,7 @@ function App() {
         <City variant="morning" className="contact-city contact-city--morning" />
         <Sky />
         <div className="contact-text">
-          <p className="contact-kicker" data-reveal><span lang="ja" aria-hidden="true">お便りお待ちしています</span> Write to me</p>
+          <p className="contact-kicker" data-reveal><span className="lettering">Write to me</span></p>
           <h2 id="contact-title" data-reveal style={at(1)}><TitleArt id="lt" className="talk-art" text="Let’s " tail="talk." width={604} height={106} baseline={91} textLength={581.3}
             glints={[[50, 'pair'], [292, 'single'], [452, 'pair']]} sparkles={[[16, 21, 1], [574, 13, .75], [598, 70, .5]]} /></h2>
           <p className="contact-note" data-reveal style={at(2)}>A project, an idea, or a new chapter.<br />I’d love to hear what you have in mind.</p>
@@ -298,8 +297,8 @@ function App() {
     </main>
 
     {opening && <div className="cover-opening" aria-hidden="true">
-      <div className="shutter night-only"><span className="shutter-jp" lang="ja">営業中</span><span className="shutter-name">{profile.name}</span><span className="shutter-sub">Open tonight</span></div>
-      <div className="shoji morning-only"><span className="shoji-door" /><span className="shoji-door" /><div className="shoji-text"><span className="shoji-jp" lang="ja">開門</span><span className="shoji-name">{profile.name}</span><span className="shoji-sub">Good morning</span></div></div>
+      <div className="shutter night-only"><span className="shutter-word">OPEN</span><span className="shutter-name">{profile.name}</span><span className="shutter-sub">Good evening</span></div>
+      <div className="shoji morning-only"><span className="shoji-door" /><span className="shoji-door" /><div className="shoji-text"><span className="shoji-word">Welcome</span><span className="shoji-name">{profile.name}</span><span className="shoji-sub">Good morning</span></div></div>
     </div>}
     {error && <p className="sound-error" role="status">{error}</p>}
     <QuestionGuide />
@@ -307,8 +306,8 @@ function App() {
 
     <dialog ref={menu} className="contents-dialog" aria-labelledby="contents-heading" onCancel={() => setMenuOpen(false)} onClick={event => { if (event.target === menu.current) closeMenu() }}>
       <div className="contents-board">
-        <div className="contents-head"><h2 id="contents-heading"><span lang="ja" aria-hidden="true">目次</span> Contents</h2><button type="button" className="contents-close" onClick={closeMenu} aria-label="Close contents">Close <span aria-hidden="true">×</span></button></div>
-        <p className="contents-sub"><span lang="ja" aria-hidden="true">路線図</span> Route map</p>
+        <div className="contents-head"><h2 id="contents-heading">Contents</h2><button type="button" className="contents-close" onClick={closeMenu} aria-label="Close contents">Close <span aria-hidden="true">×</span></button></div>
+        <p className="contents-sub">Route map</p>
         <nav aria-label="Portfolio pages"><RouteMap jump={jump} /></nav>
         <StampCard />
         <div className="contents-extras"><a href={profile.resume} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a><button type="button" onClick={toggle} onPointerEnter={prepare} onFocus={prepare} aria-pressed={enabled} aria-busy={loading}>{loading ? 'Loading music…' : enabled ? 'Sound on' : 'Sound off'}</button></div>

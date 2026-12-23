@@ -29,13 +29,13 @@ Selected work describes actual product areas in the résumé. The site does not 
 
 The page scrolls vertically through seven lit panels, numbered 01–07:
 
-1. **はじめに Introduction**: name in neon, power lines and a pole, and a cluster of signs hanging from a building: a pink neon tube, two lightboxes and a red lantern.
-2. **自己紹介 About**: a short statement, current and past work, and the degree as a train ticket stamped with the GPA.
-3. **経歴 Experience**: each role is a station on one train line, newest first, with a train running up the track.
-4. **作品 Selected work**: four shopfronts on one street, each lit by its own sign, divided by utility poles.
-5. **受賞 Honours**: awards in neon rings, beside teaching and mentorship and a glowing vending machine.
-6. **技術 Skills**: an LED departure board, one track per skill area, with a scrolling ticker.
-7. **連絡先 Contact**: a skyline at dusk with a lattice tower and an 営業中 OPEN sign.
+1. **Introduction**: name in neon, power lines and a pole, and a cluster of signs hanging from a building: a pink neon tube, two lightboxes and a red lantern.
+2. **About**: a short statement, current and past work, and the degree as a train ticket stamped with the GPA.
+3. **Experience**: each role is a station on one train line, newest first, with a train running up the track.
+4. **Selected work**: four shopfronts on one street, each lit by its own sign, divided by utility poles.
+5. **Honours**: awards in neon rings, beside teaching and mentorship and a glowing vending machine.
+6. **Skills**: an LED departure board, one track per skill area, with a scrolling ticker.
+7. **Contact**: a skyline at dusk with a lattice tower and an OPEN sign.
 
 The city behind every panel and on Contact is drawn on a canvas by `src/components/City.tsx` and `src/components/city-art.ts`, in the same style as the rest: buildings with a shaded front, a lit side and a rim of light, roof tanks, air conditioners, antennas and billboards, windows lit floor by floor, cel-shaded clouds, a crescent moon at night, a lattice tower at dusk and Fuji and a pagoda in the morning. The things on the pages are drawn like an anime background: inked outlines, two-tone cel shading with tinted shadows, a rim of light from the neon (or the low sun by day) and small lived-in details. No image files are used for any of it.
 
@@ -48,19 +48,19 @@ The city behind every panel and on Contact is drawn on a canvas by `src/componen
 ## Motion
 
 - **Snap and fold.** Each panel snaps into place. Between two panels the outgoing one tips back on its top edge and the incoming one rises flat, darkening as it folds. The fold is a scroll-driven CSS animation (`.sheet` in `src/tokyo.css`), so the browser turns the page in the same frame as it scrolls; browsers without scroll-driven animations get the same fold from `src/hooks/use-folios.ts`, which otherwise only tracks the page in view. The page numbers and contents follow that page without redrawing the rest of the site. One wheel step, PageDown, Space or arrow key moves one panel.
-- **Opening.** On desktop a shop shutter marked 営業中 rolls up. Any scroll, key or tap skips it.
+- **Opening.** On desktop a shop shutter marked OPEN rolls up. Any scroll, key or tap skips it.
 - **Reveals.** Neon signs flicker on, stations slide in, the ticket stamp presses down, wires draw themselves and the departure board types its rows (`src/hooks/use-reveal.ts`, `src/tokyo.css`).
 - **Ambient.** Windows twinkle, the tower beacon blinks, the lantern sways and the ON AIR tag pulses.
-- **Navigation.** The numbers in the right margin and the 目次 Contents route map jump to any panel. Each panel has its own address, such as `#experience`.
+- **Navigation.** The numbers in the right margin and the Contents route map jump to any panel. Each panel has its own address, such as `#experience`.
 - **Small screens and reduced motion.** Narrow or short viewports lay the panels flat in one column with gentle snapping. With reduced motion there is no opening, no fold and no reveal: everything is shown at once.
 
 ## Morning and night
 
-The 朝 / 夜 button in the top bar switches between the neon city at night and a shrine in the morning: a torii with nobori banners and a stone lantern, Mount Fuji and a pagoda in the morning haze, and vermilion, indigo and ink in place of neon. On desktop a morning visit opens with sliding shoji doors (開門) instead of the shop shutter.
+The AM / PM button in the top bar switches between the neon city at night and a shrine in the morning: a torii with nobori banners and a stone lantern, Mount Fuji and a pagoda in the morning haze, and vermilion, indigo and ink in place of neon. On desktop a morning visit opens with sliding shoji doors (Welcome) instead of the shop shutter.
 
 - The theme is `<html data-theme>`. A script in `index.html` sets it before the first paint, from the visitor's saved choice or else their system's light or dark setting, so the page never flashes the wrong one. `src/hooks/use-theme.ts` switches it and saves the choice.
 - Both versions of each scene are in the page and the stylesheet shows one (`.night-only`, `.morning-only`), so switching moves nothing: the layout and the scroll position stay put. Morning light spreads out from the button (a View Transition); browsers without View Transitions, and visitors who prefer reduced motion, switch at once.
-- Every page has a morning version. The train ticket becomes a wooden ema plaque with the GPA as a red hanko seal; the neon line becomes a local railway on wooden sleepers with a cream-and-vermilion first train (始発列車); the shop signs become noren curtains; the neon rings become ensō brush circles and the vending machine an omikuji stand with a 大吉 fortune drawn; the departure board becomes a wooden notice board; and the contact page looks over the city in the late-morning light. The Contents route map and the Ask guide have a paper look too.
+- Every page has a morning version. The train ticket becomes a wooden ema plaque with the GPA as a red hanko seal; the neon line becomes a local railway on wooden sleepers with a cream-and-vermilion first train; the shop signs become noren curtains; the neon rings become ensō brush circles and the vending machine an omikuji stand with a GREAT fortune drawn; the departure board becomes a wooden notice board; and the contact page looks over the city in the late-morning light. The Contents route map and the Ask guide have a paper look too.
 - Morning styles live in `src/morning.css`. The neon colour variables keep their names and take vermilion, indigo, ochre and plum values by day.
 - Each morning piece takes exactly the room of the night piece it replaces (same box sizes and line heights, a greeting and subtitle as long as the night's, roofs and gables drawn outside the box), so no text moves when the theme changes, on desktop or on a phone. Keep it that way when changing either side.
 
@@ -76,9 +76,9 @@ Every page has a small toy, built with canvas, CSS and the Web Animations API (n
 | 04 Selected work | Pet the street cat; it hops between shop signs | The same cat, in daylight colours |
 | 05 Honours | Buy a drink; four sevens wins a second one | Shake the omikuji box; tie a bad fortune to the rack |
 | 06 Skills | Call a train to a track: the row flips and the ticker announces it | The same, on the notice board |
-| 07 Contact | Tap the sky for fireworks, flip the 営業中 / 準備中 sign | Tap the sky to put up a flock of pigeons (drawn in 3D in `src/play/birds.ts`) |
+| 07 Contact | Tap the sky for fireworks, flip the OPEN / CLOSED sign | Tap the sky to put up a flock of pigeons (drawn in 3D in `src/play/birds.ts`) |
 
-- **Stamp rally:** the first time a toy is used it earns that page's stamp (灯 印 駅 猫 福 技 花). A short toast shows each one, the card in Contents keeps count, and all seven set off a show on the contact page. Stamps are kept in `localStorage` (`phanuwit-stamps`); "Start again" in the card clears them. A pulsing ring marks each toy until its stamp is collected.
+- **Stamp rally:** the first time a toy is used it earns that page's stamp (LAMP SEAL RAIL CAT LUCK TECH SKY). A short toast shows each one, the card in Contents keeps count, and all seven set off a show on the contact page. Stamps are kept in `localStorage` (`phanuwit-stamps`); "Start again" in the card clears them. A pulsing ring marks each toy until its stamp is collected.
 - **Sound effects** are synthesised with Web Audio (`src/play/sfx.ts`) and play only while Sound is on.
 - With reduced motion the toys still work and still earn stamps, but nothing swings, flies or flips.
 - The toys live in `src/play/` and `src/play.css`. Their first render is the same on the server and in the browser; anything random happens only after a tap.
@@ -86,7 +86,7 @@ Every page has a small toy, built with canvas, CSS and the Web Animations API (n
 ## Other features
 
 - Sound is a lo-fi track, "Lofi Beat to Study" by vividillustrate from Pixabay (Pixabay Content License, no credit required). It is downloaded only when a visitor hovers over or switches on Sound, fades in, loops without a gap and pauses while the tab is hidden. `src/assets/audio/lofi-night.mp3` is 32 bars of it (96 s at 80 BPM) with the last bar's reverb folded over the start, made with ffmpeg; `src/hooks/use-ambient-audio.ts` explains the loop points.
-- The 質問 Ask guide answers questions from the résumé with fixed answers. It does not call an AI service, send messages, or need an API key.
+- The Ask guide answers questions from the résumé with fixed answers. It does not call an AI service, send messages, or need an API key.
 - Email, telephone, LinkedIn, résumé download and copying the email address all work.
 
 ## Search and sharing
@@ -125,6 +125,8 @@ After the first deploy:
 
 ## Fonts
 
-Dela Gothic One, M PLUS Rounded 1c, DotGothic16 and Inter Tight are self-hosted under the SIL Open Font License. The Japanese files are subsets that contain only the characters the page uses; if you add Japanese text, regenerate those subsets or the new characters fall back to a system font. Provenance and license notices are in `public/fonts/`.
+The words are English. Headings and signs are set in Stick, a Japanese face whose Latin letters are built from katakana strokes (`--sign` in `src/tokyo.css`). Katakana appears only where it spells out an English word or the name: the hanging signs and banners, the degree, the skill areas and the OPEN / CLOSED sign.
+
+Stick, Dela Gothic One, M PLUS Rounded 1c, DotGothic16 and Inter Tight are self-hosted under the SIL Open Font License. The Japanese files are subsets that contain only the katakana the page uses; if you add more, regenerate those subsets or the new characters fall back to a system font. Provenance and license notices are in `public/fonts/`.
 
 No backend is required.

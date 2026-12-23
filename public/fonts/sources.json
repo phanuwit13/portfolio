@@ -16,15 +16,6 @@
     "license": "SIL Open Font License 1.1"
   },
   {
-    "family": "Dela Gothic One",
-    "weight": "400",
-    "subset": "Japanese characters used on the site",
-    "file": "dela-gothic-one-400-japanese.woff2",
-    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=hESp6XxvMDRA-2eD0lXpDa6QkBAGQEsPQAhxwg9SnLUAnmQZszANmNR0eH6MCZhjIMzFfx3FERqd5sOSlNs2dvQl7YfLt_DKcVEZmPjR3PDTzITLuFnPb6rVae5XD4n9FCj5bukZx_WedztuDCZykKp4FNnwtIyzvjBhBOX1yThIj9y_ANpLAdMz8wultoAsNa9sYwiU6RkLIEDyeGUxklCRMCnhWS4AIEfUVUucaukhDZJwMx4Ayo3USqjewj2BZ4pW_g-bdb7Bxv2ONyGlZIuT57MKZc1q_xo4_h4wQSaOPjXQ8Gu7cVA9xX211pOiv0zovMuExuc0EmWsTZOQPP83hKqMCex102vi9HyxndN2u7zuXjKMKXcMO5hw_TRMb2F-SM-Kw9n60IonnGxyMLoOVV9m-UL4EEl5TCnxNXQN12EymLzElhgnQm8i3ueFhkrE5rBeNfjOj87pjQUWlx9WZ0xpfC6pfw1gH5eyKPKF0cRvAMOU2XmvGXhs5kcEpn0itHdRiZuPfiUHc9pNtKAjyuVMseQ7PCRdBdhDS58uhtIFPkH4nKvphszXEYjFQe9OkalY6F2qM39GktQEU7xfdlETfPOJ2BN5d8SCtCnEswlhWanLHcYNFzRvUjj66gmz4gIq1VsP_HtyX925AT2ypD0xP1sAaEATC07lD79FR_Dgn_zJEJehwt-lrjJxmNuyNFIxqMFMr1yCdXnJGwc0-drbs88ganQymBLUMOk&skey=ca3882216dbc2d90&v=v19",
-    "bytes": 18860,
-    "license": "SIL Open Font License 1.1"
-  },
-  {
     "family": "M PLUS Rounded 1c",
     "weight": "500",
     "subset": "latin",
@@ -45,19 +36,19 @@
   {
     "family": "M PLUS Rounded 1c",
     "weight": "500",
-    "subset": "Japanese characters used on the site",
+    "subset": "Katakana used on the site",
     "file": "m-plus-rounded-1c-500-japanese.woff2",
-    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=VdGBAYIAV6gnpUpoWwNkYvrugw9RuM1y55sPxeymzy7YTrAvItXEq8BLUaD4LvG1iNCRAKHkJhip4ZAkNhdHs-hcy6s9nFXxfYS2Fh5DU6aRDDAaAL6jnw9sRvx1vsAZ6w3fMZ8EwUkuoxEBc7xiQ8p81pHRuqzKixd9ySX9jt4-31ilYKbFTusJpcsfJIODotswhUGhaF_DMKBudGOK0wf5GWfyAV5tvggYqo81K5vuipcONwsRD8c3dQ1NZ_9yPhRkx2VhKlY_RvEzkBSuWXkmn_QO4MPfWe6CjRc8C_9v-TRg52HZMj6DtQ_cEnfa_zeZU651DHlVoFRAfO02HKaYYzSYs_sF9_L3tVe09A8-bVsbV2OD5HIHWlb3gR0KTLLuiPpC6hyEyGriJzvU8OWBZpkBt-VZzOzHu3tvHPkrjhW-VXNiA7qLHazs6Lg8GYb8sB2L5UdUDINoxAQFLm1xkc-pVT6YCENfyZq2hMgkeOPa6XNiHU85WbwYG2ZdXjCHOOoV0ZBoCJGDPrzgoq7Sa_s32jYWVvC6bxiUqqBOXRmGU4cTzu0uDT5rbimtkVspxj13XC00_3iNcxJ9q86klL9c-wAPCVbQIjw73wHahB2QSJA7MHjdVlvSeRC1ksY1VFXJTAUXW4fBxnJ4u2VYV8nHPFoKJEjG1ds8yd7UhxnmE7YZCchcH9hYGsiDKxwVGGFUM5zvDqpNWUwRy1XOZwzShBfdJfrafwddiDdcnBaNvA&skey=d36c2534c9d27248&v=v22",
-    "bytes": 26244,
+    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=VdGBAYIAV6gnpUpoWwNkYvrugw9RuM1y55sPxeymzy7US7AtOtXGs8BJb6D7D_G2qtCSLqHnBhiqx5AnFBdEk-hf66s-vFXyXYS1NB5AfaaSIjAZIr6guQ9uXPx3oMAbyQ3dE58G50kshREDUbxgYcp--JHTlKzIqBd_7CX_qd48-1inXqbHcOsLh8sdBoOBjtsyqUGjRF_BGaBsU2OLywf4AWfzHF5slQgZhY80EpvvtZcPAwsQJsc2Yw1Mf_9zJA&skey=d36c2534c9d27248&v=v22",
+    "bytes": 5152,
     "license": "SIL Open Font License 1.1"
   },
   {
     "family": "M PLUS Rounded 1c",
     "weight": "800",
-    "subset": "Japanese characters used on the site",
+    "subset": "Katakana used on the site",
     "file": "m-plus-rounded-1c-800-japanese.woff2",
-    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=VdGBAYIAV6gnpUpoWwNkYvrugw9RuM0m4psPxeymzy7YTrAvItXEq8BLUaD4LvG1iNCRAKHkJhip4ZAkNhdHs-hcy6s9nFXxfYS2Fh5DU6aRDDAaAL6jnw9sRvx1vsAZ6w3fMZ8EwUkuoxEBc7xiQ8p81pHRuqzKixd9ySX9jt4-31ilYKbFTusJpcsfJIODotswhUGhaF_DMKBudGOK0wf5GWfyAV5tvggYqo81K5vuipcONwsRD8c3dQ1NZ_9yPhRkx2VhKlY_RvEzkBSuWXkmn_QO4MPfWe6CjRc8C_9v-TRg52HZMj6DtQ_cEnfa_zeZU651DHlVoFRAfO02HKaYYzSYs_sF9_L3tVe09A8-bVsbV2OD5HIHWlb3gR0KTLLuiPpC6hyEyGriJzvU8OWBZpkBt-VZzOzHu3tvHPkrjhW-VXNiA7qLHazs6Lg8GYb8sB2L5UdUDINoxAQFLm1xkc-pVT6YCENfyZq2hMgkeOPa6XNiHU85WbwYG2ZdXjCHOOoV0ZBoCJGDPrzgoq7Sa_s32jYWVvC6bxiUqqBOXRmGU4cTzu0uDT5rbimtkVspxj13XC00_3iNcxJ9q86klL9c-wAPCVbQIjw73wHahB2QSJA7MHjdVlvSeRC1ksY1VFXJTAUXW4fBxnJ4u2VYV8nHPFoKJEjG1ds8yd7UhxnmE7YZCchcH9hYGsiDKxwVGGFUM5zvDqpNWUwRy1XOZwzShBfdJfrafwddiDdcnBaNvA&skey=37f5a06c4e274142&v=v22",
-    "bytes": 27600,
+    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=VdGBAYIAV6gnpUpoWwNkYvrugw9RuM0m4psPxeymzy7US7AtOtXGs8BJb6D7D_G2qtCSLqHnBhiqx5AnFBdEk-hf66s-vFXyXYS1NB5AfaaSIjAZIr6guQ9uXPx3oMAbyQ3dE58G50kshREDUbxgYcp--JHTlKzIqBd_7CX_qd48-1inXqbHcOsLh8sdBoOBjtsyqUGjRF_BGaBsU2OLywf4AWfzHF5slQgZhY80EpvvtZcPAwsQJsc2Yw1Mf_9zJA&skey=37f5a06c4e274142&v=v22",
+    "bytes": 5432,
     "license": "SIL Open Font License 1.1"
   },
   {
@@ -72,10 +63,19 @@
   {
     "family": "DotGothic16",
     "weight": "400",
-    "subset": "Japanese characters used on the site",
+    "subset": "Katakana used on the site",
     "file": "dotgothic16-400-japanese.woff2",
-    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=v6-QGYjBJFKgyw5nSoDAGE7O43hYPXBBVE2HqyAanY4NHe3B0wfib7CvHyDpm_wkjOe6FFJPT05AQLLkGaZ4UrZawQYzEnJXkEoPq3aLmUdTeTX5IMsW_Gy2EU5R6grBmYROd48q3lq1P8E0xQ6wiHujcF8HBW44dj0grxxw14ZuP_X3fNiG647mUShLrq37qtuP3uPZuq5znUBBasSMYXnEdqtCVwnkbPR_Oa3VccG3bu8S3W1hRkbpkxDTihF4ZEZqRb9X60rQMgHylnRnA04u4RArQ8rcfU0whsGBAVOkWkQfcjblzs_ZX92roi29P2iDNCzfVH7v9_9BIhORXUce0g7IgMHp8ClfCnfSNE202HZTkck1gDnJZhH02RQYss9Mt2rbz55QvP2IWWbKeUucbqQYMLjKdTJVKoqZy3Z-G0w5CN4rML5EyAKC96JgSdF-NsEgA3s-2TZ02KkX11oHkxt5pFF6wIWv-bwXCdNJElAhwboPhgmx0l2l-k0a29GgqkvAUVYr00l4HJqzkut4GxZzk7ho9dsq5BjWhVHL6Pn6UC4_7DYdLjBliUQ9WLO89HNcsd2f6YdviKU1jyNacdEU1UdzmJiugqdHLKyJGh3PNpb7iLye1I_j7ZQzsbglW6SEel6ISpgVV3KTtjWFFOb5AXq2VFi8lyMBokP9j6g_aV51Fwz6i7SLVtVmb3ro3ktRIVctI-Ttp1E7e-LHncCPe-xok57bLg&skey=eecae415a788803c&v=v22",
-    "bytes": 10952,
+    "sourceUrl": "https://fonts.gstatic.com/l/font?kit=v6-QGYjBJFKgyw5nSoDAGE7O43hYPXBNUU2FsyAYhY4PI-3C8gfhTbCsMSDqu_wnque5NlJMb05DYLLnOaZ7crZZ4wYwPHJUvkoMiXaIv0dRYzX7PssU3my0M05TzArDv4RMVY8o_Fq3EcE26w6yq3uhVV8FIm46Uj0ikRxy6YZsHfX1XtiEx47kfShJgq35g9uN-ePYoq5yhUBAd8SNSnnFWatDbgnlU_R-Da3UWMG2eO8TxW1gXA&skey=eecae415a788803c&v=v22",
+    "bytes": 2892,
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "family": "Stick",
+    "weight": "400",
+    "subset": "latin",
+    "file": "stick-400-latin.woff2",
+    "sourceUrl": "https://fonts.gstatic.com/s/stick/v21/Qw3TZQpMCyTtJRvYtvRhM-oE.woff2",
+    "bytes": 15432,
     "license": "SIL Open Font License 1.1"
   }
 ]

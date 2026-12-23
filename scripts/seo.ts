@@ -188,7 +188,7 @@ function notFoundPage(entry: ServerEntry) {
       <p class="code" aria-hidden="true">404</p>
       <h1>This stop isn’t on the line.</h1>
       <p>The page you were looking for has moved, or it never existed.</p>
-      <a href="/"><span lang="ja" aria-hidden="true">路線図</span> Back to ${profile.name}’s portfolio <span aria-hidden="true">→</span></a>
+      <a href="/">Back to ${profile.name}’s portfolio <span aria-hidden="true">→</span></a>
     </main>
   </body>
 </html>

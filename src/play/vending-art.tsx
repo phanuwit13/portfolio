@@ -123,9 +123,9 @@ function Machine({ pressed }: { pressed: string | null }) {
 
     {/* Cold and hot. */}
     <rect className="vm-tag cold" x="14" y="217" width="44" height="9" rx="1" />
-    <text className="vm-tag-text" x="36" y="223.9" lang="ja">つめた〜い</text>
+    <text className="vm-tag-text" x="36" y="223.9">COLD</text>
     <rect className="vm-tag hot" x="104" y="217" width="44" height="9" rx="1" />
-    <text className="vm-tag-text" x="126" y="223.9" lang="ja">あったか〜い</text>
+    <text className="vm-tag-text" x="126" y="223.9">HOT</text>
 
     {/* The panel: card reader, the lottery display, money in and change out. */}
     <rect className="vm-panel" x="10" y="230" width="142" height="60" rx="1.5" />

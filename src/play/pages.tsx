@@ -12,7 +12,7 @@ const at = (i: number) => ({ '--i': i }) as CSSProperties
 /* ---------- 02 About: punch the ticket, or seal the ema ---------- */
 
 interface Mark { id: number; x: number; y: number; kind: 'punch' | 'seal'; glyph: string; tilt: number }
-const seals = ['福', '縁', '祈', '夢', '吉', '願']
+const seals = ['LUCK', 'HOPE', 'WISH', 'LOVE', 'GOOD', 'JOY']
 let markCount = 0
 
 /**
@@ -37,7 +37,7 @@ export function TicketToy() {
 
   return <>
     <span className="ticket-marks" aria-hidden="true">{marks.map(item => <i key={item.id} className={`ticket-mark ticket-mark--${item.kind} ${item.kind === 'punch' ? 'night-only' : 'morning-only'}`} style={{ left: item.x, top: item.y, '--tilt': `${item.tilt}deg` } as CSSProperties}>
-      {item.kind === 'seal' ? <b lang="ja">{item.glyph}</b> : <s />}
+      {item.kind === 'seal' ? <b>{item.glyph}</b> : <s />}
     </i>)}</span>
     <button type="button" className="toy-hit ticket-hit" onClick={mark} aria-label={theme === 'morning' ? 'Press a seal onto the ema' : 'Punch the ticket'}><ToyRing page={1} /></button>
   </>
@@ -158,7 +158,7 @@ export function TrainLine({ order }: { order: (i: number) => CSSProperties }) {
       <div className="station-meta">
         <p className="station-period">{experience.period}</p>
         <h3>{experience.role}</h3>
-        <p className="station-company">{experience.shortName}{experience.current && <span className="station-current"><span lang="ja" aria-hidden="true">在籍中</span> Current role</span>}</p>
+        <p className="station-company">{experience.shortName}{experience.current && <span className="station-current">Current role</span>}</p>
         {experience.earlierRole && <p className="station-earlier">Before: {experience.earlierRole.role} <span>{experience.earlierRole.period}</span></p>}
       </div>
       <ul>{experience.highlights.map(point => <li key={point}>{point}</li>)}</ul>
@@ -168,8 +168,9 @@ export function TrainLine({ order }: { order: (i: number) => CSSProperties }) {
 
 /* ---------- 06 Skills: call a train in to a track ---------- */
 
-const skillJapanese = ['フロントエンド', '状態とデータ', 'バックエンド', 'データベース', '設計と道具', 'リーダーシップ']
-const idleTicker = '次は、連絡先です。 The next stop is Contact. ・ '
+/** Each area's English name spelled out in katakana, as a Japanese board would print it. */
+const skillKatakana = ['フロントエンド', 'ステート & データ', 'バックエンド & API', 'データベース & ORM', 'アーキテクチャ & ツール', 'リーダーシップ & ピープル']
+const idleTicker = 'The next stop is Contact. ・ '
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 /** Shuffles the letters not yet settled, like a board flipping to a new train. */
 const shuffle = (text: string, settled: number) => [...text].map((letter, i) => letter === ' ' || i < text.length * settled ? letter : glyphs[Math.floor(Math.random() * glyphs.length)]).join('')
@@ -205,7 +206,7 @@ function BoardRow({ group, index, call, onCall }: { group: SkillGroup; index: nu
 
   return <tr ref={row} data-reveal style={at(index)} onClick={tapRow}>
     <td className="board-track"><button type="button" onClick={() => onCall(index)} aria-label={`Call the train in to track ${index + 1}, ${group.category}`}><span aria-hidden="true">{index + 1}</span>{index === 0 && <ToyRing page={5} />}</button></td>
-    <th scope="row"><span className="board-jp" lang="ja" aria-hidden="true">{skillJapanese[index]}</span><span className="board-area">{group.category}</span></th>
+    <th scope="row"><span className="board-area">{group.category}</span><span className="board-kana" lang="ja" aria-hidden="true">{skillKatakana[index]}</span></th>
     <td><ul className="board-skills">{group.skills.map((skill, k) => <li key={skill}>{shown?.[k] ?? skill}</li>)}</ul></td>
   </tr>
 }
@@ -221,13 +222,13 @@ export function DepartureBoard() {
   }, [])
 
   const ticker = call
-    ? `まもなく、${call.track + 1}番線に ${skillJapanese[call.track]}が参ります。 Now arriving at track ${call.track + 1}: ${skillGroups[call.track].category}. ・ `
+    ? `Now arriving at track ${call.track + 1}: ${skillGroups[call.track].category}. ・ `
     : idleTicker
 
   return <div className="board" data-reveal>
     <table className="board-table">
       <caption className="sr-only">Technical skills by area</caption>
-      <thead><tr><th scope="col"><span lang="ja" aria-hidden="true">番線</span> Track</th><th scope="col"><span lang="ja" aria-hidden="true">分野</span> Area</th><th scope="col"><span lang="ja" aria-hidden="true">技術</span> Skills</th></tr></thead>
+      <thead><tr><th scope="col">Track</th><th scope="col">Area</th><th scope="col">Skills</th></tr></thead>
       <tbody>{skillGroups.map((group, i) => <BoardRow key={group.category} group={group} index={i} call={call?.track === i ? call.count : 0} onCall={announce} />)}</tbody>
     </table>
     <p className="board-ticker" aria-hidden="true"><span key={call?.count ?? 0}>{ticker.repeat(3)}</span></p>

@@ -183,7 +183,6 @@ export default function QuestionGuide() {
         onClick={() => setOpen(true)}
       >
         <span className="qa-trigger-icon"><Bubble /></span>
-        <span className="qa-trigger-jp" lang="ja" aria-hidden="true">質問</span>
         <span>Ask</span>
       </button>
 

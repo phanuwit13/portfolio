@@ -10,13 +10,13 @@ import { sfx } from './sfx'
  */
 
 export const stampPages = [
-  { mark: '灯', hint: 'Tap the lantern, or light the stone lantern' },
-  { mark: '印', hint: 'Punch the ticket, or stamp the ema' },
-  { mark: '駅', hint: 'Send the train to a station' },
-  { mark: '猫', hint: 'Pet the cat on the street' },
-  { mark: '福', hint: 'Buy a drink, or draw a fortune' },
-  { mark: '技', hint: 'Call a train in on the departure board' },
-  { mark: '花', hint: 'Tap the sky, or flip the shop sign' },
+  { mark: 'LAMP', hint: 'Tap the lantern, or light the stone lantern' },
+  { mark: 'SEAL', hint: 'Punch the ticket, or stamp the ema' },
+  { mark: 'RAIL', hint: 'Send the train to a station' },
+  { mark: 'CAT', hint: 'Pet the cat on the street' },
+  { mark: 'LUCK', hint: 'Buy a drink, or draw a fortune' },
+  { mark: 'TECH', hint: 'Call a train in on the departure board' },
+  { mark: 'SKY', hint: 'Tap the sky, or flip the shop sign' },
 ] as const
 
 /** Fired once, when the last stamp is collected. */
@@ -98,10 +98,10 @@ export function StampToast() {
   const current = useSyncExternalStore(subscribeToast, () => toast, () => null)
   return <div className="stamp-toast" role="status">
     {current && <div className={`stamp-toast-card${current.complete ? ' is-complete' : ''}`} key={current.key}>
-      <span className="stamp-mark" lang="ja" aria-hidden="true" style={tilt(current.page)}>{stampPages[current.page].mark}</span>
+      <span className="stamp-mark" aria-hidden="true" style={tilt(current.page)}>{stampPages[current.page].mark}</span>
       <span className="stamp-toast-text">
-        <b><span lang="ja" aria-hidden="true">スタンプ</span> {current.complete ? 'All stamps collected' : 'Stamp collected'}</b>
-        <small>{current.complete ? 'Thank you for playing. 全駅制覇!' : `${current.count} of ${stampPages.length} · ${folios[current.page].title}`}</small>
+        <b>{current.complete ? 'All stamps collected' : 'Stamp collected'}</b>
+        <small>{current.complete ? 'Thank you for playing. Every stop visited!' : `${current.count} of ${stampPages.length} · ${folios[current.page].title}`}</small>
       </span>
     </div>}
   </div>
@@ -112,11 +112,11 @@ export function StampCard() {
   const collected = useStamps()
   const complete = collected.length === stampPages.length
   return <section className="stamp-card" aria-labelledby="stamp-card-title">
-    <h3 id="stamp-card-title"><span lang="ja" aria-hidden="true">スタンプラリー</span> Stamp rally <span className="stamp-count">{collected.length} / {stampPages.length}</span></h3>
+    <h3 id="stamp-card-title">Stamp rally <span className="stamp-count">{collected.length} / {stampPages.length}</span></h3>
     <ol>{stampPages.map((page, i) => {
       const stamped = collected.includes(i)
       return <li key={i} className={stamped ? 'is-stamped' : undefined} title={stamped ? folios[i].title : page.hint}>
-        <span className="stamp-slot" aria-hidden="true">{stamped ? <b lang="ja" style={tilt(i)}>{page.mark}</b> : folios[i].number}</span>
+        <span className="stamp-slot" aria-hidden="true">{stamped ? <b style={tilt(i)}>{page.mark}</b> : folios[i].number}</span>
         <span className="sr-only">{folios[i].title}: {stamped ? 'stamp collected' : page.hint}</span>
       </li>
     })}</ol>

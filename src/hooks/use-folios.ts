@@ -6,13 +6,13 @@ import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
  * along their edges as they pass.
  */
 export const folios = [
-  { id: 'intro', title: 'Introduction', jp: 'はじめに', number: '01' },
-  { id: 'about', title: 'About', jp: '自己紹介', number: '02' },
-  { id: 'experience', title: 'Experience', jp: '経歴', number: '03' },
-  { id: 'work', title: 'Selected work', jp: '作品', number: '04' },
-  { id: 'honours', title: 'Honours', jp: '受賞', number: '05' },
-  { id: 'skills', title: 'Skills', jp: '技術', number: '06' },
-  { id: 'contact', title: 'Contact', jp: '連絡先', number: '07' },
+  { id: 'intro', title: 'Introduction', number: '01' },
+  { id: 'about', title: 'About', number: '02' },
+  { id: 'experience', title: 'Experience', number: '03' },
+  { id: 'work', title: 'Selected work', number: '04' },
+  { id: 'honours', title: 'Honours', number: '05' },
+  { id: 'skills', title: 'Skills', number: '06' },
+  { id: 'contact', title: 'Contact', number: '07' },
 ] as const
 
 /** Small screens, short screens and reduced motion get flat, unfolded pages. */

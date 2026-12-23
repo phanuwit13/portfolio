@@ -148,7 +148,7 @@ export function StreetCat() {
       <circle className="cat-bell" cx="26" cy="25.6" r="1.8" />
       <path className="cat-bell-slit" d="M26 26.2v1.1" />
     </svg>
-    {happy && <span className="cat-says" lang="ja" aria-hidden="true">にゃ</span>}
+    {happy && <span className="cat-says" aria-hidden="true">Meow</span>}
     {hearts.map((heart, i) => <span key={heart} className="cat-heart" aria-hidden="true" style={{ '--x': `${(i % 3) * 12 - 12}px` } as CSSProperties} />)}
     <ToyRing page={3} />
   </button>
